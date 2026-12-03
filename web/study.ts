@@ -15,6 +15,7 @@ export interface ModeSummary {
   pathChangePeriods: number;
   pooled: Record<RuleName, Rated>;
   byPathMovement: { moved: Group; neverMoved: Group };
+  asBuiltGapSensitivity: { maxGapDays: number | null; meanPathLength: number; pooled: Record<RuleName, Rated> }[];
   perProject?: StudyProject[];
 }
 export interface StudySite { thresholdDays: number; retrieved: string; inventory: { files: number; read: number }; levelled: ModeSummary; logic: ModeSummary }
@@ -58,6 +59,11 @@ export function studyHtml(site: StudySite): string {
   <h3>When is the baseline list enough?</h3>
   <p class="hint">The same counts (levelled mode) split by whether the critical path ever changed between two status dates of the project. Where it never moved, the baseline list is about as good as recalculating; where it moved, recalculating catches more.</p>
   <table><thead><tr><th>Watch list</th><th class="num">Caught, path moved (${moved.projects} projects)</th><th class="num">Not driving, path moved</th><th class="num">Caught, never moved (${neverMoved.projects} projects)</th><th class="num">Not driving, never moved</th></tr></thead><tbody>${split}</tbody></table>
+  <h3>Does the answer depend on how the as-built path is traced?</h3>
+  <p class="hint">By default a gap between a predecessor's finish and its successor's actual start is charged to the predecessor. If a long gap is instead read as a hold-up from outside the network, the trace stops there: the path to catch gets shorter, every list catches more of it, and more of every list is noise. Levelled mode.</p>
+  <table><thead><tr><th>Trace stops at gaps over</th><th class="num">Mean path length</th>${RULES.map((r) => `<th class="num">${RULE_LABELS[r]}: caught / not driving</th>`).join('')}</tr></thead><tbody>${L.asBuiltGapSensitivity
+    .map((g) => `<tr><td>${g.maxGapDays === null ? 'never (default)' : `${g.maxGapDays} working days`}</td><td class="num">${g.meanPathLength}</td>${RULES.map((r) => `<td class="num">${pct(g.pooled[r].catchRate)} / ${pct(g.pooled[r].falseAlarmRate)}</td>`).join('')}</tr>`)
+    .join('')}</tbody></table>
   <p class="hint">Computed by <code>npm run study</code> on DSLIB release data retrieved ${esc(site.retrieved)}; ${site.inventory.read} of ${site.inventory.files} workbooks readable. "Levelled" keeps unstarted work no earlier than its stored baseline start; "logic-only" uses classic CPM early dates.</p>`;
 }
 

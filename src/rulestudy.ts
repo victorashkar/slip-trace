@@ -45,9 +45,12 @@ export interface ProjectStudy {
 /**
  * As-built driving path: from the activity that finished last, step back to the
  * predecessor that released it last (largest link requirement on its start),
- * until an activity with no predecessors. Gaps are charged to that predecessor.
+ * until an activity with no predecessors. A gap between that release and the
+ * actual start is charged to the predecessor, unless it is longer than
+ * `maxGapH` working hours: then the start is taken as held by something
+ * outside the network (a permit, a crew) and the trace stops there.
  */
-export function asBuiltPath(s: Schedule, links: Link[]): string[] {
+export function asBuiltPath(s: Schedule, links: Link[], maxGapH = Infinity): string[] {
   const preds = new Map<string, Link[]>();
   for (const l of links) (preds.get(l.succ) ?? preds.set(l.succ, []).get(l.succ)!).push(l);
   let cur = [...s.byId.values()].reduce((a, b) => (b.ef > a.ef ? b : a));
@@ -60,7 +63,7 @@ export function asBuiltPath(s: Schedule, links: Link[]): string[] {
       const req = requiredStart(l, p.es, p.ef, cur.ef - cur.es);
       if (!best || req > best.req + 1e-9 || (Math.abs(req - best.req) <= 1e-9 && p.ef > best.ef)) best = { id: p.id, req, ef: p.ef };
     }
-    if (!best || seen.has(best.id)) break;
+    if (!best || seen.has(best.id) || cur.es - best.req > maxGapH + 1e-9) break;
     seen.add(best.id);
     path.push(best.id);
     cur = s.byId.get(best.id)!;
@@ -74,10 +77,10 @@ export function isComplete(st: PeriodState): boolean {
 
 const zero = (): RuleCounts => ({ flagged: 0, caught: 0, truth: 0 });
 
-export function studyProject(model: ProjectModel, states: PeriodState[], thresholdDays: number): ProjectStudy {
+export function studyProject(model: ProjectModel, states: PeriodState[], thresholdDays: number, maxGapDays = Infinity): ProjectStudy {
   const final = states[states.length - 1];
   if (!final || !isComplete(final)) throw new Error('last status period still has unfinished activities');
-  const asBuilt = asBuiltPath(final.schedule, model.project.links);
+  const asBuilt = asBuiltPath(final.schedule, model.project.links, maxGapDays * model.hoursPerDay);
   const truthSet = new Set(asBuilt);
   const limit = thresholdDays * model.hoursPerDay + 1e-6;
   const totals = { baselineCritical: zero(), currentCritical: zero(), lowFloat: zero() };

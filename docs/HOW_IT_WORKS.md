@@ -184,6 +184,14 @@ the project is complete, the code traces the **as-built driving path**: start
 from the activity that finished last and step back to the predecessor that
 released it last, until the start. In the example that is **A - C - F - H**.
 
+The trace charges a waiting gap to the predecessor: in the example F could
+have started on day 5 when C finished, but started on day 12, and the 7 days
+are put on C's account. If F was really waiting for something outside the
+plan (a permit, a crew), C did not drive anything. The study therefore also
+reruns with the trace stopping at any gap longer than 20, 10, 5 or 0 working
+days (with a 5-day limit the example path is just F - H) and reports whether
+the ranking of the three lists changes.
+
 At each status date, the rule's list is compared with the part of that path not
 yet finished:
 

@@ -335,6 +335,143 @@
     "falseAlarmRate": 0.494
    }
   ],
+  "asBuiltGapSensitivity": [
+   {
+    "maxGapDays": null,
+    "meanPathLength": 13.6,
+    "pooled": {
+     "baselineCritical": {
+      "flagged": 7463,
+      "caught": 5303,
+      "truth": 9580,
+      "catchRate": 0.554,
+      "falseAlarmRate": 0.289
+     },
+     "currentCritical": {
+      "flagged": 8669,
+      "caught": 6257,
+      "truth": 9580,
+      "catchRate": 0.653,
+      "falseAlarmRate": 0.278
+     },
+     "lowFloat": {
+      "flagged": 10942,
+      "caught": 7179,
+      "truth": 9580,
+      "catchRate": 0.749,
+      "falseAlarmRate": 0.344
+     }
+    }
+   },
+   {
+    "maxGapDays": 20,
+    "meanPathLength": 9.5,
+    "pooled": {
+     "baselineCritical": {
+      "flagged": 7463,
+      "caught": 4777,
+      "truth": 7121,
+      "catchRate": 0.671,
+      "falseAlarmRate": 0.36
+     },
+     "currentCritical": {
+      "flagged": 8669,
+      "caught": 5371,
+      "truth": 7121,
+      "catchRate": 0.754,
+      "falseAlarmRate": 0.38
+     },
+     "lowFloat": {
+      "flagged": 10942,
+      "caught": 6169,
+      "truth": 7121,
+      "catchRate": 0.866,
+      "falseAlarmRate": 0.436
+     }
+    }
+   },
+   {
+    "maxGapDays": 10,
+    "meanPathLength": 8.5,
+    "pooled": {
+     "baselineCritical": {
+      "flagged": 7463,
+      "caught": 4628,
+      "truth": 6481,
+      "catchRate": 0.714,
+      "falseAlarmRate": 0.38
+     },
+     "currentCritical": {
+      "flagged": 8669,
+      "caught": 5160,
+      "truth": 6481,
+      "catchRate": 0.796,
+      "falseAlarmRate": 0.405
+     },
+     "lowFloat": {
+      "flagged": 10942,
+      "caught": 5833,
+      "truth": 6481,
+      "catchRate": 0.9,
+      "falseAlarmRate": 0.467
+     }
+    }
+   },
+   {
+    "maxGapDays": 5,
+    "meanPathLength": 8.3,
+    "pooled": {
+     "baselineCritical": {
+      "flagged": 7463,
+      "caught": 4540,
+      "truth": 6369,
+      "catchRate": 0.713,
+      "falseAlarmRate": 0.392
+     },
+     "currentCritical": {
+      "flagged": 8669,
+      "caught": 5095,
+      "truth": 6369,
+      "catchRate": 0.8,
+      "falseAlarmRate": 0.412
+     },
+     "lowFloat": {
+      "flagged": 10942,
+      "caught": 5745,
+      "truth": 6369,
+      "catchRate": 0.902,
+      "falseAlarmRate": 0.475
+     }
+    }
+   },
+   {
+    "maxGapDays": 0,
+    "meanPathLength": 6,
+    "pooled": {
+     "baselineCritical": {
+      "flagged": 7463,
+      "caught": 3806,
+      "truth": 4730,
+      "catchRate": 0.805,
+      "falseAlarmRate": 0.49
+     },
+     "currentCritical": {
+      "flagged": 8669,
+      "caught": 4009,
+      "truth": 4730,
+      "catchRate": 0.848,
+      "falseAlarmRate": 0.538
+     },
+     "lowFloat": {
+      "flagged": 10942,
+      "caught": 4291,
+      "truth": 4730,
+      "catchRate": 0.907,
+      "falseAlarmRate": 0.608
+     }
+    }
+   }
+  ],
   "perProject": [
    {
     "code": "C2011-05",
@@ -4991,6 +5128,143 @@
     "falseAlarmRate": 0.538
    }
   ],
+  "asBuiltGapSensitivity": [
+   {
+    "maxGapDays": null,
+    "meanPathLength": 13.6,
+    "pooled": {
+     "baselineCritical": {
+      "flagged": 11132,
+      "caught": 7365,
+      "truth": 9580,
+      "catchRate": 0.769,
+      "falseAlarmRate": 0.338
+     },
+     "currentCritical": {
+      "flagged": 11646,
+      "caught": 7635,
+      "truth": 9580,
+      "catchRate": 0.797,
+      "falseAlarmRate": 0.344
+     },
+     "lowFloat": {
+      "flagged": 14126,
+      "caught": 8029,
+      "truth": 9580,
+      "catchRate": 0.838,
+      "falseAlarmRate": 0.432
+     }
+    }
+   },
+   {
+    "maxGapDays": 20,
+    "meanPathLength": 9.5,
+    "pooled": {
+     "baselineCritical": {
+      "flagged": 11132,
+      "caught": 5840,
+      "truth": 7121,
+      "catchRate": 0.82,
+      "falseAlarmRate": 0.475
+     },
+     "currentCritical": {
+      "flagged": 11646,
+      "caught": 6125,
+      "truth": 7121,
+      "catchRate": 0.86,
+      "falseAlarmRate": 0.474
+     },
+     "lowFloat": {
+      "flagged": 14126,
+      "caught": 6474,
+      "truth": 7121,
+      "catchRate": 0.909,
+      "falseAlarmRate": 0.542
+     }
+    }
+   },
+   {
+    "maxGapDays": 10,
+    "meanPathLength": 8.5,
+    "pooled": {
+     "baselineCritical": {
+      "flagged": 11132,
+      "caught": 5362,
+      "truth": 6481,
+      "catchRate": 0.827,
+      "falseAlarmRate": 0.518
+     },
+     "currentCritical": {
+      "flagged": 11646,
+      "caught": 5592,
+      "truth": 6481,
+      "catchRate": 0.863,
+      "falseAlarmRate": 0.52
+     },
+     "lowFloat": {
+      "flagged": 14126,
+      "caught": 5901,
+      "truth": 6481,
+      "catchRate": 0.911,
+      "falseAlarmRate": 0.582
+     }
+    }
+   },
+   {
+    "maxGapDays": 5,
+    "meanPathLength": 8.3,
+    "pooled": {
+     "baselineCritical": {
+      "flagged": 11132,
+      "caught": 5271,
+      "truth": 6369,
+      "catchRate": 0.828,
+      "falseAlarmRate": 0.527
+     },
+     "currentCritical": {
+      "flagged": 11646,
+      "caught": 5526,
+      "truth": 6369,
+      "catchRate": 0.868,
+      "falseAlarmRate": 0.526
+     },
+     "lowFloat": {
+      "flagged": 14126,
+      "caught": 5809,
+      "truth": 6369,
+      "catchRate": 0.912,
+      "falseAlarmRate": 0.589
+     }
+    }
+   },
+   {
+    "maxGapDays": 0,
+    "meanPathLength": 6,
+    "pooled": {
+     "baselineCritical": {
+      "flagged": 11132,
+      "caught": 3937,
+      "truth": 4730,
+      "catchRate": 0.832,
+      "falseAlarmRate": 0.646
+     },
+     "currentCritical": {
+      "flagged": 11646,
+      "caught": 4070,
+      "truth": 4730,
+      "catchRate": 0.86,
+      "falseAlarmRate": 0.651
+     },
+     "lowFloat": {
+      "flagged": 14126,
+      "caught": 4327,
+      "truth": 4730,
+      "catchRate": 0.915,
+      "falseAlarmRate": 0.694
+     }
+    }
+   }
+  ],
   "perProject": [
    {
     "code": "C2011-05",
@@ -9505,7 +9779,7 @@
   ]
  },
  "seconds": {
-  "readWorkbooks": 8.1,
-  "total": 8.6
+  "readWorkbooks": 8,
+  "total": 8.5
  }
 }

@@ -15,6 +15,8 @@ import type { Project } from '../src/types.js';
 
 const THRESHOLD_DAYS = 5;
 const SENSITIVITY_DAYS = [0, 2, 5, 10, 20];
+// as-built trace: stop at a gap longer than this many working days (null = never stop)
+const MAX_GAP_DAYS = [null, 20, 10, 5, 0];
 const EXTRACT_SIZE = 6;
 
 const manifest = JSON.parse(readFileSync('data/raw/MANIFEST.json', 'utf8')) as { source: string; sha256: string; retrieved: string; excelDir: string };
@@ -91,6 +93,14 @@ function runMode(mode: Mode) {
     const c = poolRules(studied.map((a) => studyProject(a.model, a.states, days).totals)).lowFloat;
     return { days, ...c, catchRate: round(catchRate(c) ?? NaN), falseAlarmRate: round(falseAlarmRate(c) ?? NaN) };
   });
+  const asBuiltGap = MAX_GAP_DAYS.map((gap) => {
+    const runs = studied.map((a) => studyProject(a.model, a.states, THRESHOLD_DAYS, gap ?? Infinity));
+    return {
+      maxGapDays: gap,
+      meanPathLength: round(runs.reduce((n, r) => n + r.asBuilt.length, 0) / runs.length, 1),
+      pooled: rated(poolRules(runs.map((r) => r.totals))),
+    };
+  });
   // per-project catch rate: how often each rule is the best or tied best
   const wins = Object.fromEntries(RULES.map((r) => [r, 0])) as Record<RuleName, number>;
   for (const p of perProject) {
@@ -114,6 +124,7 @@ function runMode(mode: Mode) {
       byPathMovement: { moved: split(true), neverMoved: split(false) },
       bestOrTiedBestCatchRate: wins,
       lowFloatThresholdSensitivity: sensitivity,
+      asBuiltGapSensitivity: asBuiltGap,
       perProject,
     },
   };
@@ -196,6 +207,9 @@ for (const [mode, R] of [['levelled', levelled.out], ['logic', logic.out]] as co
   }
   console.log(`\nPeriods in which the critical path changed from the previous period: ${R.pathChangePeriods} of ${R.periodsCompared}`);
   console.log(`Final slip (working days): median ${R.finalSlipDays.median}, min ${R.finalSlipDays.min}, max ${R.finalSlipDays.max}; late ${R.finalSlipDays.late}, early ${R.finalSlipDays.early} of ${R.studied}`);
+  console.log('\nAs-built trace stops at gaps over | mean path length | ' + RULES.map((r) => `${RULE_LABELS[r]} caught / not driving`).join(' | '));
+  for (const g of R.asBuiltGapSensitivity)
+    console.log(`${g.maxGapDays === null ? 'never' : `${g.maxGapDays} d`} | ${g.meanPathLength} | ${RULES.map((r) => `${pct(g.pooled[r].catchRate)} / ${pct(g.pooled[r].falseAlarmRate)}`).join(' | ')}`);
   console.log('\nLow-float threshold | caught | false alarms');
   for (const s of R.lowFloatThresholdSensitivity) console.log(`${s.days} d | ${pct(s.catchRate)} | ${pct(s.falseAlarmRate)}`);
 }

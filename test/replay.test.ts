@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { buildModel, replayAll } from '../src/replay.js';
-import { catchRate, falseAlarmRate, poolRules, studyProject } from '../src/rulestudy.js';
+import { asBuiltPath, catchRate, falseAlarmRate, poolRules, studyProject } from '../src/rulestudy.js';
 import { slippageReport } from '../src/slippage.js';
 import { dayEnd, handProject } from './helpers/handproject.js';
 
@@ -97,6 +97,14 @@ describe('rule study on the hand project (threshold 5 working days)', () => {
     expect(p.baselineCritical).toEqual({ flagged: 13, caught: 4, truth: 8 });
     expect(catchRate(p.currentCritical)).toBe(5 / 7);
     expect(p.lowFloat).toEqual(st.totals.lowFloat);
+  });
+
+  it('stops the as-built trace at a gap longer than the limit: C finished on day 5, F started on day 12', () => {
+    const final = states[3].schedule;
+    expect(asBuiltPath(final, model.project.links, 7 * 8)).toEqual(['A', 'C', 'F', 'H']); // gap of exactly 7 days is kept
+    expect(asBuiltPath(final, model.project.links, 5 * 8)).toEqual(['F', 'H']);
+    // A and C were finished at every scored status date, so the scores do not change
+    expect(studyProject(model, states, 5, 5).totals).toEqual(st.totals);
   });
 
   it('refuses a project whose last period is not complete', () => {
