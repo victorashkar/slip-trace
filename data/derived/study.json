@@ -472,6 +472,107 @@
     }
    }
   ],
+  "earlyWarning": {
+   "projects": 117,
+   "signals": [
+    {
+     "signal": "nearCritical",
+     "k": 2,
+     "pairs": 1394,
+     "moves": 161,
+     "warned": 388,
+     "named": 40,
+     "namedRate": 0.248,
+     "hitRate": 0.103,
+     "newCritical": 667,
+     "listedAhead": {
+      "atLeast1": 150,
+      "atLeast2": 62,
+      "atLeast3": 23
+     }
+    },
+    {
+     "signal": "nearCritical",
+     "k": 5,
+     "pairs": 1394,
+     "moves": 161,
+     "warned": 820,
+     "named": 73,
+     "namedRate": 0.453,
+     "hitRate": 0.089,
+     "newCritical": 667,
+     "listedAhead": {
+      "atLeast1": 322,
+      "atLeast2": 141,
+      "atLeast3": 64
+     }
+    },
+    {
+     "signal": "nearCritical",
+     "k": 10,
+     "pairs": 1394,
+     "moves": 161,
+     "warned": 984,
+     "named": 103,
+     "namedRate": 0.64,
+     "hitRate": 0.105,
+     "newCritical": 667,
+     "listedAhead": {
+      "atLeast1": 448,
+      "atLeast2": 288,
+      "atLeast3": 144
+     }
+    },
+    {
+     "signal": "eroding",
+     "k": 2,
+     "pairs": 1394,
+     "moves": 161,
+     "warned": 51,
+     "named": 21,
+     "namedRate": 0.13,
+     "hitRate": 0.412,
+     "newCritical": 667,
+     "listedAhead": {
+      "atLeast1": 43,
+      "atLeast2": 0,
+      "atLeast3": 0
+     }
+    },
+    {
+     "signal": "eroding",
+     "k": 5,
+     "pairs": 1394,
+     "moves": 161,
+     "warned": 97,
+     "named": 39,
+     "namedRate": 0.242,
+     "hitRate": 0.402,
+     "newCritical": 667,
+     "listedAhead": {
+      "atLeast1": 144,
+      "atLeast2": 1,
+      "atLeast3": 0
+     }
+    },
+    {
+     "signal": "eroding",
+     "k": 10,
+     "pairs": 1394,
+     "moves": 161,
+     "warned": 149,
+     "named": 56,
+     "namedRate": 0.348,
+     "hitRate": 0.376,
+     "newCritical": 667,
+     "listedAhead": {
+      "atLeast1": 221,
+      "atLeast2": 56,
+      "atLeast3": 1
+     }
+    }
+   ]
+  },
   "perProject": [
    {
     "code": "C2011-05",
@@ -5265,6 +5366,107 @@
     }
    }
   ],
+  "earlyWarning": {
+   "projects": 117,
+   "signals": [
+    {
+     "signal": "nearCritical",
+     "k": 2,
+     "pairs": 1394,
+     "moves": 188,
+     "warned": 382,
+     "named": 44,
+     "namedRate": 0.234,
+     "hitRate": 0.115,
+     "newCritical": 707,
+     "listedAhead": {
+      "atLeast1": 121,
+      "atLeast2": 47,
+      "atLeast3": 11
+     }
+    },
+    {
+     "signal": "nearCritical",
+     "k": 5,
+     "pairs": 1394,
+     "moves": 188,
+     "warned": 743,
+     "named": 85,
+     "namedRate": 0.452,
+     "hitRate": 0.114,
+     "newCritical": 707,
+     "listedAhead": {
+      "atLeast1": 267,
+      "atLeast2": 131,
+      "atLeast3": 58
+     }
+    },
+    {
+     "signal": "nearCritical",
+     "k": 10,
+     "pairs": 1394,
+     "moves": 188,
+     "warned": 863,
+     "named": 121,
+     "namedRate": 0.644,
+     "hitRate": 0.14,
+     "newCritical": 707,
+     "listedAhead": {
+      "atLeast1": 443,
+      "atLeast2": 217,
+      "atLeast3": 92
+     }
+    },
+    {
+     "signal": "eroding",
+     "k": 2,
+     "pairs": 1394,
+     "moves": 188,
+     "warned": 66,
+     "named": 23,
+     "namedRate": 0.122,
+     "hitRate": 0.348,
+     "newCritical": 707,
+     "listedAhead": {
+      "atLeast1": 55,
+      "atLeast2": 4,
+      "atLeast3": 3
+     }
+    },
+    {
+     "signal": "eroding",
+     "k": 5,
+     "pairs": 1394,
+     "moves": 188,
+     "warned": 127,
+     "named": 44,
+     "namedRate": 0.234,
+     "hitRate": 0.346,
+     "newCritical": 707,
+     "listedAhead": {
+      "atLeast1": 136,
+      "atLeast2": 6,
+      "atLeast3": 4
+     }
+    },
+    {
+     "signal": "eroding",
+     "k": 10,
+     "pairs": 1394,
+     "moves": 188,
+     "warned": 181,
+     "named": 63,
+     "namedRate": 0.335,
+     "hitRate": 0.348,
+     "newCritical": 707,
+     "listedAhead": {
+      "atLeast1": 281,
+      "atLeast2": 54,
+      "atLeast3": 4
+     }
+    }
+   ]
+  },
   "perProject": [
    {
     "code": "C2011-05",
@@ -9780,6 +9982,6 @@
  },
  "seconds": {
   "readWorkbooks": 8,
-  "total": 8.5
+  "total": 8.6
  }
 }

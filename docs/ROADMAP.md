@@ -19,11 +19,12 @@ mattered.
 - Study split by whether the path ever moved; per-project table with a filter.
 - As-built trace sensitivity: the study rerun with the trace stopping at long gaps.
 - Plan check in the page: stored starts later or earlier than logic, by activity, with the predecessor that sets the logic date.
+- Early warning of a path move: near-critical and shrinking-float signals scored against the next status date. Result: shrinking float is right about 4 times in 10 against a base rate near 1 in 10, but only one status date ahead.
 - What-if status update: type remaining durations or "cannot start before" dates at a status date, replayed in the page in both modes with the change, path entries and exits and new "why" rows; hand-checked in both modes.
 
 ## Next sessions
 
 1. **Sector breakdown.** Join the DSLIB analysis sheet (sector, size) to report the rule study by sector, with counts so small groups are not over-read.
 2. **Network view.** An SVG activity-on-node drawing of the current driving path and its neighbours for small projects, next to the Gantt.
-3. **A lead indicator for "the path is about to move".** The split shows the baseline list is fine until the path moves; test whether float erosion on non-critical work in the previous period predicts a path change, and how early.
+3. **Early-warning flag in the page.** The shrinking-float list is the one signal that beat chance; show it beside the slippage table at each status date, labelled with its measured hit rate.
 4. **GitHub Pages deployment** from CI (`dist/` is already a static site with relative paths), once the data terms are confirmed for hosting the extract.

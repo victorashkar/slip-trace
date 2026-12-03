@@ -92,7 +92,7 @@ flowchart LR
   C --> P[replay.ts<br/>schedule at each status date]
   P --> S[slippage.ts<br/>variance, path changes, drivers]
   P --> A[agreement.ts<br/>check against stored dates]
-  P --> W[rulestudy.ts<br/>as-built path, watch-list scores]
+  P --> W[rulestudy.ts + leadindicator.ts<br/>as-built path, watch-list scores,<br/>early warning]
   S --> D[(SQLite via sql.js<br/>db.ts + sql/*.sql)]
   W --> J[data/derived/study.json]
   I --> E[data/extract/projects.json<br/>6 real projects, committed]
@@ -114,6 +114,7 @@ flowchart LR
 | `src/slippage.ts` | per-period slippage report |
 | `src/agreement.ts` | compare computed dates with the stored ones |
 | `src/rulestudy.ts` | as-built path and watch-list scoring |
+| `src/leadindicator.ts` | early-warning signals for a path move, scored against the next status date |
 | `src/db.ts`, `sql/*.sql`, `src/kpi.ts` | SQLite tables, named KPI queries, SQL typed by a person (rolled back) |
 | `src/csv.ts` | rows to CSV for the export buttons |
 | `src/pipeline.ts` | one project through all steps, with the reason when a step cannot run |
@@ -200,6 +201,34 @@ Widening the low-float threshold trades catches for noise (levelled mode):
 | Caught | 65.3% | 70.5% | 74.9% | 79.5% | 83.7% |
 | Listed but not driving | 27.8% | 30.3% | 34.4% | 42.6% | 49.4% |
 
+**Can the schedule warn that the path is about to move?** At each status
+date a signal lists unfinished non-critical work with float at or below k
+working days; the "shrinking" variant keeps only work whose float fell since
+the previous status date. It is scored against the next status date: did the
+path move to new work, and was that work on the list? Over 117 projects with
+two or more status dates (levelled mode), the path moved to new work in 161 of
+1,394 steps (11.5%), so a warning at every date would be right 11.5% of the
+time.
+
+| Signal | k | Status dates with a warning | Moves named one date ahead | Warnings followed by a named move |
+|---|---|---|---|---|
+| Float at or below k | 2 | 388 (27.8%) | 40 / 161 (24.8%) | 10.3% |
+| Float at or below k | 5 | 820 (58.8%) | 73 / 161 (45.3%) | 8.9% |
+| Float at or below k | 10 | 984 (70.6%) | 103 / 161 (64.0%) | 10.5% |
+| Float at or below k and shrinking | 2 | 51 (3.7%) | 21 / 161 (13.0%) | 41.2% |
+| Float at or below k and shrinking | 5 | 97 (7.0%) | 39 / 161 (24.2%) | 40.2% |
+| Float at or below k and shrinking | 10 | 149 (10.7%) | 56 / 161 (34.8%) | 37.6% |
+
+A low float alone is no better than chance at saying the path will move next
+period: about one warning in ten comes true, the same as the base rate.
+Shrinking float is rarer and much more telling: four warnings in ten come true.
+But it names only a quarter to a third of the moves, and almost always just one
+status date ahead (at k = 5, 21.6% of the 667 newly critical activities were
+on the list the date before, 0.1% two dates before). So it is a useful flag
+for the next report, not an early forecast. Logic mode gives the same picture
+(34.6% to 34.8% of shrinking-float warnings come true against a 13.5% base
+rate).
+
 Other findings:
 
 - The critical path changed from one status date to the next in 212 of 1,262
@@ -244,6 +273,8 @@ What you can do on the page:
 
 - pick a project and drag the status-period slider; the Gantt, KPI tiles,
   "why the forecast finish is ..." rows and the slippage table follow;
+- read the study tables below the page sections, including whether a
+  shrinking-float signal warned of a path move one status date ahead;
 - click a KPI tile, or "Show SQL", to read the query behind a number; edit it
   and press Run (`:code` and `:period` are filled in from the controls). An
   empty box, a SQLite error or a second statement gets a plain message, and
@@ -276,7 +307,7 @@ margin to the next-longest path.*
 Other commands:
 
 ```bash
-npm test              # 315 tests, offline: hand-checked fixtures + committed real extract
+npm test              # 322 tests, offline: hand-checked fixtures + committed real extract
 npm run build         # static site in dist/
 npm run test:ui       # after build: drives the built page in headless Chrome (set CHROME_PATH if needed)
 npm run bench         # timing on the committed extract

@@ -217,6 +217,39 @@ has not moved, the baseline list and the recalculated list are nearly the same
 list. A coordinator can see which group a project is in as the status dates
 come in, because the page marks every period where the path changed.
 
+### Can the schedule warn that the path is about to move?
+
+The study above shows the baseline list works until the path moves. So the
+next question is whether a coordinator can see a move coming. Two signals,
+each with a float limit k (working days), list unfinished work that is **not**
+critical yet:
+
+- **near-critical**: float at or below k;
+- **shrinking**: float at or below k *and* smaller than at the previous status
+  date (or than in the baseline, at the first one).
+
+A signal is scored at each status date against the next one: did some work
+become critical that was not critical before (the path "moved to new work"),
+and was that work on the list?
+
+In the example (k = 5), unfinished non-critical work and its float is: day 5:
+E 4, F 5 (the same as in the baseline); day 9: E 2, F 1; day 12: G 2 (G had 0
+at day 9). F becomes critical at day 12.
+
+| Status date | Near-critical list | Shrinking list | Path moved to new work by the next date? |
+|---|---|---|---|
+| day 5 | E, F | none (no float has fallen yet) | no |
+| day 9 | E, F | E, F | yes: F |
+| day 12 | G | none (G's float grew) | no |
+
+Near-critical warned three times and was right once (1 in 3), but it had F on
+its list two status dates ahead. Shrinking warned once and was right (1 in
+1), one date ahead. On the real projects the pattern holds: shrinking float
+is right about 4 times in 10, near-critical float about 1 in 10, which is no
+better than warning every time. Shrinking float almost never shows a move more
+than one status date ahead. These counts are in
+`test/leadindicator.test.ts`.
+
 ## 10. Two ways to read the baseline
 
 The stored DSLIB baselines are not always the earliest dates the logic allows:

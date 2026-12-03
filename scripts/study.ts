@@ -9,6 +9,7 @@ import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { IngestError, readProject } from '../src/ingest.js';
 import { analyze, type Analysis } from '../src/pipeline.js';
 import { compactProject, type ExtractFile } from '../src/extract.js';
+import { SIGNALS, SIGNAL_LABELS, hitRate, namedRate, poolWarnings, scoreWarnings } from '../src/leadindicator.js';
 import { RULES, RULE_LABELS, catchRate, falseAlarmRate, poolRules, studyProject, type RuleCounts, type RuleName } from '../src/rulestudy.js';
 import type { Mode } from '../src/replay.js';
 import type { Project } from '../src/types.js';
@@ -18,6 +19,8 @@ const SENSITIVITY_DAYS = [0, 2, 5, 10, 20];
 // as-built trace: stop at a gap longer than this many working days (null = never stop)
 const MAX_GAP_DAYS = [null, 20, 10, 5, 0];
 const EXTRACT_SIZE = 6;
+// early warning of a path move: float thresholds k in working days
+const WARNING_DAYS = [2, 5, 10];
 
 const manifest = JSON.parse(readFileSync('data/raw/MANIFEST.json', 'utf8')) as { source: string; sha256: string; retrieved: string; excelDir: string };
 const dir = manifest.excelDir;
@@ -107,6 +110,29 @@ function runMode(mode: Mode) {
     const best = Math.max(...RULES.map((r) => catchRate(p.rules[r]) ?? -1));
     for (const r of RULES) if ((catchRate(p.rules[r]) ?? -1) === best) wins[r]++;
   }
+  // early warning: every project with two or more status periods, finished or not
+  const tracked = analyses.filter((a) => a.reports.length >= 2);
+  const earlyWarning = {
+    projects: tracked.length,
+    signals: SIGNALS.flatMap((signal) =>
+      WARNING_DAYS.map((k) => {
+        const c = poolWarnings(tracked.map((a) => scoreWarnings(a.reports, signal, k)));
+        const lead = (n: number) => c.leadPeriods.filter((x) => x >= n).length;
+        return {
+          signal,
+          k,
+          pairs: c.pairs,
+          moves: c.moves,
+          warned: c.warned,
+          named: c.named,
+          namedRate: round(namedRate(c) ?? NaN),
+          hitRate: round(hitRate(c) ?? NaN),
+          newCritical: c.leadPeriods.length,
+          listedAhead: { atLeast1: lead(1), atLeast2: lead(2), atLeast3: lead(3) },
+        };
+      }),
+    ),
+  };
   const finals = perProject.map((p) => p.finalSlipDays).sort((a, b) => a - b);
   return {
     analyses,
@@ -125,6 +151,7 @@ function runMode(mode: Mode) {
       bestOrTiedBestCatchRate: wins,
       lowFloatThresholdSensitivity: sensitivity,
       asBuiltGapSensitivity: asBuiltGap,
+      earlyWarning,
       perProject,
     },
   };
@@ -210,6 +237,15 @@ for (const [mode, R] of [['levelled', levelled.out], ['logic', logic.out]] as co
   console.log('\nAs-built trace stops at gaps over | mean path length | ' + RULES.map((r) => `${RULE_LABELS[r]} caught / not driving`).join(' | '));
   for (const g of R.asBuiltGapSensitivity)
     console.log(`${g.maxGapDays === null ? 'never' : `${g.maxGapDays} d`} | ${g.meanPathLength} | ${RULES.map((r) => `${pct(g.pooled[r].catchRate)} / ${pct(g.pooled[r].falseAlarmRate)}`).join(' | ')}`);
+  const W = R.earlyWarning;
+  const first = W.signals[0];
+  console.log(`\nEarly warning of a path move (${W.projects} projects, ${first.pairs} pairs of status dates, ${first.moves} moves to new work = ${pct(first.moves / first.pairs)} of pairs)`);
+  console.log('| Signal | k | Dates with a warning | Moves named one date ahead | Warnings followed by a named move | New critical activities listed at least 1 / 2 / 3 dates ahead |');
+  console.log('|---|---|---|---|---|---|');
+  for (const w of W.signals)
+    console.log(
+      `| ${SIGNAL_LABELS[w.signal]} | ${w.k} | ${w.warned} (${pct(w.warned / w.pairs)}) | ${w.named} / ${w.moves} (${pct(w.namedRate)}) | ${pct(w.hitRate)} | ${[w.listedAhead.atLeast1, w.listedAhead.atLeast2, w.listedAhead.atLeast3].map((n) => pct(n / w.newCritical)).join(' / ')} of ${w.newCritical} |`,
+    );
   console.log('\nLow-float threshold | caught | false alarms');
   for (const s of R.lowFloatThresholdSensitivity) console.log(`${s.days} d | ${pct(s.catchRate)} | ${pct(s.falseAlarmRate)}`);
 }

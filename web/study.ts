@@ -1,12 +1,25 @@
 // The watch-list study section: pooled results in both scheduling modes, the
 // split by whether the critical path ever moved, and one row per project.
 import type { Row } from '../src/db.js';
+import { SIGNAL_LABELS, type Signal } from '../src/leadindicator.js';
 import { RULES, RULE_LABELS, catchRate, type RuleCounts, type RuleName } from '../src/rulestudy.js';
 import { esc, pct, table } from './html.js';
 
 type Rated = RuleCounts & { catchRate: number; falseAlarmRate: number };
 interface Group { projects: number; pooled: Record<RuleName, Rated> }
 export interface StudyProject { code: string; name: string; activities: number; periods: number; pathChanges: number; finalSlipDays: number; rules: Record<RuleName, RuleCounts> }
+export interface WarningSummary {
+  signal: Signal;
+  k: number;
+  pairs: number;
+  moves: number;
+  warned: number;
+  named: number;
+  namedRate: number;
+  hitRate: number;
+  newCritical: number;
+  listedAhead: { atLeast1: number; atLeast2: number; atLeast3: number };
+}
 export interface ModeSummary {
   studied: number;
   activitiesStudied: number;
@@ -16,6 +29,7 @@ export interface ModeSummary {
   pooled: Record<RuleName, Rated>;
   byPathMovement: { moved: Group; neverMoved: Group };
   asBuiltGapSensitivity: { maxGapDays: number | null; meanPathLength: number; pooled: Record<RuleName, Rated> }[];
+  earlyWarning: { projects: number; signals: WarningSummary[] };
   perProject?: StudyProject[];
 }
 export interface StudySite { thresholdDays: number; retrieved: string; inventory: { files: number; read: number }; levelled: ModeSummary; logic: ModeSummary }
@@ -64,7 +78,21 @@ export function studyHtml(site: StudySite): string {
   <table><thead><tr><th>Trace stops at gaps over</th><th class="num">Mean path length</th>${RULES.map((r) => `<th class="num">${RULE_LABELS[r]}: caught / not driving</th>`).join('')}</tr></thead><tbody>${L.asBuiltGapSensitivity
     .map((g) => `<tr><td>${g.maxGapDays === null ? 'never (default)' : `${g.maxGapDays} working days`}</td><td class="num">${g.meanPathLength}</td>${RULES.map((r) => `<td class="num">${pct(g.pooled[r].catchRate)} / ${pct(g.pooled[r].falseAlarmRate)}</td>`).join('')}</tr>`)
     .join('')}</tbody></table>
+  ${earlyWarningHtml(L.earlyWarning)}
   <p class="hint">Computed by <code>npm run study</code> on DSLIB release data retrieved ${esc(site.retrieved)}; ${site.inventory.read} of ${site.inventory.files} workbooks readable. "Levelled" keeps unstarted work no earlier than its stored baseline start; "logic-only" uses classic CPM early dates.</p>`;
+}
+
+function earlyWarningHtml(w: ModeSummary['earlyWarning']): string {
+  const { pairs, moves } = w.signals[0];
+  const rows = w.signals
+    .map(
+      (s) =>
+        `<tr><td>${esc(SIGNAL_LABELS[s.signal])}</td><td class="num">${s.k}</td><td class="num">${s.warned} (${pct(s.warned / s.pairs)})</td><td class="num">${s.named} / ${s.moves} (${pct(s.namedRate)})</td><td class="num">${pct(s.hitRate)}</td><td class="num">${pct(s.listedAhead.atLeast2 / s.newCritical)}</td></tr>`,
+    )
+    .join('');
+  return `<h3>Can the schedule warn that the path is about to move?</h3>
+  <p class="hint">At each status date, a signal lists unfinished non-critical work with float at or below k working days (optionally only if that float shrank since the last status date). It is scored against the next status date: did the path move to new work, and was that work on the list? ${w.projects} projects with two or more status dates; the path moved to new work in ${moves} of ${pairs} steps (${pct(moves / pairs)}), which is what a warning at every date would score. Levelled mode.</p>
+  <table><thead><tr><th>Signal</th><th class="num">k (working days)</th><th class="num">Status dates with a warning</th><th class="num">Moves named one date ahead</th><th class="num">Warnings followed by a named move</th><th class="num">New critical work listed 2+ dates ahead</th></tr></thead><tbody>${rows}</tbody></table>`;
 }
 
 export function projectTableHtml(rows: Row[]): string {

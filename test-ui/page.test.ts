@@ -205,6 +205,16 @@ describe('the built page in a browser', () => {
     expect(readFileSync(await dl.path(), 'utf8').trimEnd().split('\r\n')).toHaveLength(a.mismatches.length + 1);
   });
 
+  it('shows the early-warning table with the counts from the study', async () => {
+    await open('');
+    const w = JSON.parse(readFileSync('data/derived/study.json', 'utf8')).levelled.earlyWarning;
+    const rows = page.locator('#study table').filter({ hasText: 'Moves named one date ahead' }).locator('tbody tr');
+    expect(await rows.count()).toBe(w.signals.length);
+    const s = w.signals.find((x: { signal: string; k: number }) => x.signal === 'eroding' && x.k === 5);
+    const cells = await rows.nth(w.signals.indexOf(s)).locator('td').allInnerTexts();
+    expect(cells[3]).toBe(`${s.named} / ${s.moves} (${(100 * s.namedRate).toFixed(1)}%)`);
+  });
+
   it('raised no script errors', () => {
     expect(errors).toEqual([]);
   });
