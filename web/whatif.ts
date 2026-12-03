@@ -1,10 +1,11 @@
-// The what-if panel: one input per unfinished activity, and the result of the
+// The what-if panel: per unfinished activity a remaining-duration box and, if
+// it has not started, a "cannot start before" date; then the result of the
 // recalculation in both scheduling modes with the new driving path.
 import { isoDate } from '../src/calendar.js';
 import type { Row } from '../src/db.js';
 import type { ProjectModel } from '../src/replay.js';
 import type { TrackingPeriod } from '../src/types.js';
-import { reportedRemainingDays, type RemainingEdit, type WhatIf } from '../src/whatif.js';
+import { reportedRemainingDays, type TypedEdit, type WhatIf } from '../src/whatif.js';
 import { esc, table } from './html.js';
 
 const shown = (d: number) => String(Math.round(d * 100) / 100);
@@ -13,21 +14,39 @@ export function inputsHtml(model: ProjectModel, period: TrackingPeriod): string 
   const remaining = reportedRemainingDays(model, period);
   if (!remaining.size) return '<p class="hint">Every activity is finished at this status date, so there is nothing left to change.</p>';
   const status = new Map(period.rows.map((r) => [r.id, r.status]));
+  const firstDay = isoDate(Math.floor(period.statusDate) + 1);
   const rows = model.project.activities
     .filter((a) => remaining.has(a.id))
     .map((a) => {
       const d = shown(remaining.get(a.id)!);
-      return `<tr><td>${esc(a.id)}</td><td class="name">${esc(a.name)}</td><td>${esc(status.get(a.id) ?? 'Not Started')}</td><td class="num">${d}</td><td class="num"><input class="remaining" data-id="${esc(a.id)}" data-reported="${d}" value="${d}" inputmode="decimal" aria-label="New remaining working days for ${esc(a.id)}" /></td></tr>`;
+      const st = status.get(a.id) ?? 'Not Started';
+      const id = esc(a.id);
+      const date = st === 'Not Started' ? `<input class="start-date" type="date" min="${firstDay}" data-id="${id}" data-reported="" aria-label="Cannot start before, for ${id}" />` : '';
+      return `<tr><td>${id}</td><td class="name">${esc(a.name)}</td><td>${esc(st)}</td><td class="num">${d}</td><td class="num"><input class="remaining" data-id="${id}" data-reported="${d}" value="${d}" inputmode="decimal" aria-label="New remaining working days for ${id}" /></td><td>${date}</td></tr>`;
     })
     .join('');
-  return `<table><thead><tr><th>ID</th><th>Activity</th><th>Status</th><th class="num">Reported remaining</th><th class="num">New remaining</th></tr></thead><tbody>${rows}</tbody></table>`;
+  return `<table><thead><tr><th>ID</th><th>Activity</th><th>Status</th><th class="num">Reported remaining</th><th class="num">New remaining</th><th>Cannot start before</th></tr></thead><tbody>${rows}</tbody></table>`;
 }
 
-/** The boxes whose text differs from what the file reports. */
-export function changedInputs(root: HTMLElement): RemainingEdit[] {
-  return [...root.querySelectorAll<HTMLInputElement>('input.remaining')]
-    .filter((i) => i.value.trim() !== i.dataset.reported)
-    .map((i) => ({ id: i.dataset.id!, text: i.value }));
+/** The boxes whose text differs from what the file reports, merged by activity. */
+export function changedInputs(root: HTMLElement): TypedEdit[] {
+  const edits = new Map<string, TypedEdit>();
+  for (const i of root.querySelectorAll<HTMLInputElement>('input.remaining, input.start-date')) {
+    if (i.value.trim() === i.dataset.reported) continue;
+    const id = i.dataset.id!;
+    const e = edits.get(id) ?? edits.set(id, { id }).get(id)!;
+    if (i.classList.contains('remaining')) e.remaining = i.value;
+    else e.startNotBefore = i.value;
+  }
+  return [...edits.values()];
+}
+
+/** "F remaining 6 days, H not before 2011-08-23" */
+export function describeEdits(edits: TypedEdit[]): string {
+  return edits
+    .flatMap((e) => [e.remaining !== undefined ? `${e.id} remaining ${e.remaining.trim()} days` : '', e.startNotBefore ? `${e.id} not before ${e.startNotBefore}` : ''])
+    .filter(Boolean)
+    .join(', ');
 }
 
 const ids = (list: string[]) => (list.length ? list.join(', ') : '-');

@@ -62,7 +62,8 @@ The data is public research data; nothing here is any employer's work or data.
   start: an actual date, a named link (with its type and lag), a "not earlier
   than" planned start, or the status date. The page walks the driving path back
   from the finish and prints that reason for each step.
-- **What if.** A person types new remaining durations at a status date; the
+- **What if.** A person types new remaining durations, or "cannot start
+  before" dates for work not started, at a status date; the
   page replays that date in both modes and shows the change in the finish,
   the path entries and exits, and the new "why" rows.
 - **KPIs in SQL.** The replayed projects are loaded into SQLite (sql.js). Each
@@ -108,7 +109,7 @@ flowchart LR
 | `src/ingest.ts` | read one DSLIB workbook into a typed project |
 | `src/cpm.ts` | forward/backward pass, float, what set each start, cycle check, driving path |
 | `src/explain.ts` | the driving path at a status date, with the reason for each step |
-| `src/whatif.ts` | a status date replayed with typed remaining durations, and the messages for bad input |
+| `src/whatif.ts` | a status date replayed with typed remaining durations and start dates, and the messages for bad input |
 | `src/replay.ts` | baseline and status-date schedules |
 | `src/slippage.ts` | per-period slippage report |
 | `src/agreement.ts` | compare computed dates with the stored ones |
@@ -249,11 +250,12 @@ What you can do on the page:
   anything that writes is rolled back, so the page data cannot be changed;
 - export the slippage table, the driving path, a query result or the
   per-project study table as CSV;
-- in "What if", type a new remaining duration for any unfinished activity
-  and press Recalculate: the table gives the forecast finish before and after
+- in "What if", type a new remaining duration for any unfinished activity,
+  or a "cannot start before" date for one not started, and press Recalculate: the table gives the forecast finish before and after
   in levelled and logic mode, which activities joined or left the critical
   path, and the new driving path with reasons (both exportable as CSV). An
-  empty, negative or non-numeric value is named by activity; nothing is saved;
+  empty, negative or non-numeric value, or a date not after the status date,
+  is named by activity; nothing is saved;
 - read the plan check for the selected project: every stored start that is
   later or earlier than its links allow, by how many working days, and which
   predecessor sets the logic date (CSV export);
@@ -274,7 +276,7 @@ margin to the next-longest path.*
 Other commands:
 
 ```bash
-npm test              # 308 tests, offline: hand-checked fixtures + committed real extract
+npm test              # 315 tests, offline: hand-checked fixtures + committed real extract
 npm run build         # static site in dist/
 npm run test:ui       # after build: drives the built page in headless Chrome (set CHROME_PATH if needed)
 npm run bench         # timing on the committed extract
@@ -307,8 +309,8 @@ npm run screenshot    # docs/screenshot.png, docs/whatif.png and docs/status-rep
   six-project extract (to keep the download small and the data terms simple);
   other projects need `npm run fetch` and a change to the extract list.
   You cannot load your own project file; the what-if panel changes remaining
-  durations only (not actual dates, links or the calendar) and does not save
-  them.
+  durations and start dates of unstarted work only (not actual dates, links or
+  the calendar) and does not save them.
 - **One calendar per project**, as in the files. Lags in weeks are read as
   working days per week times hours per day; the files do not say which
   convention the tool used.

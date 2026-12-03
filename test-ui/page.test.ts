@@ -13,7 +13,7 @@ import { openDatabase, readSql } from '../src/sqlfiles.js';
 import { chromePath } from '../scripts/chrome.js';
 import { checkAgreement } from '../src/agreement.js';
 import { buildModel } from '../src/replay.js';
-import { whatIf } from '../src/whatif.js';
+import { serialOfIsoDate, whatIf } from '../src/whatif.js';
 
 const PORT = 4179;
 let server: PreviewServer;
@@ -147,7 +147,7 @@ describe('the built page in a browser', () => {
     const t = p.periods.find((x) => x.index === 7)!;
     for (const [n, mode] of [[0, 'levelled'], [1, 'logic']] as const) {
       const m = buildModel(p, mode);
-      const w = whatIf(m, t, new Map([['753', 0]]));
+      const w = whatIf(m, t, { remainingH: new Map([['753', 0]]), startNotBefore: new Map() });
       const row = await cells(n);
       expect(row.slice(3), mode).toEqual([String(w.changeDays), String(w.slipAfterDays), w.entered.join(', ') || '-', w.left.join(', ') || '-']);
     }
@@ -156,6 +156,21 @@ describe('the built page in a browser', () => {
     const [dl] = await Promise.all([page.waitForEvent('download'), page.click('#whatif-csv')]);
     expect(dl.suggestedFilename()).toBe('C2013-03_period7_whatif.csv');
     expect(readFileSync(await dl.path(), 'utf8').trimEnd().split('\r\n')).toHaveLength(3);
+  });
+
+  it('moves the finish by the delay when the driving activity cannot start before a later date', async () => {
+    await open('?project=C2013-03&period=7');
+    // status date Thu 30 Nov 2006; 753 would start Fri 1 Dec. Not before Mon 11 Dec is 6 working days later
+    await page.locator('input.start-date[data-id="753"]').fill('2006-12-11');
+    await page.click('#whatif-run');
+    expect(await page.locator('#whatif-msg').innerText()).toBe('Recalculated with 753 not before 2006-12-11.');
+    const p = extract.projects.find((x) => x.code === 'C2013-03')!;
+    const m = buildModel(p, 'levelled');
+    const w = whatIf(m, p.periods.find((x) => x.index === 7)!, { remainingH: new Map(), startNotBefore: new Map([['753', serialOfIsoDate('2006-12-11')!]]) });
+    const row = await page.locator('#whatif-result table').first().locator('tbody tr').first().locator('td').allInnerTexts();
+    expect(row[3]).toBe(String(w.changeDays));
+    expect(row[3]).toBe('6');
+    expect(await page.locator('#whatif-result table').nth(1).locator('tbody tr').first().locator('td').last().innerText()).toBe('Cannot start before 2006-12-11, the date entered in the what-if.');
   });
 
   it('names the activity when a typed remaining duration is empty or not a number, and says when nothing changed', async () => {
@@ -168,6 +183,13 @@ describe('the built page in a browser', () => {
     const msg = await page.locator('#whatif-msg').innerText();
     expect(msg).toContain('Remaining duration of activity 753 is empty');
     expect(msg).toContain('Remaining duration of activity 754 is "-2"');
+    await page.locator('input.remaining[data-id="753"]').fill('253');
+    await page.locator('input.remaining[data-id="754"]').fill('250');
+    await page.locator('input.start-date[data-id="753"]').fill('2006-11-30');
+    await page.click('#whatif-run');
+    expect(await page.locator('#whatif-msg').innerText()).toBe(
+      'Start date of activity 753 is 2006-11-30, on or before the status date 2006-11-30: work not started can already start no earlier than the status date.',
+    );
     expect(await page.locator('#whatif-result').innerHTML()).toBe('');
   });
 

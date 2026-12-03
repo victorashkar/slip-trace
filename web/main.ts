@@ -13,7 +13,7 @@ import { esc, table } from './html.js';
 import { reportHtml } from './report.js';
 import { resolveSelection } from './selection.js';
 import { mismatchRows, planCheckHtml } from './plancheck.js';
-import { changedInputs, comparisonRows, drivingRows, inputsHtml, resultHtml } from './whatif.js';
+import { changedInputs, comparisonRows, describeEdits, drivingRows, inputsHtml, resultHtml } from './whatif.js';
 import { projectRows, projectTableHtml, studyHtml, type StudySite } from './study.js';
 
 const SQL_FILES = import.meta.glob('../sql/*.sql', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
@@ -119,17 +119,17 @@ async function main() {
     $('whatif-result').innerHTML = '';
     exports.whatIf = [];
     exports.whatIfWhy = [];
-    if (!edits.length) return whatIfMessage('Nothing to recalculate: change at least one remaining duration first.', true);
+    if (!edits.length) return whatIfMessage('Nothing to recalculate: change a remaining duration or enter a start date first.', true);
     const parsed = parseEdits(levelled, trackingPeriod(levelled, period.no), edits);
     if (!parsed.ok) return whatIfMessage(parsed.messages.join(' '), true);
     const byMode: [string, ReturnType<typeof whatIf>][] = [
-      ['levelled (plan dates kept)', whatIf(levelled, trackingPeriod(levelled, period.no), parsed.remainingH)],
-      ['logic only', whatIf(logic, trackingPeriod(logic, period.no), parsed.remainingH)],
+      ['levelled (plan dates kept)', whatIf(levelled, trackingPeriod(levelled, period.no), parsed.update)],
+      ['logic only', whatIf(logic, trackingPeriod(logic, period.no), parsed.update)],
     ];
     exports.whatIf = comparisonRows(byMode);
     exports.whatIfWhy = drivingRows(levelled, byMode[0][1]);
     $('whatif-result').innerHTML = resultHtml(exports.whatIf, exports.whatIfWhy);
-    whatIfMessage(`Recalculated with ${edits.map((e) => `${e.id} = ${e.text.trim()} days`).join(', ')}.`);
+    whatIfMessage(`Recalculated with ${describeEdits(edits)}.`);
   }
   function render() {
     const { p, period } = current();

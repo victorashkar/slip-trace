@@ -298,11 +298,12 @@ button; the file opens in a spreadsheet.
 
 ## 14. Your own status update ("what if")
 
-A coordinator often hears a new estimate before it is in the plan: "F will
-take 6 days, not 4". The what-if panel lets you type a new **remaining
-duration** (working days) for any activity not finished at the selected status
-date and recalculates the schedule from that date with the same rules as
-section 7. It shows the forecast finish before and after, the change, which
+A coordinator often hears news before it is in the plan: "F will take 6
+days, not 4", or "the steel for F arrives on the 23rd, it cannot start
+before". The what-if panel lets you type a new **remaining duration**
+(working days) for any activity not finished at the selected status date, and
+a **cannot start before** date for any activity not yet started, and
+recalculates the schedule from that date with the same rules as section 7. It shows the forecast finish before and after, the change, which
 activities joined or left the critical path, and the new "why" rows. Nothing
 is saved: the stored data and the rest of the page stay as they were.
 
@@ -322,10 +323,31 @@ and the finish is day 17. Check two changes by hand:
     for F, which ends on day 13; H runs 13-16 and the finish comes **1 day
     earlier**. F becomes critical.
 
+A start date works like the planned start in levelled mode: the activity
+starts on the later of that date and what its links allow. The status date
+in the example is the end of Thu 18 Aug 2011, so F could start on Fri 19 Aug
+(day 9):
+
+- **F cannot start before Tue 23 Aug (day 11).** F runs 11-15, H 15-18: the
+  finish moves **1 day later** in both modes, and the "why" row for F reads
+  "Cannot start before 2011-08-23, the date entered in the what-if".
+- **F cannot start before Mon 22 Aug (day 10).** F runs 10-14, exactly when G
+  ends, so the finish does not move; but F has used its last day of float and
+  is now critical. A delay inside the float is free once, not twice.
+- A date on a weekend means the next working day; a date on or before the
+  status date is refused, because unstarted work already cannot start in the
+  past.
+
+On a real project the same arithmetic holds: on C2013-03 at the 7th status
+date, activity 753 drives the finish and could start Fri 1 Dec 2006; "not
+before Mon 11 Dec" moves the finish 6 working days.
+
 The panel shows both modes side by side for this reason: the levelled answer
 is what the published plan supports today; the logic answer is what could be
 gained if the later work were re-planned to start as soon as its predecessors
-allow. Typed values must be a number of working days, 0 or more ("2,5" is read
-as 2.5); an empty box, a negative or non-numeric value, or a finished activity
-gets a message naming the activity. These cases are in
+allow. Typed durations must be a number of working days, 0 or more ("2,5" is
+read as 2.5); dates come from the date picker. An empty duration box, a
+negative or non-numeric value, a date that is not after the status date, a
+start date for work already started, or a finished activity gets a message
+naming the activity. These cases are in
 `test/whatif.test.ts`.

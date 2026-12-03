@@ -1,7 +1,8 @@
 // Why the forecast finish is where it is: the driving path at one status date,
 // from the first activity on it to the one that finishes last, with the reason
 // each step starts when it does (an actual date, a link, a planned
-// "not earlier than" date, or the status date).
+// "not earlier than" date, a start date typed in the what-if panel, or the
+// status date).
 import { isoDate } from './calendar.js';
 import { drivingPath, type StartDriver } from './cpm.js';
 import type { PeriodState, ProjectModel } from './replay.js';
@@ -22,10 +23,13 @@ function lagText(lagH: number, hpd: number): string {
   return lagH > 0 ? ` + ${d} d lag` : ` - ${-d} d lead`;
 }
 
-export function explainFinish(model: ProjectModel, st: PeriodState): DrivingStep[] {
+/** `typedStarts`: activities given a "cannot start before" date in a what-if. */
+export function explainFinish(model: ProjectModel, st: PeriodState, typedStarts: Set<string> = new Set()): DrivingStep[] {
   const { cal, hoursPerDay: hpd, project } = model;
   const s = st.schedule;
   const names = new Map(project.activities.map((a) => [a.id, a.name]));
+  const planned = new Map(project.activities.map((a) => [a.id, a.baselineStart]));
+  const heldByPlan = (id: string, es: number) => model.mode === 'levelled' && Math.abs(cal.toOffset(planned.get(id)!) - es) < 1e-6;
   return drivingPath(s, project.links).map((id) => {
     const a = s.byId.get(id)!;
     const status = st.status.get(id)?.status ?? 'Not Started';
@@ -46,6 +50,8 @@ export function explainFinish(model: ProjectModel, st: PeriodState): DrivingStep
         FF: `Cannot finish before ${p} finishes${lag} (finish-to-finish).`,
         SF: `Cannot finish before ${p} starts${lag} (start-to-finish).`,
       }[d.link.type];
+    } else if (d.kind === 'earliest' && typedStarts.has(id) && !heldByPlan(id, a.es)) {
+      reason = `Cannot start before ${start}, the date entered in the what-if.`;
     } else if (d.kind === 'earliest') {
       reason = `Held to its planned start ${start} (the baseline date is kept as "not earlier than").`;
     } else if (d.kind === 'statusDate') {
