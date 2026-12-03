@@ -400,6 +400,105 @@
    "currentCritical": 62,
    "lowFloat": 99
   },
+  "recalculatedVsBaseline": {
+   "all": {
+    "projects": 111,
+    "better": 27,
+    "same": 65,
+    "worse": 19,
+    "medianDifference": 0,
+    "differenceOfMedians": -0.055,
+    "netExtraCaught": 954,
+    "largest": [
+     {
+      "code": "C2016-08",
+      "extraCaught": 329
+     },
+     {
+      "code": "C2014-04",
+      "extraCaught": 259
+     },
+     {
+      "code": "C2011-10",
+      "extraCaught": 253
+     }
+    ]
+   },
+   "byLength": [
+    {
+     "band": "up to 10 status periods",
+     "projects": 69,
+     "better": 9,
+     "same": 51,
+     "worse": 9,
+     "medianDifference": 0,
+     "differenceOfMedians": -0.064,
+     "netExtraCaught": 27,
+     "largest": [
+      {
+       "code": "C2015-01",
+       "extraCaught": 36
+      },
+      {
+       "code": "C2015-07",
+       "extraCaught": 27
+      },
+      {
+       "code": "C2019-08",
+       "extraCaught": 8
+      }
+     ]
+    },
+    {
+     "band": "11 to 20 status periods",
+     "projects": 22,
+     "better": 8,
+     "same": 10,
+     "worse": 4,
+     "medianDifference": 0,
+     "differenceOfMedians": 0.106,
+     "netExtraCaught": 35,
+     "largest": [
+      {
+       "code": "C2016-06",
+       "extraCaught": 29
+      },
+      {
+       "code": "C2016-01",
+       "extraCaught": 15
+      },
+      {
+       "code": "C2013-11",
+       "extraCaught": 6
+      }
+     ]
+    },
+    {
+     "band": "more than 20 status periods",
+     "projects": 20,
+     "better": 10,
+     "same": 4,
+     "worse": 6,
+     "medianDifference": 0.014,
+     "differenceOfMedians": 0.009,
+     "netExtraCaught": 892,
+     "largest": [
+      {
+       "code": "C2016-08",
+       "extraCaught": 329
+      },
+      {
+       "code": "C2014-04",
+       "extraCaught": 259
+      },
+      {
+       "code": "C2011-10",
+       "extraCaught": 253
+      }
+     ]
+    }
+   ]
+  },
   "lowFloatThresholdSensitivity": [
    {
     "days": 0,
@@ -6255,6 +6354,105 @@
    "currentCritical": 66,
    "lowFloat": 104
   },
+  "recalculatedVsBaseline": {
+   "all": {
+    "projects": 111,
+    "better": 36,
+    "same": 61,
+    "worse": 14,
+    "medianDifference": 0,
+    "differenceOfMedians": 0.054,
+    "netExtraCaught": 270,
+    "largest": [
+     {
+      "code": "C2012-13",
+      "extraCaught": 92
+     },
+     {
+      "code": "C2012-15",
+      "extraCaught": 79
+     },
+     {
+      "code": "C2016-08",
+      "extraCaught": 40
+     }
+    ]
+   },
+   "byLength": [
+    {
+     "band": "up to 10 status periods",
+     "projects": 69,
+     "better": 19,
+     "same": 44,
+     "worse": 6,
+     "medianDifference": 0,
+     "differenceOfMedians": 0.063,
+     "netExtraCaught": 99,
+     "largest": [
+      {
+       "code": "C2012-15",
+       "extraCaught": 79
+      },
+      {
+       "code": "C2019-08",
+       "extraCaught": 13
+      },
+      {
+       "code": "C2015-23",
+       "extraCaught": 10
+      }
+     ]
+    },
+    {
+     "band": "11 to 20 status periods",
+     "projects": 22,
+     "better": 7,
+     "same": 10,
+     "worse": 5,
+     "medianDifference": 0,
+     "differenceOfMedians": -0.122,
+     "netExtraCaught": -3,
+     "largest": [
+      {
+       "code": "C2014-03",
+       "extraCaught": 8
+      },
+      {
+       "code": "C2013-02",
+       "extraCaught": 3
+      },
+      {
+       "code": "C2016-02",
+       "extraCaught": 3
+      }
+     ]
+    },
+    {
+     "band": "more than 20 status periods",
+     "projects": 20,
+     "better": 10,
+     "same": 7,
+     "worse": 3,
+     "medianDifference": 0.005,
+     "differenceOfMedians": 0.052,
+     "netExtraCaught": 174,
+     "largest": [
+      {
+       "code": "C2012-13",
+       "extraCaught": 92
+      },
+      {
+       "code": "C2016-08",
+       "extraCaught": 40
+      },
+      {
+       "code": "C2019-03",
+       "extraCaught": 21
+      }
+     ]
+    }
+   ]
+  },
   "lowFloatThresholdSensitivity": [
    {
     "days": 0,
@@ -11995,7 +12193,7 @@
   ]
  },
  "seconds": {
-  "readWorkbooks": 8.3,
-  "total": 8.9
+  "readWorkbooks": 8,
+  "total": 8.6
  }
 }

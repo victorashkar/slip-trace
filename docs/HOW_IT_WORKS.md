@@ -234,10 +234,32 @@ Every table therefore also gives the **median project**: each project's own
 catch rate, sorted, and the middle one taken, so every project has one vote.
 The two answer different questions. Pooled: "of all the driving work in the
 collection, how much did the list catch?". Median: "how well did the list
-do on a typical project?". On the real data they disagree: pooled, the
-recalculated path beats the baseline list by about 10 points; for the median
-project it does about 5 points worse, because the gain sits in a few long
-projects.
+do on a typical project?". On the real data they seem to disagree: pooled,
+the recalculated path beats the baseline list by about 10 points, while its
+median rate is about 5 points below the baseline list's median rate.
+
+That second comparison is a trap. The median of list A's rates and the median
+of list B's rates usually come from two different projects, so their
+difference says nothing about any one project. The fair question is paired:
+take each project, subtract its baseline-list rate from its recalculated-list
+rate, and look at those differences. A small example with three projects of
+20 driving activities each:
+
+| Project | Baseline list caught | Recalculated list caught | Difference |
+|---|---|---|---|
+| X | 12 (60%) | 13 (65%) | +5 points |
+| Y | 14 (70%) | 15 (75%) | +5 points |
+| Z | 16 (80%) | 2 (10%) | -70 points |
+
+Median of the baseline rates: 70%. Median of the recalculated rates: 65%. So
+"the median project does 5 points worse". Yet two of the three projects did
+better, and the median difference is +5 points. On the real data the paired
+answer is plain: in 65 of 111 projects the two lists caught exactly the same
+activities, 27 did better with the recalculated list and 19 worse, and three
+long projects give 841 of the 954 extra activities caught pooled. The page
+shows this table, split by how many status periods a project has: only with
+more than 20 does the recalculated list win clearly more often than it loses
+(`src/pairedrules.ts`).
 The page also splits the projects into two groups: those where the critical
 path changed between two status dates at least once, and those where it never
 did. That answers "when is the simple baseline list good enough?": if the path

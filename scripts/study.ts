@@ -13,6 +13,7 @@ import { readAnalysisSheet, spDifference } from '../src/analysissheet.js';
 import { topology } from '../src/topology.js';
 import { baselineChecks } from '../src/schedulequality.js';
 import { SP_BANDS, median, medianCatchRates, sectorGroup, spBand, summarizeGroups } from '../src/projectgroups.js';
+import { compareByLength, comparePaired } from '../src/pairedrules.js';
 import { SIGNALS, SIGNAL_LABELS, hitRate, namedRate, poolWarnings, scoreWarnings } from '../src/leadindicator.js';
 import { RULES, RULE_LABELS, catchRate, falseAlarmRate, poolRules, studyProject, type RuleCounts, type RuleName } from '../src/rulestudy.js';
 import type { Mode } from '../src/replay.js';
@@ -130,6 +131,14 @@ function runMode(mode: Mode) {
     const best = Math.max(...RULES.map((r) => catchRate(p.rules[r]) ?? -1));
     for (const r of RULES) if ((catchRate(p.rules[r]) ?? -1) === best) wins[r]++;
   }
+  // recalculated path against the baseline list, project by project, overall and by project length
+  const paired = perProject.map((p) => ({ code: p.code, periods: p.periods, a: p.rules.baselineCritical, b: p.rules.currentCritical }));
+  const roundPaired = <T extends { medianDifference: number | null; differenceOfMedians: number | null }>(x: T) => ({
+    ...x,
+    medianDifference: x.medianDifference === null ? null : round(x.medianDifference),
+    differenceOfMedians: x.differenceOfMedians === null ? null : round(x.differenceOfMedians),
+  });
+  const recalculatedVsBaseline = { all: roundPaired(comparePaired(paired)), byLength: compareByLength(paired).map(roundPaired) };
   // the same counts by sector and by network shape (serial/parallel indicator)
   const grouped = (key: (p: (typeof perProject)[number]) => string, order?: string[], list = perProject) =>
     summarizeGroups(
@@ -183,6 +192,7 @@ function runMode(mode: Mode) {
       pooledMedianCatchRate: roundedMedians(perProject.map((p) => p.rules)),
       byPathMovement: { moved: split(true), neverMoved: split(false) },
       bestOrTiedBestCatchRate: wins,
+      recalculatedVsBaseline,
       lowFloatThresholdSensitivity: sensitivity,
       asBuiltGapSensitivity: asBuiltGap,
       earlyWarning,
@@ -290,6 +300,12 @@ for (const [mode, R] of [['levelled', levelled.out], ['logic', logic.out]] as co
     const rates = RULES.map((r) => `${RULE_LABELS[r]} ${pct(g.pooled[r].catchRate)} caught (median project ${pct(g.medianCatchRate[r])}), ${pct(g.pooled[r].falseAlarmRate)} not driving`);
     console.log(`- ${label} (${g.projects} projects): ${rates.join('; ')}`);
   }
+  const pv = R.recalculatedVsBaseline;
+  console.log(`\nCritical at the status date against critical at baseline, project by project (${pv.all.projects} projects with driving work to catch)\n`);
+  console.log('| Projects | Caught more | Same | Fewer | Median of per-project differences | Difference of the two medians | Net extra caught | Largest extra catches |');
+  console.log('|---|---|---|---|---|---|---|---|');
+  for (const g of [{ band: 'all', ...pv.all }, ...pv.byLength])
+    console.log(`| ${g.band} (${g.projects}) | ${g.better} | ${g.same} | ${g.worse} | ${pct(g.medianDifference)} | ${pct(g.differenceOfMedians)} | ${g.netExtraCaught} | ${g.largest.map((x) => `${x.code} ${x.extraCaught}`).join(', ')} |`);
   console.log(`\nPeriods in which the critical path changed from the previous period: ${R.pathChangePeriods} of ${R.periodsCompared}`);
   console.log(`Final slip (working days): median ${R.finalSlipDays.median}, min ${R.finalSlipDays.min}, max ${R.finalSlipDays.max}; late ${R.finalSlipDays.late}, early ${R.finalSlipDays.early} of ${R.studied}`);
   console.log('\nAs-built trace stops at gaps over | mean path length | ' + RULES.map((r) => `${RULE_LABELS[r]} caught / not driving`).join(' | '));

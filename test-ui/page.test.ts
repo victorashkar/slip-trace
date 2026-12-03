@@ -245,6 +245,16 @@ describe('the built page in a browser', () => {
     expect(await page.locator('#study').innerText()).toContain('logic check passed');
   });
 
+  it('compares the recalculated path with the baseline list project by project', async () => {
+    await open('');
+    const v = JSON.parse(readFileSync('data/derived/study.json', 'utf8')).levelled.recalculatedVsBaseline;
+    const rows = page.locator('#study table').filter({ hasText: 'Largest extra catches' }).locator('tbody tr');
+    expect(await rows.count()).toBe(1 + v.byLength.length);
+    const all = await rows.first().locator('td').allInnerTexts();
+    expect(all.slice(1, 5)).toEqual([v.all.projects, v.all.better, v.all.same, v.all.worse].map(String));
+    expect(all[7]).toContain(`${v.all.largest[0].code} +${v.all.largest[0].extraCaught}`);
+  });
+
   it('raised no script errors', () => {
     expect(errors).toEqual([]);
   });

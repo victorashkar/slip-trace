@@ -117,6 +117,7 @@ flowchart LR
 | `src/topology.ts` | progressive levels and the serial/parallel indicator SP of a network |
 | `src/schedulequality.ts` | DCMA-style checks: logic, leads, lags, link types, high float and duration; missed tasks, BEI, CPLI |
 | `src/analysissheet.ts`, `src/projectgroups.ts` | sector and SP from the DSLIB analysis sheet, the check of computed SP against it; study counts by group |
+| `src/pairedrules.ts` | two watch lists compared project by project: better, same, worse, median difference |
 | `src/leadindicator.ts` | early-warning signals for a path move, scored against the next status date |
 | `src/db.ts`, `sql/*.sql`, `src/kpi.ts` | SQLite tables, named KPI queries, SQL typed by a person (rolled back) |
 | `src/csv.ts` | rows to CSV for the export buttons |
@@ -166,9 +167,25 @@ unfinished work, threshold 5 working days, levelled mode:
 
 Pooled counts give a project with 800 driving activities 40 times the weight
 of one with 20, so the median project's own rate is shown beside them. The
-two disagree on the middle row: pooled, recalculating the path catches 9.9
-points more than the baseline list; for the median project it catches 5.4
-points less. The gain is concentrated in a few long projects. In logic mode
+two seem to disagree on the middle row: pooled, recalculating the path catches
+9.9 points more than the baseline list; the median rate is 5.4 points lower.
+But the two medians belong to different projects. Compared project by project
+(111 projects with driving work left to catch, levelled mode):
+
+| Projects | Count | Recalculated list caught more | Same | Fewer | Median difference | Net extra caught | Largest extra catches |
+|---|---|---|---|---|---|---|---|
+| All | 111 | 27 | 65 | 19 | 0.0 points | 954 | C2016-08 +329, C2014-04 +259, C2011-10 +253 |
+| Up to 10 status periods | 69 | 9 | 51 | 9 | 0.0 | 27 | C2015-01 +36 |
+| 11 to 20 status periods | 22 | 8 | 10 | 4 | 0.0 | 35 | C2016-06 +29 |
+| More than 20 status periods | 20 | 10 | 4 | 6 | +1.4 | 892 | the three above |
+
+So for the typical project the two lists catch exactly the same activities;
+the recalculated list does not do worse, it does the same. Three long projects
+(34 to 41 status periods) give 841 of the 954 net extra catches, and only in
+projects with more than 20 status periods is it ahead more often than behind
+(10 to 6). Neither the logic check, the network size nor how often the path
+moved separated the projects where it helped from those where it hurt: within
+each of those groups wins and losses were close to even. In logic mode
 the same three lists catch 76.9%, 79.7% and 83.8% pooled (median project
 81.5%, 86.9% and 99.5%), with 33.8%, 34.4% and 43.2% of each list not
 driving; there the recalculated path is ahead on both measures.
@@ -287,7 +304,8 @@ less overall. That fits the mechanism: a delay on an activity with no
 successor reaches the finish without passing through any link, so no
 recalculated path can point at it in advance. In logic mode the gap is
 smaller (88.2% against 75.4% for the recalculated list). 16 projects is a
-small group, so this is a direction, not a measured size.
+small group, so this is a direction, not a measured size: project by project,
+the recalculated list did better in 8 of the 16 and worse in 5.
 
 **Can the schedule warn that the path is about to move?** At each status
 date a signal lists unfinished non-critical work with float at or below k
@@ -329,12 +347,12 @@ Other findings:
 - Reading: pooled over all driving activities, watching the recalculated
   critical path instead of the baseline one caught about 10 percentage points
   more with a slightly smaller share of noise, nearly all of it in projects
-  where the path moved. That gain does not hold for the typical project in
-  levelled mode: the median project caught 69.7% with the baseline list and
-  64.3% with the recalculated one, and the baseline list was as good as or
-  better than the others in 72 of 112 projects. The recalculated path pays
-  off on long projects whose path moves, and on networks with closed logic
-  (the schedule quality split above). A low-float list caught the most on
+  where the path moved. For the typical project it makes no difference: in 65
+  of 111 projects both lists caught the same driving activities, the
+  recalculated list did better in 27 and worse in 19, and three long projects
+  give 88% of the pooled gain. On a project with more than 20 status periods
+  recalculating is more often right than not; on shorter ones it is a coin
+  toss, so the baseline list is good enough there. A low-float list caught the most on
   every measure, but a third of it was noise.
 
 **Timing** (`npm run bench`, Node 24.20.0 on an Apple-silicon Mac, on the

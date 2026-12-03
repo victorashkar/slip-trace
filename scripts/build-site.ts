@@ -40,6 +40,7 @@ const pick = (m: typeof study.levelled, withProjects: boolean) => ({
   pooled: m.pooled,
   pooledMedianCatchRate: m.pooledMedianCatchRate,
   bestOrTiedBestCatchRate: m.bestOrTiedBestCatchRate,
+  recalculatedVsBaseline: m.recalculatedVsBaseline,
   lowFloatThresholdSensitivity: m.lowFloatThresholdSensitivity,
   finalSlipDays: m.finalSlipDays,
   byPathMovement: m.byPathMovement,

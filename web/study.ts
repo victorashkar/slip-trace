@@ -2,6 +2,7 @@
 // split by whether the critical path ever moved, and one row per project.
 import type { Row } from '../src/db.js';
 import { SIGNAL_LABELS, type Signal } from '../src/leadindicator.js';
+import type { PairedComparison } from '../src/pairedrules.js';
 import { RULES, RULE_LABELS, catchRate, type RuleCounts, type RuleName } from '../src/rulestudy.js';
 import { esc, pct, table } from './html.js';
 
@@ -31,6 +32,7 @@ export interface ModeSummary {
   /** Median of the projects' own catch rates: one vote per project. */
   pooledMedianCatchRate: Record<RuleName, number | null>;
   byPathMovement: { moved: Group; neverMoved: Group };
+  recalculatedVsBaseline: { all: PairedComparison; byLength: ({ band: string } & PairedComparison)[] };
   asBuiltGapSensitivity: { maxGapDays: number | null; meanPathLength: number; pooled: Record<RuleName, Rated> }[];
   earlyWarning: { projects: number; signals: WarningSummary[] };
   bySector: GroupRow[];
@@ -80,8 +82,9 @@ export function studyHtml(site: StudySite): string {
   return `<p class="hint">At every status date, each rule gives a watch list of unfinished activities. It is scored against the as-built driving path traced from the actual dates once the project was finished. Pooled over ${L.snapshotsScored} status snapshots of ${L.studied} real projects (${L.activitiesStudied} activities). The critical path changed from one status date to the next in ${L.pathChangePeriods} of ${L.periodsCompared} cases.</p>
   <table><thead><tr><th>Watch list</th><th class="num">Driving activities caught (levelled baseline)</th><th class="num">Median project caught</th><th class="num">Not driving, on the list</th><th class="num">Caught, logic-only CPM (median project)</th><th class="num">Not driving (logic-only)</th></tr></thead><tbody>${pooled}</tbody></table>
   <h3>When is the baseline list enough?</h3>
-  <p class="hint">The same counts (levelled mode) split by whether the critical path ever changed between two status dates of the project. Where it never moved, the baseline list is about as good as recalculating. Where it moved, recalculating catches more of all driving activities pooled, but not for the median project (in brackets) in levelled mode: the gain comes from a few long projects.</p>
+  <p class="hint">The same counts (levelled mode) split by whether the critical path ever changed between two status dates of the project. Where it never moved, the baseline list is about as good as recalculating. Where it moved, recalculating catches more of all driving activities pooled. The medians in brackets are taken separately for each list, so they do not compare the same project; the next table does.</p>
   <table><thead><tr><th>Watch list</th><th class="num">Caught, path moved (${moved.projects} projects; median)</th><th class="num">Not driving, path moved</th><th class="num">Caught, never moved (${neverMoved.projects} projects; median)</th><th class="num">Not driving, never moved</th></tr></thead><tbody>${split}</tbody></table>
+  ${pairedHtml(L.recalculatedVsBaseline)}
   <h3>Does the answer depend on how the as-built path is traced?</h3>
   <p class="hint">By default a gap between a predecessor's finish and its successor's actual start is charged to the predecessor. If a long gap is instead read as a hold-up from outside the network, the trace stops there: the path to catch gets shorter, every list catches more of it, and more of every list is noise. Levelled mode.</p>
   <table><thead><tr><th>Trace stops at gaps over</th><th class="num">Mean path length</th>${RULES.map((r) => `<th class="num">${RULE_LABELS[r]}: caught / not driving</th>`).join('')}</tr></thead><tbody>${L.asBuiltGapSensitivity
@@ -107,6 +110,18 @@ function groupTable(label: string, groups: GroupRow[]): string {
     )
     .join('');
   return `<table><thead><tr><th>${esc(label)}</th><th class="num">Projects</th><th class="num">Path moved in</th><th class="num">Path changes / steps</th>${RULES.map((r) => `<th class="num">${esc(RULE_LABELS[r])}: caught, pooled (median project)</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table>`;
+}
+
+function pairedHtml(v: ModeSummary['recalculatedVsBaseline']): string {
+  const rows = [{ band: 'All projects', ...v.all }, ...v.byLength]
+    .map(
+      (g) =>
+        `<tr><td>${esc(g.band)}</td><td class="num">${g.projects}</td><td class="num">${g.better}</td><td class="num">${g.same}</td><td class="num">${g.worse}</td><td class="num">${pct(g.medianDifference)}</td><td class="num">${g.netExtraCaught}</td><td>${g.largest.map((x) => `${esc(x.code)} ${x.extraCaught > 0 ? '+' : ''}${x.extraCaught}`).join(', ')}</td></tr>`,
+    )
+    .join('');
+  return `<h3>Project by project: does recalculating the path help?</h3>
+  <p class="hint">For each project, did the list of activities critical at the status date catch more, the same or fewer of its driving activities than the baseline critical list? Most projects tie, so the median difference is near zero, and three long projects give most of the pooled gain. Projects are grouped by their number of status periods, which a coordinator knows as the reporting goes on. Levelled mode.</p>
+  <table><thead><tr><th>Projects</th><th class="num">Count</th><th class="num">Caught more</th><th class="num">Same</th><th class="num">Fewer</th><th class="num">Median difference</th><th class="num">Net extra caught</th><th>Largest extra catches</th></tr></thead><tbody>${rows}</tbody></table>`;
 }
 
 function earlyWarningHtml(w: ModeSummary['earlyWarning']): string {
