@@ -225,7 +225,8 @@ Shrinking float is rarer and much more telling: four warnings in ten come true.
 But it names only a quarter to a third of the moves, and almost always just one
 status date ahead (at k = 5, 21.6% of the 667 newly critical activities were
 on the list the date before, 0.1% two dates before). So it is a useful flag
-for the next report, not an early forecast. Logic mode gives the same picture
+for the next report, not an early forecast; the page shows it as the "Early
+warning" tile (`sql/early_warning.sql`) at every status date. Logic mode gives the same picture
 (34.6% to 34.8% of shrinking-float warnings come true against a 13.5% base
 rate).
 
@@ -250,13 +251,13 @@ committed 6-project extract: 240 activities, 129 status periods):
 
 | Step | Median |
 |---|---|
-| Baseline CPM, all 6 projects | 0.45 ms |
-| Replay of all 129 status periods | 4.79 ms (37 us per period) |
-| Full pipeline, all 6 projects | 7.01 ms |
-| Load into SQLite (sql.js) | 52.2 ms, 1,032,192 bytes |
-| One KPI query (6 KPI files) | 0.032 to 0.110 ms |
-| Slippage table query | 0.842 ms |
-| CPM on a synthetic random network of 100,000 activities and 185,679 links | 302.0 ms |
+| Baseline CPM, all 6 projects | 0.44 ms |
+| Replay of all 129 status periods | 4.72 ms (37 us per period) |
+| Full pipeline, all 6 projects | 6.26 ms |
+| Load into SQLite (sql.js) | 49.5 ms, 1,032,192 bytes |
+| One KPI query (7 KPI files) | 0.030 to 0.148 ms |
+| Slippage table query | 0.799 ms |
+| CPM on a synthetic random network of 100,000 activities and 185,679 links | 336.5 ms |
 
 The whole study over 231 workbooks took about 8.5 s, 8 s of it reading Excel.
 
@@ -307,7 +308,7 @@ margin to the next-longest path.*
 Other commands:
 
 ```bash
-npm test              # 322 tests, offline: hand-checked fixtures + committed real extract
+npm test              # 326 tests, offline: hand-checked fixtures + committed real extract
 npm run build         # static site in dist/
 npm run test:ui       # after build: drives the built page in headless Chrome (set CHROME_PATH if needed)
 npm run bench         # timing on the committed extract

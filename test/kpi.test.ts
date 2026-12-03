@@ -1,7 +1,10 @@
+import { readFileSync } from 'node:fs';
 import { beforeAll, describe, expect, it } from 'vitest';
 import type { Database } from 'sql.js';
 import { insertProject, query } from '../src/db.js';
+import type { ExtractFile } from '../src/extract.js';
 import { KPIS } from '../src/kpi.js';
+import { warningList } from '../src/leadindicator.js';
 import { buildModel, replayAll } from '../src/replay.js';
 import { slippageReport } from '../src/slippage.js';
 import { openDatabase, readSql } from '../src/sqlfiles.js';
@@ -53,6 +56,36 @@ describe('float erosion', () => {
   });
 });
 
+describe('early warning (shrinking float, k = 5)', () => {
+  it('period 1: nothing, every float equals its baseline float', () => {
+    expect(kpi('early_warning.sql', 1)).toEqual([]);
+  });
+  it('period 2: F 5 to 1 and E 4 to 2, lowest float first', () => {
+    expect(kpi('early_warning.sql', 2).map((r) => [r.id, r.float_before_days, r.float_days, r.float_lost_days])).toEqual([
+      ['F', 5, 1, 4],
+      ['E', 4, 2, 2],
+    ]);
+  });
+  it('period 3: G has 2 days but gained them (it had 0), so nothing is listed', () => {
+    expect(kpi('early_warning.sql', 3)).toEqual([]);
+  });
+  it('lists exactly what the study scores (src/leadindicator.ts) on every period of the real extract', async () => {
+    const ex = JSON.parse(readFileSync('data/extract/projects.json', 'utf8')) as ExtractFile;
+    const real = await openDatabase();
+    for (const p of ex.projects) {
+      const m = buildModel(p);
+      const st = replayAll(m);
+      const reports = slippageReport(m, st);
+      insertProject(real, m, st, reports);
+      reports.forEach((r, i) =>
+        expect(query(real, readSql('early_warning.sql'), { code: p.code, period: r.index }).map((x) => x.id), `${p.code} ${r.index}`).toEqual(
+          warningList(reports, i, 'eroding', 5).sort((a, b) => reports[i].activities.find((x) => x.id === a)!.floatDays - reports[i].activities.find((x) => x.id === b)!.floatDays || a.localeCompare(b)),
+        ),
+      );
+    }
+  });
+});
+
 describe('slip trend', () => {
   it('shows 0, 0, 2, 2 working days and the path change in period 3', () => {
     const r = kpi('slip_trend.sql', 4);
@@ -92,6 +125,6 @@ describe('build step and browser give the same answers', () => {
 
   it('every KPI has a tile summary (period 3: PV 2100, EV 1700)', () => {
     const tiles = KPIS.map((k) => k.tile(kpi(k.file, 3)));
-    expect(tiles).toEqual(['2.0 d', '0.810', '-400', 'none due', '1', '1']);
+    expect(tiles).toEqual(['2.0 d', '0.810', '-400', 'none due', '1', '1', '0']);
   });
 });

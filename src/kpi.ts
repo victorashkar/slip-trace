@@ -50,4 +50,10 @@ export const KPIS: KpiDef[] = [
     help: 'Unfinished activities that lost float since baseline (top 15)',
     tile: (r) => String(r.length),
   },
+  {
+    file: 'early_warning.sql',
+    title: 'Early warning',
+    help: 'Not critical yet: float at or below 5 d and shrinking since last status date',
+    tile: (r) => String(r.length),
+  },
 ];

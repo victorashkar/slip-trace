@@ -296,6 +296,7 @@ in the build step and in the browser.
 | Milestone hit rate | of milestones due by now, how many were met on time | - |
 | Overdue activities | unfinished past the baseline finish, or not started past the baseline start | E (1 day past finish), F (start 4 days late) |
 | Float erosion | float used since the baseline, largest first | F 4 days, E 2 days |
+| Early warning | not critical yet, float at or below 5 days and smaller than at the last status date (section 9) | F (5 to 1), E (4 to 2) |
 | Finish slip | forecast finish minus baseline finish | 0 days (2 days at day 12) |
 
 In the real files PV, EV and actual cost are taken as recorded for each
