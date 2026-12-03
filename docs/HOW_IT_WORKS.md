@@ -339,6 +339,46 @@ Each row names the predecessor that sets the logic date. Example (the test in
 5, the check says "later than logic, 2 working days, set by C" (C finishes at
 the end of day 4, so F could start on day 5).
 
+### Schedule quality: can this schedule be trusted?
+
+Before reporting from a schedule, project control teams test it. A common
+test is the DCMA 14-point assessment (from the US Defense Contract
+Management Agency). The page runs the nine points the DSLIB files allow:
+
+| Check | What is counted | Passes when |
+|---|---|---|
+| Logic | activities with no predecessor or no successor, apart from one start and one finish | at most 5% |
+| Leads | links with a negative lag | none |
+| Lags | links with a positive lag | at most 5% |
+| Relationship types | links that are finish-to-start | at least 90% |
+| High float | activities with more than 44 working days of float | at most 5% |
+| High duration | activities longer than 44 working days | at most 5% |
+| Missed tasks | activities due by the status date (baseline finish) that finished late or are not finished | at most 5% |
+| BEI | activities finished divided by activities due by the status date | at least 0.95 |
+| CPLI | working days from the status date to the baseline finish, divided by working days to the forecast finish | at least 0.95 |
+
+The example passes the first six: A is the only start, H the only finish,
+all 9 links are plain finish-to-start, and no float or duration is over 44
+days. At day 12 it fails the last three:
+
+- due by day 12 are A, C, B, E, F and D (6). E finished on day 10 instead of
+  8 and F has not started: **missed 2 of 6 = 33%**;
+- 5 activities are finished (A, B, C, D, E): **BEI = 5 / 6 = 0.83**, so work
+  is being finished more slowly than planned;
+- the baseline finish is 5 working days away (day 17), the forecast 7 (day
+  19): **CPLI = 5 / 7 = 0.71**. Below 1 means the remaining work has to go
+  faster than planned to finish on time.
+
+Not checked: hard date constraints and resources (the files do not have
+them), negative float (no deadline is imposed, so lateness shows as slip
+instead), invalid dates and the critical path test.
+
+The logic check matters most here. An activity with no successor can slip
+without moving anything after it, so the critical path cannot show it. Of
+the 189 real networks only 51 pass the logic check; in the study, the
+recalculated critical path did much better on the 16 projects that pass
+(README, Results). These counts are in `test/schedulequality.test.ts`.
+
 ## 11. The KPIs and their SQL
 
 All KPIs are SQL queries in `sql/` over five tables (`project`, `activity`,

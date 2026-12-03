@@ -24,9 +24,10 @@ mattered.
 - What-if status update: type remaining durations or "cannot start before" dates at a status date, replayed in the page in both modes with the change, path entries and exits and new "why" rows; hand-checked in both modes.
 - SP computed from each workbook's links (progressive levels) and checked against the analysis sheet: 178 of 189 agree to its two decimals; the 11 differences are listed with a cause (mostly a different activity count, one workbook with no links). The study groups by the computed SP.
 - Network view in the page: the remaining driving path and the activities linked to it, by level, float on each box, link type and lag on the arrows, and a note for path activities without links.
+- Schedule quality checks in the style of the DCMA 14-point assessment (six on the network, missed tasks, BEI and CPLI at the status date), in the page and over all 189 networks. Only 51 pass the logic check; on the 16 studied projects that do, recalculating the path gains 15.7 points over the baseline list, against 7.1 on the rest.
 
 ## Next sessions
 
-1. **Missing-logic check in the plan check.** The network view showed C2013-03 with 8 links for 55 activities. A plan-quality list in the style of the DCMA 14-point assessment (activities without a predecessor or successor, leads, long lags, SS/FF share) would flag such files before anyone reads their critical path.
-2. **Per-project medians in the other study tables**, as in the group tables, so every pooled rate has its one-vote-per-project counterpart.
-3. **GitHub Pages deployment** from CI (`dist/` is already a static site with relative paths), once the data terms are confirmed for hosting the extract.
+1. **Per-project medians in the other study tables**, as in the group tables, so every pooled rate has its one-vote-per-project counterpart.
+2. **GitHub Pages deployment** from CI (`dist/` is already a static site with relative paths), once the data terms are confirmed for hosting the extract.
+3. **Schedule quality over time.** BEI and CPLI are shown per status date in the page but not yet studied: does a falling CPLI warn of slip earlier than the slip itself?

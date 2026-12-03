@@ -98,7 +98,7 @@ flowchart LR
   I --> E[data/extract/projects.json<br/>6 real projects, committed]
   E --> B[build-site.ts] --> D
   B --> UI
-  D --> UI[web/: Gantt, period slider,<br/>KPI tiles, editable SQL,<br/>why panel, network view, what-if panel,<br/>plan check, slippage table, CSV export,<br/>print report]
+  D --> UI[web/: Gantt, period slider,<br/>KPI tiles, editable SQL,<br/>why panel, network view, what-if panel,<br/>schedule quality, plan check, slippage table, CSV export,<br/>print report]
   J --> UI
 ```
 
@@ -115,13 +115,14 @@ flowchart LR
 | `src/agreement.ts` | compare computed dates with the stored ones |
 | `src/rulestudy.ts` | as-built path and watch-list scoring |
 | `src/topology.ts` | progressive levels and the serial/parallel indicator SP of a network |
+| `src/schedulequality.ts` | DCMA-style checks: logic, leads, lags, link types, high float and duration; missed tasks, BEI, CPLI |
 | `src/analysissheet.ts`, `src/projectgroups.ts` | sector and SP from the DSLIB analysis sheet, the check of computed SP against it; study counts by group |
 | `src/leadindicator.ts` | early-warning signals for a path move, scored against the next status date |
 | `src/db.ts`, `sql/*.sql`, `src/kpi.ts` | SQLite tables, named KPI queries, SQL typed by a person (rolled back) |
 | `src/csv.ts` | rows to CSV for the export buttons |
 | `src/pipeline.ts` | one project through all steps, with the reason when a step cannot run |
 | `scripts/study.ts` | the measurement over all workbooks |
-| `web/` | the static page: `main.ts` wiring, `gantt.ts` SVG, `selection.ts` URL checks, `report.ts` print view, `study.ts` study tables, `slippage.ts` slippage table, `whatif.ts` what-if panel, `plancheck.ts` stored-versus-logic list, `network.ts` network drawing of the driving path |
+| `web/` | the static page: `main.ts` wiring, `gantt.ts` SVG, `selection.ts` URL checks, `report.ts` print view, `study.ts` study tables, `slippage.ts` slippage table, `whatif.ts` what-if panel, `plancheck.ts` stored-versus-logic list, `quality.ts` schedule quality table, `network.ts` network drawing of the driving path |
 
 ## Results
 
@@ -250,6 +251,37 @@ and 6 is too few to say why. A coordinator can read SP off the network before
 work starts, so it is a cheap way to decide how much to trust the baseline
 critical path.
 
+**Is the schedule well built, and does that matter?** The page runs nine
+checks in the style of the DCMA 14-point assessment
+(`src/schedulequality.ts`; six on the baseline network, three at the status
+date). Over the 189 baseline networks:
+
+| Check (threshold) | Networks passing | Median share |
+|---|---|---|
+| Logic: no predecessor or no successor, beyond one start and one finish (<= 5%) | 51 | 20.8% |
+| Leads: negative lags (none) | 156 | 0% |
+| Lags: positive lags (<= 5%) | 131 | 0% |
+| Relationship types: finish-to-start (>= 90%) | 142 | 100% |
+| High float: over 44 working days (<= 5%) | 42 | 22.6% |
+| High duration: over 44 working days (<= 5%) | 141 | 0% |
+
+17 networks pass all six. Splitting the 112 studied projects by the logic
+check (levelled mode, share of driving activities caught, median project in
+brackets):
+
+| Logic check | Projects | Path moved in | Critical at baseline | Critical now | Float <= 5 d |
+|---|---|---|---|---|---|
+| passed | 16 | 14 | 62.1% (73.0%) | 77.8% (81.4%) | 87.7% (88.1%) |
+| failed | 96 | 48 | 51.9% (69.2%) | 59.0% (59.6%) | 68.5% (86.9%) |
+
+With closed logic, recalculating the critical path gains 15.7 points over the
+baseline list; with open ends it gains 7.1, and the recalculated list catches
+less overall. That fits the mechanism: a delay on an activity with no
+successor reaches the finish without passing through any link, so no
+recalculated path can point at it in advance. In logic mode the gap is
+smaller (88.2% against 75.4% for the recalculated list). 16 projects is a
+small group, so this is a direction, not a measured size.
+
 **Can the schedule warn that the path is about to move?** At each status
 date a signal lists unfinished non-critical work with float at or below k
 working days; the "shrinking" variant keeps only work whose float fell since
@@ -341,6 +373,8 @@ What you can do on the page:
   it in one row, with every activity linked directly to it below, least
   float on top, and the link type and lag on each arrow that is not a plain
   finish-to-start. Path activities with no links in the file are named;
+- read the schedule quality table: the nine DCMA-style checks for the
+  project and status date, with counts, threshold and pass or FAIL (CSV);
 - read the plan check for the selected project: every stored start that is
   later or earlier than its links allow, by how many working days, and which
   predecessor sets the logic date (CSV export);
@@ -370,7 +404,7 @@ margin to the next-longest path.*
 Other commands:
 
 ```bash
-npm test              # 354 tests, offline: hand-checked fixtures + committed real extract
+npm test              # 363 tests, offline: hand-checked fixtures + committed real extract
 npm run build         # static site in dist/
 npm run test:ui       # after build: drives the built page in headless Chrome (set CHROME_PATH if needed)
 npm run bench         # timing on the committed extract

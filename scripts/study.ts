@@ -11,7 +11,8 @@ import { analyze, type Analysis } from '../src/pipeline.js';
 import { compactProject, type ExtractFile } from '../src/extract.js';
 import { readAnalysisSheet, spDifference } from '../src/analysissheet.js';
 import { topology } from '../src/topology.js';
-import { SP_BANDS, sectorGroup, spBand, summarizeGroups } from '../src/projectgroups.js';
+import { baselineChecks } from '../src/schedulequality.js';
+import { SP_BANDS, median, sectorGroup, spBand, summarizeGroups } from '../src/projectgroups.js';
 import { SIGNALS, SIGNAL_LABELS, hitRate, namedRate, poolWarnings, scoreWarnings } from '../src/leadindicator.js';
 import { RULES, RULE_LABELS, catchRate, falseAlarmRate, poolRules, studyProject, type RuleCounts, type RuleName } from '../src/rulestudy.js';
 import type { Mode } from '../src/replay.js';
@@ -91,6 +92,7 @@ function runMode(mode: Mode) {
       sector: f ? sectorGroup(f.sector) : 'Unknown',
       sp: round(spOf.get(a.model.project.code)!),
       sheetSp: f?.sp ?? null,
+      logicCheck: baselineChecks(a.model)[0].pass ? 'passed' : 'failed',
       activities: a.model.project.activities.length,
       periods: a.reports.length,
       pathChanges: changes,
@@ -137,6 +139,8 @@ function runMode(mode: Mode) {
   const byNetworkShape = grouped((p) => spBand(p.sp), SP_BANDS);
   // shape inside the largest sector, so that sector cannot explain the difference
   const constructionByShape = grouped((p) => spBand(p.sp), SP_BANDS, perProject.filter((p) => p.sector === 'Construction'));
+  // does a closed network (few loose ends) change the answer?
+  const byLogicCheck = grouped((p) => `logic check ${p.logicCheck}`, ['logic check passed', 'logic check failed']);
   // early warning: every project with two or more status periods, finished or not
   const tracked = analyses.filter((a) => a.reports.length >= 2);
   const earlyWarning = {
@@ -182,6 +186,7 @@ function runMode(mode: Mode) {
       bySector,
       byNetworkShape,
       constructionByShape,
+      byLogicCheck,
       perProject,
     },
   };
@@ -199,6 +204,15 @@ for (const a of levelled.analyses) {
 }
 for (const a of logic.analyses) agreement.earlyStartMatchesLogicMode += a.agreement.earlyStartMatches;
 
+// DCMA-style checks of every scheduled baseline network (mode-independent but for float)
+const quality = levelled.analyses.map((a) => baselineChecks(a.model));
+const scheduleQuality = {
+  projects: quality.length,
+  passed: Object.fromEntries(quality[0].map((c, i) => [c.name, quality.filter((q) => q[i].pass).length])),
+  medianShare: Object.fromEntries(quality[0].map((c, i) => [c.name, round(median(quality.map((q) => q[i].value).filter((v): v is number => v !== null))!)])),
+  allSixPassed: quality.filter((q) => q.every((c) => c.pass !== false)).length,
+};
+
 const result = {
   generatedBy: 'npm run study',
   source: manifest.source,
@@ -207,6 +221,7 @@ const result = {
   thresholdDays: THRESHOLD_DAYS,
   inventory: { files: files.length, read: projects.length, readFailures, activitiesRead, rejectedRows },
   agreement,
+  scheduleQuality,
   spCheck: { projects: projects.length, agree: projects.length - spDifferences.length, differences: spDifferences },
   levelled: levelled.out,
   logic: logic.out,
@@ -251,6 +266,10 @@ console.log(`- agree to two decimals: ${result.spCheck.agree} of ${projects.leng
 for (const d of spDifferences) console.log(`  - ${d.code}: ${d.computed} here, ${d.sheet} in the sheet; ${d.reason}`);
 console.log(`- studied projects whose SP band differs from the sheet's: ${bandMoved.length ? bandMoved.join(', ') : 'none'}`);
 
+console.log(`\n## Schedule quality (DCMA-style checks on ${scheduleQuality.projects} baseline networks)\n`);
+for (const [name, n] of Object.entries(scheduleQuality.passed)) console.log(`- ${name}: ${n} pass; median share ${scheduleQuality.medianShare[name]}`);
+console.log(`- all six passed: ${scheduleQuality.allSixPassed}`);
+
 console.log(`\n## Agreement with the stored baseline (${agreement.activities} activities)\n`);
 console.log(`- finish reproduced from stored start + duration on the project calendar: ${agreement.durationMatches} (${pct(agreement.durationMatches / agreement.activities)})`);
 for (const [k, v] of Object.entries(agreement.logic)) console.log(`- stored start ${k}: ${v} (${pct(v / agreement.activities)})`);
@@ -273,7 +292,7 @@ for (const [mode, R] of [['levelled', levelled.out], ['logic', logic.out]] as co
   console.log('\nAs-built trace stops at gaps over | mean path length | ' + RULES.map((r) => `${RULE_LABELS[r]} caught / not driving`).join(' | '));
   for (const g of R.asBuiltGapSensitivity)
     console.log(`${g.maxGapDays === null ? 'never' : `${g.maxGapDays} d`} | ${g.meanPathLength} | ${RULES.map((r) => `${pct(g.pooled[r].catchRate)} / ${pct(g.pooled[r].falseAlarmRate)}`).join(' | ')}`);
-  for (const [title, groups] of [['sector', R.bySector], ['network shape', R.byNetworkShape], ['network shape, construction only', R.constructionByShape]] as const) {
+  for (const [title, groups] of [['sector', R.bySector], ['network shape', R.byNetworkShape], ['network shape, construction only', R.constructionByShape], ['logic check', R.byLogicCheck]] as const) {
     console.log(`\nBy ${title} | projects | path moved in | path changes / steps | ${RULES.map((r) => `${RULE_LABELS[r]} caught`).join(' | ')}`);
     for (const g of groups)
       console.log(`${g.group} | ${g.projects} | ${g.projectsPathMoved} | ${g.pathChanges} / ${g.periodsCompared} (${pct(g.pathChanges / g.periodsCompared)}) | ${RULES.map((r) => `${g.rules[r].caught} / ${g.rules[r].truth} (${pct(g.rules[r].catchRate)}; median ${pct(g.medianCatchRate[r])})`).join(' | ')}`);

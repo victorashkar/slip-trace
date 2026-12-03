@@ -12,6 +12,8 @@ import { esc, table } from './html.js';
 import { reportHtml } from './report.js';
 import { resolveSelection } from './selection.js';
 import { networkSvg, networkView } from './network.js';
+import { qualityHtml, qualityRows } from './quality.js';
+import { baselineChecks, statusChecks } from '../src/schedulequality.js';
 import { mismatchRows, planCheckHtml } from './plancheck.js';
 import { slippageTableHtml } from './slippage.js';
 import { changedInputs, inputsHtml, recalculate, resultHtml } from './whatif.js';
@@ -94,7 +96,7 @@ async function main() {
     $('sql-result').innerHTML = res.ok ? table(res.rows) : '';
   }
 
-  const exports: { slip: Row[]; why: Row[]; whatIf: Row[]; whatIfWhy: Row[]; planCheck: Row[] } = { slip: [], why: [], whatIf: [], whatIfWhy: [], planCheck: [] };
+  const exports: { slip: Row[]; why: Row[]; whatIf: Row[]; whatIfWhy: Row[]; planCheck: Row[]; quality: Row[] } = { slip: [], why: [], whatIf: [], whatIfWhy: [], planCheck: [], quality: [] };
 
   function whatIfMessage(text: string, error = false) {
     const msg = $('whatif-msg');
@@ -149,7 +151,11 @@ async function main() {
     $('why-table').innerHTML = table(exports.why);
 
     const levelled = modelsOf(p.code).levelled;
-    $('network').innerHTML = networkSvg(networkView(levelled, replay(levelled, levelled.project.periods.find((t) => t.index === period.no)!)));
+    const state = replay(levelled, levelled.project.periods.find((t) => t.index === period.no)!);
+    $('network').innerHTML = networkSvg(networkView(levelled, state));
+    exports.quality = qualityRows([...baselineChecks(levelled), ...statusChecks(levelled, state)]);
+    $('quality-title').textContent = `Schedule quality for ${p.code} at status date ${isoDate(period.statusDate)}`;
+    $('quality').innerHTML = qualityHtml(exports.quality);
 
     const idx = p.periods.indexOf(period);
     $('report').innerHTML = reportHtml({
@@ -214,6 +220,7 @@ async function main() {
   $('why-csv').onclick = () => download(`${stem()}_driving_path.csv`, exports.why);
   $('whatif-csv').onclick = () => download(`${stem()}_whatif.csv`, exports.whatIf);
   $('whatif-why-csv').onclick = () => download(`${stem()}_whatif_driving_path.csv`, exports.whatIfWhy);
+  $('quality-csv').onclick = () => download(`${stem()}_schedule_quality.csv`, exports.quality);
   $('plan-check-csv').onclick = () => download(`${current().p.code}_plan_check.csv`, exports.planCheck);
   $('sql-csv').onclick = () => download(`${stem()}_${active.file.replace('.sql', '')}.csv`, sqlRows);
   for (const [link, file, title] of [

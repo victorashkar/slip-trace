@@ -12,7 +12,8 @@ import { analyze } from '../src/pipeline.js';
 import { openDatabase, readSql } from '../src/sqlfiles.js';
 import { chromePath } from '../scripts/chrome.js';
 import { checkAgreement } from '../src/agreement.js';
-import { buildModel } from '../src/replay.js';
+import { buildModel, replay } from '../src/replay.js';
+import { baselineChecks, statusChecks } from '../src/schedulequality.js';
 import { serialOfIsoDate, whatIf } from '../src/whatif.js';
 
 const PORT = 4179;
@@ -84,6 +85,16 @@ describe('the built page in a browser', () => {
     expect(drawn).toEqual(expected.slice(0, 15));
     expect(await page.locator('#network .node.new[data-id="753"]').count()).toBe(1);
     expect(await page.locator('#network .link.driving').count()).toBe(drawn.length - 1);
+  });
+
+  it('shows the schedule quality checks with the counts computed in Node, and C2013-03 failing logic', async () => {
+    await open('?project=C2013-03&period=7');
+    const p = extract.projects.find((x) => x.code === 'C2013-03')!;
+    const m = buildModel(p, 'levelled');
+    const checks = [...baselineChecks(m), ...statusChecks(m, replay(m, p.periods.find((t) => t.index === 7)!))];
+    const rows = await page.locator('#quality tbody tr').evaluateAll((trs) => trs.map((tr) => [...tr.querySelectorAll('td')].map((td) => td.textContent)));
+    expect(rows.map((r) => [r[0], Number(r[2]), Number(r[3])])).toEqual(checks.map((c) => [c.name, c.count, c.of]));
+    expect(rows[0][6]).toBe('FAIL');
   });
 
   it('exports the slippage table as CSV with the same rows as the query', async () => {

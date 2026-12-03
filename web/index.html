@@ -57,6 +57,11 @@
         <p class="hint">Unfinished work that moved since the previous status date, is critical, or changed role on the path. Working days. <a href="#" id="slip-sql">Show SQL</a> <button id="slip-csv" class="secondary">CSV</button></p>
         <div id="slip-table" class="table-scroll"></div>
       </section>
+      <section class="quality">
+        <h2 id="quality-title">Schedule quality</h2>
+        <p class="hint">Checks in the style of the DCMA 14-point assessment, used to decide whether a schedule can be trusted before reporting from it. The first six test the baseline network; the last three test progress at this status date. A network with many open ends (no predecessor or no successor) cannot show how a delay spreads, so its critical path says less. <button id="quality-csv" class="secondary">CSV</button></p>
+        <div id="quality" class="table-scroll"></div>
+      </section>
       <section class="plan-check">
         <h2 id="plan-check-title">Plan check: stored baseline against the network logic</h2>
         <p class="hint">Is each stored baseline start what its links and durations give? Later means the plan holds the activity back (resource levelling or a date set by hand), so its float is smaller than CPM says. Earlier means the stored plan breaks a link, which is worth correcting before reporting against it. <button id="plan-check-csv" class="secondary">CSV</button></p>
