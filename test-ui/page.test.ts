@@ -237,6 +237,14 @@ describe('the built page in a browser', () => {
     expect(cells[3]).toBe(`${s.named} / ${s.moves} (${(100 * s.namedRate).toFixed(1)}%)`);
   });
 
+  it('shows the median project beside the pooled catch rates, and the logic-check split', async () => {
+    await open('?project=C2013-03&period=7');
+    const study = JSON.parse(readFileSync('data/derived/study.json', 'utf8')).levelled;
+    const first = await page.locator('#study table').first().locator('tbody tr').first().locator('td').allInnerTexts();
+    expect(first[2]).toBe(`${(100 * study.pooledMedianCatchRate.baselineCritical).toFixed(1)}%`);
+    expect(await page.locator('#study').innerText()).toContain('logic check passed');
+  });
+
   it('raised no script errors', () => {
     expect(errors).toEqual([]);
   });

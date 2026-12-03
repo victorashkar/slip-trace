@@ -230,6 +230,14 @@ count over 112 real projects; the README reports what it found.
 
 Counts are **pooled** by adding them up, not by averaging each project's rate:
 a project with 300 driving activities to catch weighs more than one with 3.
+Every table therefore also gives the **median project**: each project's own
+catch rate, sorted, and the middle one taken, so every project has one vote.
+The two answer different questions. Pooled: "of all the driving work in the
+collection, how much did the list catch?". Median: "how well did the list
+do on a typical project?". On the real data they disagree: pooled, the
+recalculated path beats the baseline list by about 10 points; for the median
+project it does about 5 points worse, because the gain sits in a few long
+projects.
 The page also splits the projects into two groups: those where the critical
 path changed between two status dates at least once, and those where it never
 did. That answers "when is the simple baseline list good enough?": if the path

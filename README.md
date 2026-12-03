@@ -158,26 +158,33 @@ C2019-04, for example, 12 of 33 stored starts come before a link allows.
 Pooled over the 1,259 status snapshots of the 112 projects that still had
 unfinished work, threshold 5 working days, levelled mode:
 
-| Watch list | Driving activities caught | Listed but not driving | Best or tied-best catch rate |
-|---|---|---|---|
-| Critical at baseline | 5,303 / 9,580 (55.4%) | 2,160 / 7,463 (28.9%) | 72 of 112 projects |
-| Critical at the status date | 6,257 / 9,580 (65.3%) | 2,412 / 8,669 (27.8%) | 62 of 112 projects |
-| Float at or below 5 working days | 7,179 / 9,580 (74.9%) | 3,763 / 10,942 (34.4%) | 99 of 112 projects |
+| Watch list | Driving activities caught | Median project caught | Listed but not driving | Best or tied-best catch rate |
+|---|---|---|---|---|
+| Critical at baseline | 5,303 / 9,580 (55.4%) | 69.7% | 2,160 / 7,463 (28.9%) | 72 of 112 projects |
+| Critical at the status date | 6,257 / 9,580 (65.3%) | 64.3% | 2,412 / 8,669 (27.8%) | 62 of 112 projects |
+| Float at or below 5 working days | 7,179 / 9,580 (74.9%) | 87.8% | 3,763 / 10,942 (34.4%) | 99 of 112 projects |
 
-In logic mode the same three lists catch 76.9%, 79.7% and 83.8%, with 33.8%,
-34.4% and 43.2% of each list not driving.
+Pooled counts give a project with 800 driving activities 40 times the weight
+of one with 20, so the median project's own rate is shown beside them. The
+two disagree on the middle row: pooled, recalculating the path catches 9.9
+points more than the baseline list; for the median project it catches 5.4
+points less. The gain is concentrated in a few long projects. In logic mode
+the same three lists catch 76.9%, 79.7% and 83.8% pooled (median project
+81.5%, 86.9% and 99.5%), with 33.8%, 34.4% and 43.2% of each list not
+driving; there the recalculated path is ahead on both measures.
 
 **When is the baseline list enough?** The same counts split by whether the
 critical path changed between two status dates of the project (levelled mode):
 
-| Watch list | Path moved at least once (62 projects): caught / not driving | Path never moved (50 projects): caught / not driving |
+| Watch list | Path moved at least once (62 projects): caught (median project) / not driving | Path never moved (50 projects): caught (median project) / not driving |
 |---|---|---|
-| Critical at baseline | 47.1% / 34.5% | 81.0% / 16.0% |
-| Critical at the status date | 59.8% / 32.2% | 82.5% / 15.7% |
-| Float at or below 5 working days | 70.8% / 38.1% | 87.9% / 23.0% |
+| Critical at baseline | 47.1% (53.3%) / 34.5% | 81.0% (100.0%) / 16.0% |
+| Critical at the status date | 59.8% (50.4%) / 32.2% | 82.5% (100.0%) / 15.7% |
+| Float at or below 5 working days | 70.8% (61.0%) / 38.1% | 87.9% (100.0%) / 23.0% |
 
 Where the path never moved, recalculating adds 1.5 points; where it moved, it
-adds 12.7. The page marks each status date where the path changed, so a
+adds 12.7 pooled, but the median project of that group does 2.9 points worse
+with the recalculated list (53.3% against 50.4%). The page marks each status date where the path changed, so a
 coordinator can tell which case they are in while the project runs.
 
 **Does it depend on how the as-built path is traced?** By default a waiting
@@ -319,13 +326,16 @@ Other findings:
   days (range -135 to 322); 67 projects finished late, 25 early. Against
   logic-only early dates the median is 51 days, because those dates ignore the
   time the plan had set aside for resources.
-- Reading: watching the recalculated critical path instead of the baseline one
-  caught about 10 percentage points more of the driving activities with a
-  slightly smaller share of noise. A low-float list caught more again but a
-  third of it was noise. On individual projects the baseline list was still
-  as good as or better than the others in 72 of 112 cases, so the simple rule is
-  often enough; it fails on the projects where the path moves, and the split
-  above shows that this is where nearly all of the difference comes from.
+- Reading: pooled over all driving activities, watching the recalculated
+  critical path instead of the baseline one caught about 10 percentage points
+  more with a slightly smaller share of noise, nearly all of it in projects
+  where the path moved. That gain does not hold for the typical project in
+  levelled mode: the median project caught 69.7% with the baseline list and
+  64.3% with the recalculated one, and the baseline list was as good as or
+  better than the others in 72 of 112 projects. The recalculated path pays
+  off on long projects whose path moves, and on networks with closed logic
+  (the schedule quality split above). A low-float list caught the most on
+  every measure, but a third of it was noise.
 
 **Timing** (`npm run bench`, Node 24.20.0 on an Apple-silicon Mac, on the
 committed 6-project extract: 240 activities, 129 status periods):

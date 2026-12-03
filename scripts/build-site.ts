@@ -38,6 +38,7 @@ const pick = (m: typeof study.levelled, withProjects: boolean) => ({
   snapshotsScored: m.snapshotsScored,
   pathChangePeriods: m.pathChangePeriods,
   pooled: m.pooled,
+  pooledMedianCatchRate: m.pooledMedianCatchRate,
   bestOrTiedBestCatchRate: m.bestOrTiedBestCatchRate,
   lowFloatThresholdSensitivity: m.lowFloatThresholdSensitivity,
   finalSlipDays: m.finalSlipDays,
@@ -47,6 +48,7 @@ const pick = (m: typeof study.levelled, withProjects: boolean) => ({
   bySector: m.bySector,
   byNetworkShape: m.byNetworkShape,
   constructionByShape: m.constructionByShape,
+  byLogicCheck: m.byLogicCheck,
   perProject: withProjects ? m.perProject.map(({ slipByPeriod, asBuiltLength, ...p }: Record<string, unknown>) => p) : undefined,
 });
 writeFileSync(

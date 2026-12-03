@@ -49,6 +49,11 @@ export function median(xs: number[]): number | null {
   return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
 }
 
+/** Each rule's median of the projects' own catch rates; projects with nothing to catch are left out. */
+export function medianCatchRates(projects: Record<RuleName, RuleCounts>[]): Record<RuleName, number | null> {
+  return Object.fromEntries(RULES.map((r) => [r, median(projects.map((p) => catchRate(p[r])).filter((x): x is number => x !== null))])) as Record<RuleName, number | null>;
+}
+
 /**
  * One summary per group, in `order` if given, else largest first. Groups
  * smaller than `minGroup` are merged into "Other" (placed last), so no rate
@@ -69,7 +74,7 @@ export function summarizeGroups(list: GroupInput[], minGroup = MIN_GROUP, order?
       periodsCompared: ps.reduce((n, p) => n + p.periodsCompared, 0),
       pathChanges: ps.reduce((n, p) => n + p.pathChanges, 0),
       rules: poolRules(ps.map((p) => p.rules)),
-      medianCatchRate: Object.fromEntries(RULES.map((r) => [r, median(ps.map((p) => catchRate(p.rules[r])).filter((x): x is number => x !== null))])) as Record<RuleName, number | null>,
+      medianCatchRate: medianCatchRates(ps.map((p) => p.rules)),
     }))
     .sort((a, b) => rank(a.group) - rank(b.group) || b.projects - a.projects || a.group.localeCompare(b.group));
 }
