@@ -3,6 +3,7 @@ import wasmUrl from 'sql.js/dist/sql-wasm.wasm?url';
 import { toCsv } from '../src/csv.js';
 import { query, runUserQuery, type Row } from '../src/db.js';
 import { KPIS } from '../src/kpi.js';
+import { checkAgreement } from '../src/agreement.js';
 import { isoDate } from '../src/calendar.js';
 import { buildModel, type ProjectModel } from '../src/replay.js';
 import type { Project } from '../src/types.js';
@@ -11,6 +12,7 @@ import { drawGantt, legend } from './gantt.js';
 import { esc, table } from './html.js';
 import { reportHtml } from './report.js';
 import { resolveSelection } from './selection.js';
+import { mismatchRows, planCheckHtml } from './plancheck.js';
 import { changedInputs, comparisonRows, drivingRows, inputsHtml, resultHtml } from './whatif.js';
 import { projectRows, projectTableHtml, studyHtml, type StudySite } from './study.js';
 
@@ -91,7 +93,7 @@ async function main() {
     $('sql-result').innerHTML = res.ok ? table(res.rows) : '';
   }
 
-  const exports: { slip: Row[]; why: Row[]; whatIf: Row[]; whatIfWhy: Row[] } = { slip: [], why: [], whatIf: [], whatIfWhy: [] };
+  const exports: { slip: Row[]; why: Row[]; whatIf: Row[]; whatIfWhy: Row[]; planCheck: Row[] } = { slip: [], why: [], whatIf: [], whatIfWhy: [], planCheck: [] };
   const trackingPeriod = (m: ProjectModel, no: number) => m.project.periods.find((t) => t.index === no)!;
 
   function whatIfMessage(text: string, error = false) {
@@ -191,9 +193,18 @@ async function main() {
     history.replaceState(null, '', url);
   }
 
+  function drawPlanCheck(code: string) {
+    const m = modelsOf(code).levelled;
+    const a = checkAgreement(m);
+    exports.planCheck = mismatchRows(m, a);
+    $('plan-check-title').textContent = `Plan check for ${code}: stored baseline against the network logic`;
+    $('plan-check').innerHTML = planCheckHtml(a, exports.planCheck);
+  }
+
   function setProject(code: string, periodNo?: number) {
     projSel.value = code;
     const p = current().p;
+    drawPlanCheck(code);
     slider.max = String(p.periods.length - 1);
     const want = periodNo ?? p.firstChange ?? p.periods[0].no;
     slider.value = String(Math.max(0, p.periods.findIndex((x) => x.no === want)));
@@ -221,6 +232,7 @@ async function main() {
   $('why-csv').onclick = () => download(`${stem()}_driving_path.csv`, exports.why);
   $('whatif-csv').onclick = () => download(`${stem()}_whatif.csv`, exports.whatIf);
   $('whatif-why-csv').onclick = () => download(`${stem()}_whatif_driving_path.csv`, exports.whatIfWhy);
+  $('plan-check-csv').onclick = () => download(`${current().p.code}_plan_check.csv`, exports.planCheck);
   $('sql-csv').onclick = () => download(`${stem()}_${active.file.replace('.sql', '')}.csv`, sqlRows);
   for (const [link, file, title] of [
     ['slip-sql', 'slippage_table.sql', 'Slippage table'],

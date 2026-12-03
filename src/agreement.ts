@@ -19,6 +19,8 @@ export interface Mismatch {
   cause: string;
   /** Working hours: stored minus computed. */
   differenceH: number;
+  /** Logic mismatches: the predecessor whose link sets the earliest start, or null for the project start. */
+  setBy?: string | null;
 }
 
 export interface Agreement {
@@ -54,14 +56,16 @@ export function checkAgreement(model: ProjectModel): Agreement {
     else out.mismatches.push({ id: a.id, name: a.name, kind: 'duration', cause: 'stored finish differs from start + duration on the calendar', differenceH: s.ef - (s.es + a.durationH) });
 
     let req = model.startH;
+    let setBy: string | null = null;
     for (const l of predLinks.get(a.id) ?? []) {
       const p = stored.get(l.pred)!;
-      req = Math.max(req, requiredStart(l, p.es, p.ef, a.durationH));
+      const r = requiredStart(l, p.es, p.ef, a.durationH);
+      if (r > req) [req, setBy] = [r, l.pred];
     }
     const diff = s.es - req;
     const cause: LogicCause = Math.abs(diff) < 1e-6 ? 'matches logic' : diff > 0 ? 'later than logic (levelling or manual date)' : 'earlier than logic (link not respected)';
     out.logic[cause]++;
-    if (cause !== 'matches logic') out.mismatches.push({ id: a.id, name: a.name, kind: 'logic', cause, differenceH: diff });
+    if (cause !== 'matches logic') out.mismatches.push({ id: a.id, name: a.name, kind: 'logic', cause, differenceH: diff, setBy });
 
     const early = model.baseline.byId.get(a.id)!.es;
     if (model.mode === 'logic' && Math.abs(early - s.es) < 1e-6) out.earlyStartMatches++;

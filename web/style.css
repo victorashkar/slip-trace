@@ -54,7 +54,7 @@ td.name { white-space: normal; min-width: 160px; }
 .flag { display: inline-block; padding: 0 5px; border-radius: 3px; font-size: 11px; border: 1px solid var(--grid); margin-right: 3px; }
 .flag.crit { border-color: var(--critical); }
 .flag.new { background: var(--critical); color: white; border-color: var(--critical); }
-.slip, .why, .whatif { grid-column: 1 / -1; }
+.slip, .why, .whatif, .plan-check { grid-column: 1 / -1; }
 #whatif-msg.error { color: #b3261e; }
 #whatif-result:not(:empty) { margin-bottom: 10px; }
 input.remaining { width: 70px; text-align: right; font: inherit; }

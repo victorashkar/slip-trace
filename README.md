@@ -97,7 +97,7 @@ flowchart LR
   I --> E[data/extract/projects.json<br/>6 real projects, committed]
   E --> B[build-site.ts] --> D
   B --> UI
-  D --> UI[web/: Gantt, period slider,<br/>KPI tiles, editable SQL,<br/>why panel, what-if panel,<br/>slippage table, CSV export,<br/>print report]
+  D --> UI[web/: Gantt, period slider,<br/>KPI tiles, editable SQL,<br/>why panel, what-if panel,<br/>plan check, slippage table, CSV export,<br/>print report]
   J --> UI
 ```
 
@@ -117,7 +117,7 @@ flowchart LR
 | `src/csv.ts` | rows to CSV for the export buttons |
 | `src/pipeline.ts` | one project through all steps, with the reason when a step cannot run |
 | `scripts/study.ts` | the measurement over all workbooks |
-| `web/` | the static page: `main.ts` wiring, `gantt.ts` SVG, `selection.ts` URL checks, `report.ts` print view, `study.ts` study tables, `whatif.ts` what-if panel |
+| `web/` | the static page: `main.ts` wiring, `gantt.ts` SVG, `selection.ts` URL checks, `report.ts` print view, `study.ts` study tables, `whatif.ts` what-if panel, `plancheck.ts` stored-versus-logic list |
 
 ## Results
 
@@ -145,7 +145,9 @@ no status periods and 5 end unfinished.
 
 So the calendar and duration reading is exact, and about a third of stored
 starts are held back by something other than logic. That is why "levelled"
-mode is the default.
+mode is the default. The page's plan check lists these activities for each of
+the six extract projects, with the predecessor that sets the logic date; in
+C2019-04, for example, 12 of 33 stored starts come before a link allows.
 
 **Which watch list catches the activities that end up driving the finish?**
 Pooled over the 1,259 status snapshots of the 112 projects that still had
@@ -252,6 +254,9 @@ What you can do on the page:
   in levelled and logic mode, which activities joined or left the critical
   path, and the new driving path with reasons (both exportable as CSV). An
   empty, negative or non-numeric value is named by activity; nothing is saved;
+- read the plan check for the selected project: every stored start that is
+  later or earlier than its links allow, by how many working days, and which
+  predecessor sets the logic date (CSV export);
 - "Print status report" prints one A4 page for the selected status date
   (below);
 - open a view directly with `?project=C2013-03&period=7`; an unknown project
@@ -269,7 +274,7 @@ margin to the next-longest path.*
 Other commands:
 
 ```bash
-npm test              # 305 tests, offline: hand-checked fixtures + committed real extract
+npm test              # 308 tests, offline: hand-checked fixtures + committed real extract
 npm run build         # static site in dist/
 npm run test:ui       # after build: drives the built page in headless Chrome (set CHROME_PATH if needed)
 npm run bench         # timing on the committed extract

@@ -11,6 +11,7 @@ import { KPIS } from '../src/kpi.js';
 import { analyze } from '../src/pipeline.js';
 import { openDatabase, readSql } from '../src/sqlfiles.js';
 import { chromePath } from '../scripts/chrome.js';
+import { checkAgreement } from '../src/agreement.js';
 import { buildModel } from '../src/replay.js';
 import { whatIf } from '../src/whatif.js';
 
@@ -168,6 +169,18 @@ describe('the built page in a browser', () => {
     expect(msg).toContain('Remaining duration of activity 753 is empty');
     expect(msg).toContain('Remaining duration of activity 754 is "-2"');
     expect(await page.locator('#whatif-result').innerHTML()).toBe('');
+  });
+
+  it('lists every stored start that differs from the logic for the selected project, with CSV', async () => {
+    await open('?project=C2019-04&period=1');
+    const p = extract.projects.find((x) => x.code === 'C2019-04')!;
+    const a = checkAgreement(buildModel(p, 'levelled'));
+    expect(a.logic['earlier than logic (link not respected)']).toBe(12);
+    expect(await page.locator('#plan-check tbody tr').count()).toBe(a.mismatches.length);
+    expect(await page.locator('#plan-check p').first().innerText()).toContain('12 start earlier than a link allows');
+    const [dl] = await Promise.all([page.waitForEvent('download'), page.click('#plan-check-csv')]);
+    expect(dl.suggestedFilename()).toBe('C2019-04_plan_check.csv');
+    expect(readFileSync(await dl.path(), 'utf8').trimEnd().split('\r\n')).toHaveLength(a.mismatches.length + 1);
   });
 
   it('raised no script errors', () => {

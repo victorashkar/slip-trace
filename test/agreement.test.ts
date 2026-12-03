@@ -36,6 +36,8 @@ describe('agreement with stored dates (synthetic hand project)', () => {
       ['F', 'logic', 16],
       ['H', 'duration', 8],
     ]);
+    // E's start is set by C (finish-to-start), F's too; H's mismatch is a duration, so no link is named
+    expect(a.mismatches.map((m) => m.setBy)).toEqual(['C', 'C', undefined]);
   });
 
   it('in levelled mode the held-back start becomes the baseline and float shrinks', () => {

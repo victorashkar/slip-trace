@@ -228,6 +228,25 @@ levelled resources or set dates by hand. The code offers two modes:
 - **logic**: classic CPM early dates only; slip then includes the time the plan
   had already allowed for resources, so it is larger.
 
+### Plan check: where the stored plan and the logic disagree
+
+For the selected project the page compares each stored baseline start with
+the start its links require from the stored dates of its predecessors. Three
+outcomes:
+
+- **matches logic**: it starts the moment its predecessors allow;
+- **later than logic**: something else held it back (a crew booked later, a
+  date typed by hand). Its real float is smaller than a pure CPM calculation
+  says, which is what levelled mode accounts for;
+- **earlier than logic**: the stored plan breaks one of its own links, for
+  example a task planned to start the day before the task it waits for ends.
+  Reporting against such a plan overstates slip later, so it is worth fixing.
+
+Each row names the predecessor that sets the logic date. Example (the test in
+`test/plancheck.test.ts`): if F were stored to start on day 7 instead of day
+5, the check says "later than logic, 2 working days, set by C" (C finishes at
+the end of day 4, so F could start on day 5).
+
 ## 11. The KPIs and their SQL
 
 All KPIs are SQL queries in `sql/` over five tables (`project`, `activity`,
