@@ -22,3 +22,5 @@ jobs:
         run: npm run bench
       - name: Build the static page
         run: npm run build
+      - name: Page test in headless Chrome (preinstalled on ubuntu-latest)
+        run: npm run test:ui

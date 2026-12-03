@@ -1,0 +1,117 @@
+// Drives the built page in headless Chrome and checks it against the same
+// queries run in Node on a database built here from the committed extract.
+import { readFileSync } from 'node:fs';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { chromium, type Browser, type Page } from 'playwright-core';
+import { preview, type PreviewServer } from 'vite';
+import type { Database } from 'sql.js';
+import { insertProject, query } from '../src/db.js';
+import type { ExtractFile } from '../src/extract.js';
+import { KPIS } from '../src/kpi.js';
+import { analyze } from '../src/pipeline.js';
+import { openDatabase, readSql } from '../src/sqlfiles.js';
+import { chromePath } from '../scripts/chrome.js';
+
+const PORT = 4179;
+let server: PreviewServer;
+let browser: Browser;
+let page: Page;
+let node: Database;
+const errors: string[] = [];
+const extract = JSON.parse(readFileSync('data/extract/projects.json', 'utf8')) as ExtractFile;
+
+beforeAll(async () => {
+  node = await openDatabase();
+  const threshold = JSON.parse(readFileSync('data/derived/study.json', 'utf8')).thresholdDays;
+  for (const p of extract.projects) {
+    const o = analyze(p, 'levelled', threshold);
+    if (!o.ok) throw new Error(o.reason);
+    insertProject(node, o.analysis.model, o.analysis.states, o.analysis.reports);
+  }
+  server = await preview({ preview: { port: PORT, strictPort: true } });
+  browser = await chromium.launch({ executablePath: chromePath() });
+  page = await browser.newPage({ viewport: { width: 1400, height: 1000 }, acceptDownloads: true });
+  page.on('pageerror', (e) => errors.push(e.message));
+});
+
+afterAll(async () => {
+  await browser?.close();
+  server?.httpServer.close();
+});
+
+const open = async (q: string) => {
+  await page.goto(`http://localhost:${PORT}/${q}`);
+  await page.waitForSelector('#gantt svg');
+};
+
+describe('the built page in a browser', () => {
+  it('shows the same KPI tiles as the Node queries, for every project at its first, middle and last period', async () => {
+    for (const p of extract.projects) {
+      const nos = p.periods.map((x) => x.index);
+      for (const period of [...new Set([nos[0], nos[Math.floor(nos.length / 2)], nos[nos.length - 1]])]) {
+        await open(`?project=${p.code}&period=${period}`);
+        const shown = await page.locator('.tile .v').allInnerTexts();
+        expect(shown, `${p.code} period ${period}`).toEqual(KPIS.map((k) => k.tile(query(node, readSql(k.file), { code: p.code, period }))));
+      }
+    }
+  });
+
+  it('runs each KPI in the SQL panel with the same row count as Node', async () => {
+    await open('?project=C2013-03&period=7');
+    for (const k of KPIS) {
+      await page.click(`.tile[data-file="${k.file}"]`);
+      const n = query(node, readSql(k.file), { code: 'C2013-03', period: 7 }).length;
+      await expect.poll(() => page.locator('#sql-msg').innerText()).toMatch(new RegExp(`^${n} rows,`));
+    }
+  });
+
+  it('explains the finish at the path change on C2013-03: activity 753, held by the status date', async () => {
+    await open('?project=C2013-03&period=7');
+    const expected = query(node, readSql('driving_path.sql'), { code: 'C2013-03', period: 7 });
+    expect(expected[0].id).toBe('753');
+    const cells = await page.locator('#why-table tbody tr').first().locator('td').allInnerTexts();
+    expect(cells[1]).toBe('753');
+    expect(cells[cells.length - 1]).toBe(expected[0].reason);
+  });
+
+  it('exports the slippage table as CSV with the same rows as the query', async () => {
+    await open('?project=C2013-03&period=7');
+    const [dl] = await Promise.all([page.waitForEvent('download'), page.click('#slip-csv')]);
+    expect(dl.suggestedFilename()).toBe('C2013-03_period7_slippage.csv');
+    const text = readFileSync(await dl.path(), 'utf8');
+    const lines = text.trimEnd().split('\r\n');
+    const rows = query(node, readSql('slippage_table.sql'), { code: 'C2013-03', period: 7 });
+    expect(lines[0]).toBe(Object.keys(rows[0]).join(','));
+    expect(lines.length - 1).toBe(rows.length);
+  });
+
+  it('says what is wrong with a bad project or period in the URL and still shows a project', async () => {
+    await open('?project=NOPE&period=99');
+    const notice = await page.locator('#notice').innerText();
+    expect(notice).toContain('There is no project "NOPE"');
+    expect(notice).toContain('"99" is not one of them');
+    expect(await page.locator('#project').inputValue()).toBe(extract.projects[0].code);
+  });
+
+  it('answers empty or broken SQL with a message, and a DELETE does not change the page', async () => {
+    await open('?project=C2013-03&period=7');
+    const before = await page.locator('.tile .v').allInnerTexts();
+    const run = async (sql: string) => {
+      await page.fill('#sql', sql);
+      await page.click('#run');
+      return page.locator('#sql-msg').innerText();
+    };
+    expect(await run('  ')).toMatch(/^Write a query first/);
+    expect(await run('SELECT * FROM nosuch')).toBe('SQLite: no such table: nosuch');
+    expect(await run('DELETE FROM activity_period')).toMatch(/^0 rows/);
+    // move away and back (slider position 6 is period 7) so the tiles are queried again
+    await page.locator('#period').fill('5');
+    await page.locator('#period').fill('6');
+    expect(await page.locator('#period-label').innerText()).toMatch(/^7 of /);
+    expect(await page.locator('.tile .v').allInnerTexts()).toEqual(before);
+  });
+
+  it('raised no script errors', () => {
+    expect(errors).toEqual([]);
+  });
+});

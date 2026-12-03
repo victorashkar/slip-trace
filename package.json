@@ -14,7 +14,8 @@
     "build": "npm run build:data && vite build",
     "preview": "vite preview",
     "screenshot": "tsx scripts/screenshot.ts",
-    "bench": "tsx bench/bench.ts"
+    "bench": "tsx bench/bench.ts",
+    "test:ui": "vitest run --config vitest.ui.config.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",

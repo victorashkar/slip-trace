@@ -12,5 +12,5 @@
     "skipLibCheck": true,
     "resolveJsonModule": true
   },
-  "include": ["src", "scripts", "bench", "test", "web"]
+  "include": ["src", "scripts", "bench", "test", "test-ui", "web"]
 }

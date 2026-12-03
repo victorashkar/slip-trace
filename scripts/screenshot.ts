@@ -3,8 +3,9 @@
 // Needs a local Chrome or Chromium; set CHROME_PATH if it is not in the usual place.
 import { chromium } from 'playwright-core';
 import { preview } from 'vite';
+import { chromePath } from './chrome.js';
 
-const chrome = process.env.CHROME_PATH ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+const chrome = chromePath();
 const project = process.argv[2] ?? 'C2013-03';
 const server = await preview({ preview: { port: 4173, strictPort: true } });
 const browser = await chromium.launch({ executablePath: chrome });
