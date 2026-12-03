@@ -111,6 +111,20 @@ describe('the built page in a browser', () => {
     expect(await page.locator('.tile .v').allInnerTexts()).toEqual(before);
   });
 
+  it('prints a one-page status report instead of the dashboard', async () => {
+    await open('?project=C2013-03&period=7');
+    await page.emulateMedia({ media: 'print' });
+    try {
+      expect(await page.locator('main').isVisible()).toBe(false);
+      expect(await page.locator('#report h1').innerText()).toMatch(/^Status report: C2013-03/);
+      expect(await page.locator('#report .headline').innerText()).toMatch(/^Forecast finish \d{4}-\d{2}-\d{2}, 15 working days later than the baseline finish/);
+      const pdf = await page.pdf({ format: 'A4' });
+      expect(pdf.toString('latin1').match(/\/Type\s*\/Page[^s]/g)?.length).toBe(1);
+    } finally {
+      await page.emulateMedia({ media: 'screen' });
+    }
+  });
+
   it('raised no script errors', () => {
     expect(errors).toEqual([]);
   });

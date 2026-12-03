@@ -57,8 +57,18 @@ td.name { white-space: normal; min-width: 160px; }
 .why td:last-child { white-space: normal; min-width: 320px; }
 .study { grid-column: 1 / -1; }
 footer { padding: 10px 20px 24px; font-size: 12px; color: var(--text-2); }
+.report { display: none; }
 @media print {
-  header .controls, .side, footer a { display: none; }
-  main { display: block; }
-  .gantt { max-height: none; overflow: visible; }
+  @page { size: A4; margin: 14mm; }
+  header, main, footer, .notice { display: none !important; }
+  .report { display: block; font-size: 11px; }
+  .report h1 { font-size: 17px; margin: 0 0 4px; }
+  .report h2 { font-size: 13px; margin: 14px 0 4px; }
+  .report .meta { color: var(--text-2); }
+  .report .headline { font-size: 13px; line-height: 1.4; }
+  .report-tiles { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+  .report-tiles > div { border: 1px solid var(--grid); border-radius: 4px; padding: 4px 6px; }
+  .report-tiles .t { color: var(--text-2); }
+  .report-tiles .v { font-size: 16px; font-weight: 600; }
+  .report th { position: static; }
 }

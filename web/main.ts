@@ -6,6 +6,7 @@ import { KPIS } from '../src/kpi.js';
 import { RULES, RULE_LABELS } from '../src/rulestudy.js';
 import { isoDate } from '../src/calendar.js';
 import { drawGantt, legend } from './gantt.js';
+import { reportHtml } from './report.js';
 import { resolveSelection } from './selection.js';
 
 const SQL_FILES = import.meta.glob('../sql/*.sql', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
@@ -98,10 +99,10 @@ async function main() {
     const late = period.slipDays > 0;
     $('period-label').innerHTML = `${period.no} of ${p.periods.length}: status ${isoDate(period.statusDate)}, forecast slip <b class="${late ? 'late' : ''}">${period.slipDays} working days</b>${period.changed ? ', critical path changed' : ''}`;
 
-    $('kpis').innerHTML = KPIS.map((k) => {
-      const v = k.tile(query(db, sqlText(k.file), args));
-      return `<button class="tile" data-file="${k.file}"><div class="t">${esc(k.title)}</div><div class="v">${esc(v)}</div><div class="h">${esc(k.help)}</div></button>`;
-    }).join('');
+    const tiles = KPIS.map((k) => ({ title: k.title, value: k.tile(query(db, sqlText(k.file), args)) }));
+    $('kpis').innerHTML = KPIS.map(
+      (k, i) => `<button class="tile" data-file="${k.file}"><div class="t">${esc(k.title)}</div><div class="v">${esc(tiles[i].value)}</div><div class="h">${esc(k.help)}</div></button>`,
+    ).join('');
     document.querySelectorAll<HTMLElement>('.tile').forEach((t) => (t.onclick = () => openSql(t.dataset.file!, t.querySelector('.t')!.textContent!)));
 
     drawGantt($('gantt'), query(db, sqlText('gantt.sql'), args), period.statusDate);
@@ -121,10 +122,30 @@ async function main() {
           .join('')}</tbody></table>`
       : '<p class="hint">Nothing moved and nothing critical is left.</p>';
 
-    const fin = query(db, 'SELECT forecast_finish_date FROM period WHERE code = :code AND period_no = :period', args)[0];
-    $('why-title').textContent = `Why the forecast finish is ${isoDate(fin.forecast_finish_date as number)}`;
+    const fin = query(
+      db,
+      'SELECT forecast_finish_date AS forecast, baseline_finish_date AS baseline FROM period JOIN project USING (code) WHERE code = :code AND period_no = :period',
+      args,
+    )[0];
+    $('why-title').textContent = `Why the forecast finish is ${isoDate(fin.forecast as number)}`;
     exports.why = query(db, sqlText('driving_path.sql'), args);
     $('why-table').innerHTML = table(exports.why);
+
+    const idx = p.periods.indexOf(period);
+    $('report').innerHTML = reportHtml({
+      code: p.code,
+      name: p.name,
+      periodNo: period.no,
+      periodCount: p.periods.length,
+      statusDate: isoDate(period.statusDate),
+      baselineFinish: isoDate(fin.baseline as number),
+      forecastFinish: isoDate(fin.forecast as number),
+      slipDays: period.slipDays,
+      previousSlipDays: idx > 0 ? p.periods[idx - 1].slipDays : 0,
+      tiles,
+      driving: exports.why,
+      slip,
+    });
 
     openSql(active.file, active.title);
     const url = new URL(location.href);
@@ -151,6 +172,7 @@ async function main() {
     render();
   };
   $('run').onclick = runSql;
+  $('print').onclick = () => window.print();
   const stem = () => `${current().p.code}_period${current().period.no}`;
   $('slip-csv').onclick = () => download(`${stem()}_slippage.csv`, exports.slip);
   $('why-csv').onclick = () => download(`${stem()}_driving_path.csv`, exports.why);
