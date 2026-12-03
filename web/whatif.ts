@@ -5,7 +5,7 @@ import { isoDate } from '../src/calendar.js';
 import type { Row } from '../src/db.js';
 import type { ProjectModel } from '../src/replay.js';
 import type { TrackingPeriod } from '../src/types.js';
-import { reportedRemainingDays, type TypedEdit, type WhatIf } from '../src/whatif.js';
+import { parseEdits, reportedRemainingDays, whatIf, type TypedEdit, type WhatIf } from '../src/whatif.js';
 import { esc, table } from './html.js';
 
 const shown = (d: number) => String(Math.round(d * 100) / 100);
@@ -79,6 +79,27 @@ export function drivingRows(model: ProjectModel, w: WhatIf): Row[] {
       reason: d.reason,
     };
   });
+}
+
+export type PanelResult = { ok: true; message: string; comparison: Row[]; why: Row[] } | { ok: false; message: string };
+
+/** Everything the Recalculate button shows, for both scheduling modes; no page access, so it can be tested. */
+export function recalculate(models: { levelled: ProjectModel; logic: ProjectModel }, periodNo: number, edits: TypedEdit[]): PanelResult {
+  if (!edits.length) return { ok: false, message: 'Nothing to recalculate: change a remaining duration or enter a start date first.' };
+  const at = (m: ProjectModel) => m.project.periods.find((t) => t.index === periodNo)!;
+  const parsed = parseEdits(models.levelled, at(models.levelled), edits);
+  if (!parsed.ok) return { ok: false, message: parsed.messages.join(' ') };
+  const levelled = whatIf(models.levelled, at(models.levelled), parsed.update);
+  const logic = whatIf(models.logic, at(models.logic), parsed.update);
+  return {
+    ok: true,
+    message: `Recalculated with ${describeEdits(edits)}.`,
+    comparison: comparisonRows([
+      ['levelled (plan dates kept)', levelled],
+      ['logic only', logic],
+    ]),
+    why: drivingRows(models.levelled, levelled),
+  };
 }
 
 export function resultHtml(comparison: Row[], why: Row[]): string {

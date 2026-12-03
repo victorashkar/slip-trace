@@ -120,7 +120,7 @@ flowchart LR
 | `src/csv.ts` | rows to CSV for the export buttons |
 | `src/pipeline.ts` | one project through all steps, with the reason when a step cannot run |
 | `scripts/study.ts` | the measurement over all workbooks |
-| `web/` | the static page: `main.ts` wiring, `gantt.ts` SVG, `selection.ts` URL checks, `report.ts` print view, `study.ts` study tables, `whatif.ts` what-if panel, `plancheck.ts` stored-versus-logic list |
+| `web/` | the static page: `main.ts` wiring, `gantt.ts` SVG, `selection.ts` URL checks, `report.ts` print view, `study.ts` study tables, `slippage.ts` slippage table, `whatif.ts` what-if panel, `plancheck.ts` stored-versus-logic list |
 
 ## Results
 
@@ -339,7 +339,7 @@ margin to the next-longest path.*
 Other commands:
 
 ```bash
-npm test              # 335 tests, offline: hand-checked fixtures + committed real extract
+npm test              # 341 tests, offline: hand-checked fixtures + committed real extract
 npm run build         # static site in dist/
 npm run test:ui       # after build: drives the built page in headless Chrome (set CHROME_PATH if needed)
 npm run bench         # timing on the committed extract

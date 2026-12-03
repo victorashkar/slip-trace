@@ -7,13 +7,13 @@ import { checkAgreement } from '../src/agreement.js';
 import { isoDate } from '../src/calendar.js';
 import { buildModel, type ProjectModel } from '../src/replay.js';
 import type { Project } from '../src/types.js';
-import { parseEdits, whatIf } from '../src/whatif.js';
 import { drawGantt, legend } from './gantt.js';
 import { esc, table } from './html.js';
 import { reportHtml } from './report.js';
 import { resolveSelection } from './selection.js';
 import { mismatchRows, planCheckHtml } from './plancheck.js';
-import { changedInputs, comparisonRows, describeEdits, drivingRows, inputsHtml, resultHtml } from './whatif.js';
+import { slippageTableHtml } from './slippage.js';
+import { changedInputs, inputsHtml, recalculate, resultHtml } from './whatif.js';
 import { projectRows, projectTableHtml, studyHtml, type StudySite } from './study.js';
 
 const SQL_FILES = import.meta.glob('../sql/*.sql', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
@@ -94,7 +94,6 @@ async function main() {
   }
 
   const exports: { slip: Row[]; why: Row[]; whatIf: Row[]; whatIfWhy: Row[]; planCheck: Row[] } = { slip: [], why: [], whatIf: [], whatIfWhy: [], planCheck: [] };
-  const trackingPeriod = (m: ProjectModel, no: number) => m.project.periods.find((t) => t.index === no)!;
 
   function whatIfMessage(text: string, error = false) {
     const msg = $('whatif-msg');
@@ -105,7 +104,7 @@ async function main() {
   function resetWhatIf() {
     const { p, period } = current();
     const m = modelsOf(p.code).levelled;
-    $('whatif-inputs').innerHTML = inputsHtml(m, trackingPeriod(m, period.no));
+    $('whatif-inputs').innerHTML = inputsHtml(m, m.project.periods.find((t) => t.index === period.no)!);
     $('whatif-result').innerHTML = '';
     exports.whatIf = [];
     exports.whatIfWhy = [];
@@ -114,23 +113,13 @@ async function main() {
 
   function runWhatIf() {
     const { p, period } = current();
-    const { levelled, logic } = modelsOf(p.code);
-    const edits = changedInputs($('whatif-inputs'));
-    $('whatif-result').innerHTML = '';
-    exports.whatIf = [];
-    exports.whatIfWhy = [];
-    if (!edits.length) return whatIfMessage('Nothing to recalculate: change a remaining duration or enter a start date first.', true);
-    const parsed = parseEdits(levelled, trackingPeriod(levelled, period.no), edits);
-    if (!parsed.ok) return whatIfMessage(parsed.messages.join(' '), true);
-    const byMode: [string, ReturnType<typeof whatIf>][] = [
-      ['levelled (plan dates kept)', whatIf(levelled, trackingPeriod(levelled, period.no), parsed.update)],
-      ['logic only', whatIf(logic, trackingPeriod(logic, period.no), parsed.update)],
-    ];
-    exports.whatIf = comparisonRows(byMode);
-    exports.whatIfWhy = drivingRows(levelled, byMode[0][1]);
-    $('whatif-result').innerHTML = resultHtml(exports.whatIf, exports.whatIfWhy);
-    whatIfMessage(`Recalculated with ${describeEdits(edits)}.`);
+    const r = recalculate(modelsOf(p.code), period.no, changedInputs($('whatif-inputs')));
+    exports.whatIf = r.ok ? r.comparison : [];
+    exports.whatIfWhy = r.ok ? r.why : [];
+    $('whatif-result').innerHTML = r.ok ? resultHtml(r.comparison, r.why) : '';
+    whatIfMessage(r.message, !r.ok);
   }
+
   function render() {
     const { p, period } = current();
     const args = { code: p.code, period: period.no };
@@ -147,18 +136,7 @@ async function main() {
 
     const slip = query(db, sqlText('slippage_table.sql'), args);
     exports.slip = slip;
-    $('slip-table').innerHTML = slip.length
-      ? `<table><thead><tr><th>ID</th><th>Activity</th><th>Status</th><th class="num">Start var.</th><th class="num">Finish var.</th><th class="num">Moved since last</th><th class="num">Float now</th><th class="num">Float used</th><th>Path</th></tr></thead><tbody>${slip
-          .map((r) => {
-            const flags = [
-              r.critical ? '<span class="flag crit">critical</span>' : '',
-              r.critical && !r.bl_critical ? '<span class="flag new">new critical</span>' : '',
-              ...String(r.path_change ?? '').split(' ').filter(Boolean).map((c) => `<span class="flag">${c === 'driver' ? 'moved the finish' : c === 'entered' ? 'joined path' : 'left path'}</span>`),
-            ].join('');
-            return `<tr><td>${esc(r.id)}</td><td class="name">${esc(r.name)}</td><td>${esc(r.status)}</td><td class="num">${r.start_var}</td><td class="num">${r.finish_var}</td><td class="num">${r.moved}</td><td class="num">${r.float_now}</td><td class="num">${r.float_used}</td><td>${flags}</td></tr>`;
-          })
-          .join('')}</tbody></table>`
-      : '<p class="hint">Nothing moved and nothing critical is left.</p>';
+    $('slip-table').innerHTML = slippageTableHtml(slip);
 
     const fin = query(
       db,
