@@ -1,7 +1,8 @@
 // Takes the README screenshot from the built page with a headless browser.
 //   npm run build && npm run screenshot
-// Writes docs/screenshot.png (the page), docs/whatif.png (the what-if panel
-// after one typed change) and docs/status-report.png (the print view).
+// Writes docs/screenshot.png (the page), docs/network.png (the network view),
+// docs/whatif.png (the what-if panel after one typed change) and
+// docs/status-report.png (the print view).
 // Needs a local Chrome or Chromium; set CHROME_PATH if it is not in the usual place.
 import { chromium } from 'playwright-core';
 import { preview } from 'vite';
@@ -9,6 +10,8 @@ import { chromePath } from './chrome.js';
 
 const chrome = chromePath();
 const project = process.argv[2] ?? 'C2013-03';
+// the network view needs a project with logic: C2013-03 has 8 links for 55 activities
+const networkAt = '?project=C2011-07&period=3';
 const server = await preview({ preview: { port: 4173, strictPort: true } });
 const browser = await chromium.launch({ executablePath: chrome });
 try {
@@ -34,6 +37,12 @@ try {
   await page.emulateMedia({ media: 'print' });
   await page.locator('#report').screenshot({ path: 'docs/status-report.png' });
   console.log('saved docs/status-report.png (the print view)');
+  await page.emulateMedia({ media: 'screen' });
+  await page.setViewportSize({ width: 1500, height: 1250 });
+  await page.goto(`http://localhost:4173/${networkAt}`);
+  await page.waitForSelector('#network svg');
+  await page.locator('section.network-wrap').screenshot({ path: 'docs/network.png' });
+  console.log(`saved docs/network.png (${networkAt})`);
   if (errors.length) throw new Error(errors.join('\n'));
 } finally {
   await browser.close();

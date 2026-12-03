@@ -98,7 +98,7 @@ flowchart LR
   I --> E[data/extract/projects.json<br/>6 real projects, committed]
   E --> B[build-site.ts] --> D
   B --> UI
-  D --> UI[web/: Gantt, period slider,<br/>KPI tiles, editable SQL,<br/>why panel, what-if panel,<br/>plan check, slippage table, CSV export,<br/>print report]
+  D --> UI[web/: Gantt, period slider,<br/>KPI tiles, editable SQL,<br/>why panel, network view, what-if panel,<br/>plan check, slippage table, CSV export,<br/>print report]
   J --> UI
 ```
 
@@ -121,7 +121,7 @@ flowchart LR
 | `src/csv.ts` | rows to CSV for the export buttons |
 | `src/pipeline.ts` | one project through all steps, with the reason when a step cannot run |
 | `scripts/study.ts` | the measurement over all workbooks |
-| `web/` | the static page: `main.ts` wiring, `gantt.ts` SVG, `selection.ts` URL checks, `report.ts` print view, `study.ts` study tables, `slippage.ts` slippage table, `whatif.ts` what-if panel, `plancheck.ts` stored-versus-logic list |
+| `web/` | the static page: `main.ts` wiring, `gantt.ts` SVG, `selection.ts` URL checks, `report.ts` print view, `study.ts` study tables, `slippage.ts` slippage table, `whatif.ts` what-if panel, `plancheck.ts` stored-versus-logic list, `network.ts` network drawing of the driving path |
 
 ## Results
 
@@ -337,6 +337,10 @@ What you can do on the page:
   path, and the new driving path with reasons (both exportable as CSV). An
   empty, negative or non-numeric value, or a date not after the status date,
   is named by activity; nothing is saved;
+- see the remaining driving path as a network: the first 15 activities on
+  it in one row, with every activity linked directly to it below, least
+  float on top, and the link type and lag on each arrow that is not a plain
+  finish-to-start. Path activities with no links in the file are named;
 - read the plan check for the selected project: every stored start that is
   later or earlier than its links allow, by how many working days, and which
   predecessor sets the logic date (CSV export);
@@ -344,6 +348,15 @@ What you can do on the page:
   (below);
 - open a view directly with `?project=C2013-03&period=7`; an unknown project
   or period is named in a notice and the nearest valid view is shown.
+
+![The network view of project C2011-07 at its 3rd status date](docs/network.png)
+
+*C2011-07 at its 3rd status date: the path has moved to a chain of
+activities (8 to 14 and on) that were not critical in the baseline, linked
+by finish-to-start links with long lags. The neighbours below have more than
+100 working days of float, so nothing else is close to taking over. On
+C2013-03 the same view shows activity 753 alone: the file has 8 links for 55
+activities, so nothing feeds 753 or follows it.*
 
 ![The what-if panel on C2013-03 at its 7th status date after setting activity 753 to 0 days](docs/whatif.png)
 
@@ -357,7 +370,7 @@ margin to the next-longest path.*
 Other commands:
 
 ```bash
-npm test              # 341 tests, offline: hand-checked fixtures + committed real extract
+npm test              # 354 tests, offline: hand-checked fixtures + committed real extract
 npm run build         # static site in dist/
 npm run test:ui       # after build: drives the built page in headless Chrome (set CHROME_PATH if needed)
 npm run bench         # timing on the committed extract
@@ -366,7 +379,7 @@ npm run bench         # timing on the committed extract
 npm run fetch
 npm run study         # rewrites data/derived/study.json and data/extract/projects.json
 
-npm run screenshot    # docs/screenshot.png, docs/whatif.png and docs/status-report.png with headless Chrome
+npm run screenshot    # docs/screenshot.png, network.png, whatif.png and status-report.png with headless Chrome
 ```
 
 ## Limitations

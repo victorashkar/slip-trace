@@ -40,6 +40,11 @@
         <p class="hint">The driving path at this status date: each activity starts when the reason on its row allows, and the last one sets the forecast finish. <a href="#" id="why-sql">Show SQL</a> <button id="why-csv" class="secondary">CSV</button></p>
         <div id="why-table" class="table-scroll"></div>
       </section>
+      <section class="network-wrap">
+        <h2>Network: the driving path and the work linked to it</h2>
+        <p class="hint">The remaining driving path runs along the top row (red), left to right in the order the links impose; below it are the activities linked directly to it, the ones with least float on top. A neighbour with little float is the next candidate to take over the path. Bold arrows are the links that set the forecast finish; a label gives the link type and lag when it is not a plain finish-to-start. Levelled mode.</p>
+        <div id="network" class="network-scroll"></div>
+      </section>
       <section class="whatif">
         <h2>What if: your own status update</h2>
         <p class="hint">Type a new remaining duration (working days) for any unfinished activity, or a date before which an activity not yet started cannot start, and recalculate. The schedule is replayed in your browser in both scheduling modes; nothing is saved. <button id="whatif-run">Recalculate</button> <button id="whatif-reset" class="secondary">Reset</button> <button id="whatif-csv" class="secondary">CSV summary</button> <button id="whatif-why-csv" class="secondary">CSV driving path</button></p>

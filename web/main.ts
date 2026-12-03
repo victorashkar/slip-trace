@@ -5,12 +5,13 @@ import { query, runUserQuery, type Row } from '../src/db.js';
 import { KPIS } from '../src/kpi.js';
 import { checkAgreement } from '../src/agreement.js';
 import { isoDate } from '../src/calendar.js';
-import { buildModel, type ProjectModel } from '../src/replay.js';
+import { buildModel, replay, type ProjectModel } from '../src/replay.js';
 import type { Project } from '../src/types.js';
 import { drawGantt, legend } from './gantt.js';
 import { esc, table } from './html.js';
 import { reportHtml } from './report.js';
 import { resolveSelection } from './selection.js';
+import { networkSvg, networkView } from './network.js';
 import { mismatchRows, planCheckHtml } from './plancheck.js';
 import { slippageTableHtml } from './slippage.js';
 import { changedInputs, inputsHtml, recalculate, resultHtml } from './whatif.js';
@@ -146,6 +147,9 @@ async function main() {
     $('why-title').textContent = `Why the forecast finish is ${isoDate(fin.forecast as number)}`;
     exports.why = query(db, sqlText('driving_path.sql'), args);
     $('why-table').innerHTML = table(exports.why);
+
+    const levelled = modelsOf(p.code).levelled;
+    $('network').innerHTML = networkSvg(networkView(levelled, replay(levelled, levelled.project.periods.find((t) => t.index === period.no)!)));
 
     const idx = p.periods.indexOf(period);
     $('report').innerHTML = reportHtml({

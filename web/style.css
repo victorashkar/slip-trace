@@ -54,7 +54,20 @@ td.name { white-space: normal; min-width: 160px; }
 .flag { display: inline-block; padding: 0 5px; border-radius: 3px; font-size: 11px; border: 1px solid var(--grid); margin-right: 3px; }
 .flag.crit { border-color: var(--critical); }
 .flag.new { background: var(--critical); color: white; border-color: var(--critical); }
-.slip, .why, .whatif, .plan-check { grid-column: 1 / -1; }
+.slip, .why, .whatif, .plan-check, .network-wrap { grid-column: 1 / -1; }
+.network-scroll { overflow: auto; max-height: 520px; }
+.network text { font-size: 11px; fill: var(--text); }
+.network .nid { font-weight: 600; }
+.network .nfloat { fill: var(--text-2); }
+.network .node rect { fill: var(--surface); stroke: var(--ghost); stroke-width: 1.5; }
+.network .node.critical rect { stroke: var(--critical); }
+.network .node.path rect { fill: #fde8e8; stroke: var(--critical); }
+.network .node.new rect { stroke: var(--text); stroke-width: 2.5; }
+.network .node.done rect { fill: var(--surface-2); stroke-dasharray: 3 2; }
+.network .link { fill: none; stroke: #a0a09c; stroke-width: 1.2; }
+.network .link.driving { stroke: var(--critical); stroke-width: 2.5; }
+.network marker path { fill: #a0a09c; }
+.network .link-label { font-size: 10px; fill: var(--text-2); text-anchor: middle; }
 #whatif-msg.error { color: #b3261e; }
 #whatif-result:not(:empty) { margin-bottom: 10px; }
 input.remaining { width: 70px; text-align: right; font: inherit; }

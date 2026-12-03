@@ -77,6 +77,15 @@ describe('the built page in a browser', () => {
     expect(cells[cells.length - 1]).toBe(expected[0].reason);
   });
 
+  it('draws the same driving path in the network view, with 753 marked as new to the path', async () => {
+    await open('?project=C2013-03&period=7');
+    const expected = query(node, readSql('driving_path.sql'), { code: 'C2013-03', period: 7 }).map((r) => String(r.id));
+    const drawn = await page.locator('#network .node.path').evaluateAll((gs) => gs.map((g) => g.getAttribute('data-id')));
+    expect(drawn).toEqual(expected.slice(0, 15));
+    expect(await page.locator('#network .node.new[data-id="753"]').count()).toBe(1);
+    expect(await page.locator('#network .link.driving').count()).toBe(drawn.length - 1);
+  });
+
   it('exports the slippage table as CSV with the same rows as the query', async () => {
     await open('?project=C2013-03&period=7');
     const [dl] = await Promise.all([page.waitForEvent('download'), page.click('#slip-csv')]);

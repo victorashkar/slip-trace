@@ -22,10 +22,11 @@ mattered.
 - Early warning of a path move: near-critical and shrinking-float signals scored against the next status date. Result: shrinking float is right about 4 times in 10 against a base rate near 1 in 10, but only one status date ahead. Shown in the page as the "Early warning" KPI tile (`sql/early_warning.sql`), checked against the study code on every period of the extract.
 - Study split by sector and by network shape (SP from the DSLIB analysis sheet). Parallel networks moved their path more and the baseline list caught less, on pooled and median rates, also within construction alone; the apparent IT weakness was one large project.
 - What-if status update: type remaining durations or "cannot start before" dates at a status date, replayed in the page in both modes with the change, path entries and exits and new "why" rows; hand-checked in both modes.
+- SP computed from each workbook's links (progressive levels) and checked against the analysis sheet: 178 of 189 agree to its two decimals; the 11 differences are listed with a cause (mostly a different activity count, one workbook with no links). The study groups by the computed SP.
+- Network view in the page: the remaining driving path and the activities linked to it, by level, float on each box, link type and lag on the arrows, and a note for path activities without links.
 
 ## Next sessions
 
-1. **Network view.** An SVG activity-on-node drawing of the current driving path and its neighbours for small projects, next to the Gantt.
-2. **Compute SP in the code.** The study uses the authors' SP from the analysis sheet; computing it from the network (progressive levels) would let the page show it for any project and check the sheet.
-3. **Per-project medians in the other study tables**, as in the group tables, so every pooled rate has its one-vote-per-project counterpart.
-4. **GitHub Pages deployment** from CI (`dist/` is already a static site with relative paths), once the data terms are confirmed for hosting the extract.
+1. **Missing-logic check in the plan check.** The network view showed C2013-03 with 8 links for 55 activities. A plan-quality list in the style of the DCMA 14-point assessment (activities without a predecessor or successor, leads, long lags, SS/FF share) would flag such files before anyone reads their critical path.
+2. **Per-project medians in the other study tables**, as in the group tables, so every pooled rate has its one-vote-per-project counterpart.
+3. **GitHub Pages deployment** from CI (`dist/` is already a static site with relative paths), once the data terms are confirmed for hosting the extract.

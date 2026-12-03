@@ -171,6 +171,26 @@ That is the whole reason the finish is day 19 and not 17. At day 5 the path is
 A (finished), B (in progress, 2 days left), then D, G, H, each starting when
 the one before it finishes.
 
+### The network view
+
+The same driving path can be drawn as boxes and arrows. Each activity on the
+path is a red box in the top row; each activity linked directly to one of
+them (something it waits for, or something that waits for it) is a box
+below, with its float written in it, the smallest float on top. The columns
+are the levels from section 9 (how many activities must come before this one
+among those drawn), so arrows always point right.
+
+At day 9 in the example the top row is D (in progress), G, H. Below are the
+activities linked to them: F with 1 day of float (it feeds H), E with 2 days
+(it feeds G), and B, finished (it fed D). F is the box to watch: one day of
+delay and it is critical, which is what happens at day 12. A coordinator
+reads the view as "which neighbour is closest to taking over the path?".
+
+If an activity on the path has no links at all in the file, the view says
+so: its dates come from the plan or the status date, not from other work, and
+a delay elsewhere cannot reach it. That is a planning gap worth fixing, not a
+fact about the project.
+
 ## 9. The watch-list study
 
 A coordinator cannot watch everything. Three simple rules for "what to watch":
