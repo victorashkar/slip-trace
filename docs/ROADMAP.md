@@ -25,9 +25,10 @@ mattered.
 - SP computed from each workbook's links (progressive levels) and checked against the analysis sheet: 178 of 189 agree to its two decimals; the 11 differences are listed with a cause (mostly a different activity count, one workbook with no links). The study groups by the computed SP.
 - Network view in the page: the remaining driving path and the activities linked to it, by level, float on each box, link type and lag on the arrows, and a note for path activities without links.
 - Schedule quality checks in the style of the DCMA 14-point assessment (six on the network, missed tasks, BEI and CPLI at the status date), in the page and over all 189 networks. Only 51 pass the logic check; on the 16 studied projects that do, recalculating the path gains 15.7 points over the baseline list, against 7.1 on the rest.
+- Median project beside the pooled rate in the headline and path-movement tables. It changed the reading: pooled, the recalculated path catches about 10 points more than the baseline list; for the median project (levelled mode) it catches about 5 points less.
 
 ## Next sessions
 
-1. **Per-project medians in the other study tables**, as in the group tables, so every pooled rate has its one-vote-per-project counterpart.
+1. **Why the median and pooled readings split.** Find which project traits (length, number of status dates, logic quality) make the recalculated path pay off, so the page can say per project which list to trust.
 2. **GitHub Pages deployment** from CI (`dist/` is already a static site with relative paths), once the data terms are confirmed for hosting the extract.
 3. **Schedule quality over time.** BEI and CPLI are shown per status date in the page but not yet studied: does a falling CPLI warn of slip earlier than the slip itself?
