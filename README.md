@@ -479,12 +479,18 @@ only 3 working days earlier: the next floor (754, 250 days left against
 753's 253) takes over the path. Cutting one driving activity buys only the
 margin to the next-longest path.*
 
+![The four finish forecasts for C2013-03 at its 7th status date](docs/forecast.png)
+
+*At the same status date the replay forecasts 440 working days and earned
+schedule at plan pace 442.3; PD / SPI says 522.3 because SPI (0.81) counts
+the delay in money, not time. The project took 426.*
+
 ![The printed one-page status report for C2013-03 at its 7th status date](docs/status-report.png)
 
 Other commands:
 
 ```bash
-npm test              # 363 tests, offline: hand-checked fixtures + committed real extract
+npm test              # 390 tests, offline: hand-checked fixtures + committed real extract
 npm run build         # static site in dist/
 npm run test:ui       # after build: drives the built page in headless Chrome (set CHROME_PATH if needed)
 npm run bench         # timing on the committed extract
@@ -493,7 +499,7 @@ npm run bench         # timing on the committed extract
 npm run fetch
 npm run study         # rewrites data/derived/study.json and data/extract/projects.json
 
-npm run screenshot    # docs/screenshot.png, network.png, whatif.png and status-report.png with headless Chrome
+npm run screenshot    # docs/screenshot.png, network.png, whatif.png, forecast.png and status-report.png with headless Chrome
 ```
 
 ## Limitations

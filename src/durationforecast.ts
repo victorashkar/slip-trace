@@ -31,6 +31,11 @@ export function plannedSpans(model: ProjectModel): PlannedSpan[] {
   return model.project.activities.map((a) => ({ es: at(a.baselineStart), ef: Math.max(at(a.baselineStart), at(a.baselineFinish)), cost: a.cost, fixedCost: a.fixedCost }));
 }
 
+/** Working hours from the start to the stored baseline finish: the plan the planned-value curve comes from. */
+export function plannedDuration(model: ProjectModel): number {
+  return model.cal.toOffset(model.project.baselineFinish) - model.startH;
+}
+
 /** Cumulative planned value at time t (working hours from the start). */
 export function plannedValue(spans: PlannedSpan[], t: number): number {
   let pv = 0;
@@ -83,8 +88,7 @@ export interface DurationForecast {
 }
 
 export function forecastAt(model: ProjectModel, spans: PlannedSpan[], st: PeriodState): DurationForecast {
-  // the planned duration of the stored baseline, the same plan the planned-value curve comes from
-  const pd = model.cal.toOffset(model.project.baselineFinish) - model.startH;
+  const pd = plannedDuration(model);
   const at = st.statusH - model.startH;
   let ev = 0;
   for (const r of st.status.values()) ev += r.ev;

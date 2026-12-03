@@ -3,7 +3,7 @@
 // as-built finish of the project for comparison.
 import { isoDate } from '../src/calendar.js';
 import type { Row } from '../src/db.js';
-import { METHODS, METHOD_LABELS, forecastAt, plannedSpans, type Method } from '../src/durationforecast.js';
+import { METHODS, METHOD_LABELS, forecastAt, plannedDuration, plannedSpans, type Method } from '../src/durationforecast.js';
 import type { PeriodState, ProjectModel } from '../src/replay.js';
 import { esc, table } from './html.js';
 
@@ -18,13 +18,13 @@ export interface ForecastPanel {
 export function forecastPanel(model: ProjectModel, state: PeriodState, finalState: PeriodState): ForecastPanel {
   const hpd = model.hoursPerDay;
   const f = forecastAt(model, plannedSpans(model), state);
-  const pd = model.cal.toOffset(model.project.baselineFinish) - model.startH;
+  const pd = plannedDuration(model);
   const days = (h: number) => d1(h / hpd);
   const [AT, PD, ES] = [days(f.at), days(pd), days(f.es)];
   const spi = f.spi === null ? null : f.spi.toFixed(2);
   const spiT = f.spiT === null ? null : f.spiT.toFixed(2);
   const how: Record<Method, string> = {
-    cpm: 'forecast finish of the schedule recalculated from actual dates and reported remaining durations',
+    cpm: 'replayed schedule, remaining durations',
     spi: spi ? `PD ${PD} / SPI ${spi}` : 'no planned value yet: no SPI',
     esPlanPace: `AT ${AT} + (PD ${PD} - ES ${ES})`,
     esCurrentPace: spiT && f.spiT ? `PD ${PD} / SPI(t) ${spiT}` : 'nothing earned beyond the start: no SPI(t)',

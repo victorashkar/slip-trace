@@ -1,7 +1,8 @@
 // Takes the README screenshot from the built page with a headless browser.
 //   npm run build && npm run screenshot
 // Writes docs/screenshot.png (the page), docs/network.png (the network view),
-// docs/whatif.png (the what-if panel after one typed change) and
+// docs/whatif.png (the what-if panel after one typed change), docs/forecast.png
+// (the four finish forecasts) and
 // docs/status-report.png (the print view).
 // Needs a local Chrome or Chromium; set CHROME_PATH if it is not in the usual place.
 import { chromium } from 'playwright-core';
@@ -33,6 +34,8 @@ try {
   });
   await page.locator('section.whatif').screenshot({ path: 'docs/whatif.png' });
   console.log(`saved docs/whatif.png (${await page.locator('#whatif-msg').innerText()})`);
+  await page.locator('section.forecast').screenshot({ path: 'docs/forecast.png' });
+  console.log('saved docs/forecast.png');
   await page.setViewportSize({ width: 800, height: 760 });
   await page.emulateMedia({ media: 'print' });
   await page.locator('#report').screenshot({ path: 'docs/status-report.png' });
