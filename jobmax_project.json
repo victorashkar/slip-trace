@@ -1,0 +1,17 @@
+{
+  "name": "slip-trace",
+  "language": "TypeScript",
+  "tech": ["TypeScript", "SQL", "SQLite", "Critical Path Method (CPM)", "Earned Value Management (SPI)", "GitHub Actions"],
+  "targets": ["program management", "critical path scheduling", "KPI reporting with SQL", "schedule slippage reporting", "project controls"],
+  "bullets": [
+    "Built a critical path scheduling engine (CPM, FS/SS/FF/SF links, calendars) that replays status periods of 112 real tracked projects and reproduces all 17,488 stored baseline finishes",
+    "Wrote KPI reporting in SQL (SPI, schedule variance, milestone hit rate, overdue work, float erosion) on SQLite, run in the browser with sql.js; median query time under 0.11 ms",
+    "Measured program management watch lists: recalculated critical path caught 65.3% of finish-driving activities vs 55.4% for the baseline path, across 1,259 status snapshots"
+  ],
+  "summary": {
+    "what": "A static web app and study that computes the critical path of real tracked projects from the public DSLIB database, replays each status period, reports slippage and path changes, and shows schedule KPIs as editable SQL queries.",
+    "how": "TypeScript modules read the project Excel files (SheetJS), convert dates to working hours on each project's calendar, run a forward and backward pass with all four link types, replay actual progress at each status date, load the results into SQLite with sql.js, and score three watch-list rules against the as-built driving path. Vitest tests use hand-calculated networks; GitHub Actions runs tests, a benchmark and the build.",
+    "hardest": "Making computed dates match the stored ones: every finish matched only after handling working hours, lunch breaks, holidays and end-of-day finishes, and a third of stored starts turned out to be levelled or hand-set, which needed a second scheduling mode so slip is measured against the plan the team actually used.",
+    "say": "I wanted to know whether watching the baseline critical path is enough when you report schedule status. On 112 real projects, recalculating the critical path at each status date caught about 10 points more of the activities that really drove the finish, though the baseline list was still as good on 72 projects. Every KPI in the app is a SQL query you can open and edit, and the scheduling maths is worked by hand in the docs."
+  }
+}
