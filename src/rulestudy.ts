@@ -115,3 +115,10 @@ export function falseAlarmRate(c: RuleCounts): number | null {
 export function addCounts(a: RuleCounts, b: RuleCounts): RuleCounts {
   return { flagged: a.flagged + b.flagged, caught: a.caught + b.caught, truth: a.truth + b.truth };
 }
+
+/** Counts of each rule summed over several projects or periods. */
+export function poolRules(list: Record<RuleName, RuleCounts>[]): Record<RuleName, RuleCounts> {
+  const out = Object.fromEntries(RULES.map((r) => [r, { flagged: 0, caught: 0, truth: 0 }])) as Record<RuleName, RuleCounts>;
+  for (const x of list) for (const r of RULES) out[r] = addCounts(out[r], x[r]);
+  return out;
+}

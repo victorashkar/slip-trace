@@ -200,6 +200,15 @@ yet finished:
 The wider list catches more but costs more attention. The study runs the same
 count over 112 real projects; the README reports what it found.
 
+Counts are **pooled** by adding them up, not by averaging each project's rate:
+a project with 300 driving activities to catch weighs more than one with 3.
+The page also splits the projects into two groups: those where the critical
+path changed between two status dates at least once, and those where it never
+did. That answers "when is the simple baseline list good enough?": if the path
+has not moved, the baseline list and the recalculated list are nearly the same
+list. A coordinator can see which group a project is in as the status dates
+come in, because the page marks every period where the path changed.
+
 ## 10. Two ways to read the baseline
 
 The stored DSLIB baselines are not always the earliest dates the logic allows:

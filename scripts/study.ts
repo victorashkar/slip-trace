@@ -9,7 +9,7 @@ import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { IngestError, readProject } from '../src/ingest.js';
 import { analyze, type Analysis } from '../src/pipeline.js';
 import { compactProject, type ExtractFile } from '../src/extract.js';
-import { RULES, RULE_LABELS, addCounts, catchRate, falseAlarmRate, studyProject, type RuleCounts, type RuleName } from '../src/rulestudy.js';
+import { RULES, RULE_LABELS, catchRate, falseAlarmRate, poolRules, studyProject, type RuleCounts, type RuleName } from '../src/rulestudy.js';
 import type { Mode } from '../src/replay.js';
 import type { Project } from '../src/types.js';
 
@@ -22,7 +22,6 @@ const dir = manifest.excelDir;
 const files = readdirSync(dir).filter((f) => f.endsWith('.xlsx')).sort();
 
 const tally = (m: Record<string, number>, k: string) => (m[k] = (m[k] ?? 0) + 1);
-const zero = (): RuleCounts => ({ flagged: 0, caught: 0, truth: 0 });
 const pct = (x: number | null) => (x === null ? 'n/a' : `${(100 * x).toFixed(1)}%`);
 const round = (x: number, d = 3) => Math.round(x * 10 ** d) / 10 ** d;
 
@@ -60,12 +59,10 @@ function runMode(mode: Mode) {
     if (o.analysis.noStudy) tally(notStudied, o.analysis.noStudy);
   }
   const studied = analyses.filter((a) => a.study);
-  const pooled = Object.fromEntries(RULES.map((r) => [r, zero()])) as Record<RuleName, RuleCounts>;
   let periodsCompared = 0;
   let pathChanges = 0;
   const perProject = studied.map((a) => {
     const s = a.study!;
-    for (const r of RULES) pooled[r] = addCounts(pooled[r], s.totals[r]);
     // path changes are counted from the second period on (the first is compared with the baseline)
     const changes = a.reports.slice(1).filter((r) => r.criticalChanged).length;
     periodsCompared += a.reports.length - 1;
@@ -82,9 +79,16 @@ function runMode(mode: Mode) {
       rules: s.totals,
     };
   });
+  const rated = (c: Record<RuleName, RuleCounts>) =>
+    Object.fromEntries(RULES.map((r) => [r, { ...c[r], catchRate: round(catchRate(c[r]) ?? NaN), falseAlarmRate: round(falseAlarmRate(c[r]) ?? NaN) }]));
+  const pooled = poolRules(perProject.map((p) => p.rules));
+  // does the answer depend on whether the path ever moved between status dates?
+  const split = (moved: boolean) => {
+    const group = perProject.filter((p) => p.pathChanges > 0 === moved);
+    return { projects: group.length, pooled: rated(poolRules(group.map((p) => p.rules))) };
+  };
   const sensitivity = SENSITIVITY_DAYS.map((days) => {
-    let c = zero();
-    for (const a of studied) c = addCounts(c, studyProject(a.model, a.states, days).totals.lowFloat);
+    const c = poolRules(studied.map((a) => studyProject(a.model, a.states, days).totals)).lowFloat;
     return { days, ...c, catchRate: round(catchRate(c) ?? NaN), falseAlarmRate: round(falseAlarmRate(c) ?? NaN) };
   });
   // per-project catch rate: how often each rule is the best or tied best
@@ -106,7 +110,8 @@ function runMode(mode: Mode) {
       snapshotsScored: studied.reduce((n, a) => n + a.study!.periods.length, 0),
       pathChangePeriods: pathChanges,
       finalSlipDays: { median: finals[Math.floor(finals.length / 2)], min: finals[0], max: finals[finals.length - 1], late: finals.filter((x) => x > 0).length, early: finals.filter((x) => x < 0).length },
-      pooled: Object.fromEntries(RULES.map((r) => [r, { ...pooled[r], catchRate: round(catchRate(pooled[r]) ?? NaN), falseAlarmRate: round(falseAlarmRate(pooled[r]) ?? NaN) }])),
+      pooled: rated(pooled),
+      byPathMovement: { moved: split(true), neverMoved: split(false) },
       bestOrTiedBestCatchRate: wins,
       lowFloatThresholdSensitivity: sensitivity,
       perProject,
@@ -184,6 +189,10 @@ for (const [mode, R] of [['levelled', levelled.out], ['logic', logic.out]] as co
   for (const r of RULES) {
     const c = R.pooled[r] as RuleCounts & { catchRate: number; falseAlarmRate: number };
     console.log(`| ${RULE_LABELS[r]} | ${c.caught} / ${c.truth} (${pct(c.catchRate)}) | ${c.flagged - c.caught} / ${c.flagged} (${pct(c.falseAlarmRate)}) | ${R.bestOrTiedBestCatchRate[r]} of ${R.studied} |`);
+  }
+  for (const [label, g] of [['path moved at least once', R.byPathMovement.moved], ['path never moved', R.byPathMovement.neverMoved]] as const) {
+    const rates = RULES.map((r) => `${RULE_LABELS[r]} ${pct(g.pooled[r].catchRate)} caught, ${pct(g.pooled[r].falseAlarmRate)} not driving`);
+    console.log(`- ${label} (${g.projects} projects): ${rates.join('; ')}`);
   }
   console.log(`\nPeriods in which the critical path changed from the previous period: ${R.pathChangePeriods} of ${R.periodsCompared}`);
   console.log(`Final slip (working days): median ${R.finalSlipDays.median}, min ${R.finalSlipDays.min}, max ${R.finalSlipDays.max}; late ${R.finalSlipDays.late}, early ${R.finalSlipDays.early} of ${R.studied}`);

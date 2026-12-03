@@ -234,6 +234,60 @@
     "falseAlarmRate": 0.344
    }
   },
+  "byPathMovement": {
+   "moved": {
+    "projects": 62,
+    "pooled": {
+     "baselineCritical": {
+      "flagged": 5209,
+      "caught": 3410,
+      "truth": 7242,
+      "catchRate": 0.471,
+      "falseAlarmRate": 0.345
+     },
+     "currentCritical": {
+      "flagged": 6380,
+      "caught": 4328,
+      "truth": 7242,
+      "catchRate": 0.598,
+      "falseAlarmRate": 0.322
+     },
+     "lowFloat": {
+      "flagged": 8275,
+      "caught": 5125,
+      "truth": 7242,
+      "catchRate": 0.708,
+      "falseAlarmRate": 0.381
+     }
+    }
+   },
+   "neverMoved": {
+    "projects": 50,
+    "pooled": {
+     "baselineCritical": {
+      "flagged": 2254,
+      "caught": 1893,
+      "truth": 2338,
+      "catchRate": 0.81,
+      "falseAlarmRate": 0.16
+     },
+     "currentCritical": {
+      "flagged": 2289,
+      "caught": 1929,
+      "truth": 2338,
+      "catchRate": 0.825,
+      "falseAlarmRate": 0.157
+     },
+     "lowFloat": {
+      "flagged": 2667,
+      "caught": 2054,
+      "truth": 2338,
+      "catchRate": 0.879,
+      "falseAlarmRate": 0.23
+     }
+    }
+   }
+  },
   "bestOrTiedBestCatchRate": {
    "baselineCritical": 72,
    "currentCritical": 62,
@@ -4836,6 +4890,60 @@
     "falseAlarmRate": 0.432
    }
   },
+  "byPathMovement": {
+   "moved": {
+    "projects": 68,
+    "pooled": {
+     "baselineCritical": {
+      "flagged": 7027,
+      "caught": 3746,
+      "truth": 5769,
+      "catchRate": 0.649,
+      "falseAlarmRate": 0.467
+     },
+     "currentCritical": {
+      "flagged": 7524,
+      "caught": 3994,
+      "truth": 5769,
+      "catchRate": 0.692,
+      "falseAlarmRate": 0.469
+     },
+     "lowFloat": {
+      "flagged": 9544,
+      "caught": 4297,
+      "truth": 5769,
+      "catchRate": 0.745,
+      "falseAlarmRate": 0.55
+     }
+    }
+   },
+   "neverMoved": {
+    "projects": 44,
+    "pooled": {
+     "baselineCritical": {
+      "flagged": 4105,
+      "caught": 3619,
+      "truth": 3811,
+      "catchRate": 0.95,
+      "falseAlarmRate": 0.118
+     },
+     "currentCritical": {
+      "flagged": 4122,
+      "caught": 3641,
+      "truth": 3811,
+      "catchRate": 0.955,
+      "falseAlarmRate": 0.117
+     },
+     "lowFloat": {
+      "flagged": 4582,
+      "caught": 3732,
+      "truth": 3811,
+      "catchRate": 0.979,
+      "falseAlarmRate": 0.186
+     }
+    }
+   }
+  },
   "bestOrTiedBestCatchRate": {
    "baselineCritical": 60,
    "currentCritical": 66,
@@ -9397,7 +9505,7 @@
   ]
  },
  "seconds": {
-  "readWorkbooks": 7.7,
-  "total": 8.1
+  "readWorkbooks": 8.1,
+  "total": 8.6
  }
 }

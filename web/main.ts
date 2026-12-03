@@ -3,35 +3,21 @@ import wasmUrl from 'sql.js/dist/sql-wasm.wasm?url';
 import { toCsv } from '../src/csv.js';
 import { query, runUserQuery, type Row } from '../src/db.js';
 import { KPIS } from '../src/kpi.js';
-import { RULES, RULE_LABELS } from '../src/rulestudy.js';
 import { isoDate } from '../src/calendar.js';
 import { drawGantt, legend } from './gantt.js';
+import { esc, table } from './html.js';
 import { reportHtml } from './report.js';
 import { resolveSelection } from './selection.js';
+import { projectRows, projectTableHtml, studyHtml, type StudySite } from './study.js';
 
 const SQL_FILES = import.meta.glob('../sql/*.sql', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
 const sqlText = (file: string) => SQL_FILES[`../sql/${file}`];
 
 interface SitePeriod { no: number; name: string; statusDate: number; slipDays: number; changed: boolean }
 interface SiteProject { code: string; name: string; activities: number; periods: SitePeriod[]; firstChange: number | null }
-interface Counts { flagged: number; caught: number; truth: number; catchRate: number; falseAlarmRate: number }
-interface ModeSummary { studied: number; activitiesStudied: number; periodsCompared: number; snapshotsScored: number; pathChangePeriods: number; pooled: Record<string, Counts>; bestOrTiedBestCatchRate: Record<string, number> }
-interface Site { thresholdDays: number; retrieved: string; inventory: { files: number; read: number; activitiesRead: number }; agreement: { activities: number; durationMatches: number; logic: Record<string, number> }; levelled: ModeSummary; logic: ModeSummary; projects: SiteProject[] }
+interface Site extends StudySite { projects: SiteProject[] }
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
-const esc = (s: unknown) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
-
-function table(rows: Row[], numeric = true): string {
-  if (!rows.length) return '<p class="hint">No rows.</p>';
-  const cols = Object.keys(rows[0]);
-  const isNum = (c: string) => numeric && rows.every((r) => r[c] === null || typeof r[c] === 'number');
-  return `<table><thead><tr>${cols.map((c) => `<th class="${isNum(c) ? 'num' : ''}">${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows
-    .map((r) => `<tr>${cols.map((c) => `<td class="${isNum(c) ? 'num' : c === 'name' ? 'name' : ''}">${esc(r[c])}</td>`).join('')}</tr>`)
-    .join('')}</tbody></table>`;
-}
-
-const pct = (x: number) => `${(100 * x).toFixed(1)}%`;
-
 function download(name: string, rows: Row[]): void {
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([toCsv(rows)], { type: 'text/csv' }));
@@ -187,17 +173,14 @@ async function main() {
     };
   }
 
-  // study summary
-  const L = site.levelled;
-  const G = site.logic;
-  const studyRows = RULES.map((r) => {
-    const a = L.pooled[r];
-    const b = G.pooled[r];
-    return `<tr><td>${RULE_LABELS[r]}${r === 'lowFloat' ? ` (${site.thresholdDays} working days)` : ''}</td><td class="num">${a.caught} / ${a.truth} (${pct(a.catchRate)})</td><td class="num">${a.flagged - a.caught} / ${a.flagged} (${pct(a.falseAlarmRate)})</td><td class="num">${pct(b.catchRate)}</td><td class="num">${pct(b.falseAlarmRate)}</td></tr>`;
-  }).join('');
-  $('study').innerHTML = `<p class="hint">At every status date, each rule gives a watch list of unfinished activities. It is scored against the as-built driving path traced from the actual dates once the project was finished. Pooled over ${L.snapshotsScored} status snapshots of ${L.studied} real projects (${L.activitiesStudied} activities). The critical path changed from one status date to the next in ${L.pathChangePeriods} of ${L.periodsCompared} cases.</p>
-  <table><thead><tr><th>Watch list</th><th class="num">Driving activities caught (levelled baseline)</th><th class="num">Not driving, on the list</th><th class="num">Caught (logic-only CPM)</th><th class="num">Not driving (logic-only)</th></tr></thead><tbody>${studyRows}</tbody></table>
-  <p class="hint">Computed by <code>npm run study</code> on DSLIB release data retrieved ${site.retrieved}; ${site.inventory.read} of ${site.inventory.files} workbooks readable. "Levelled" keeps unstarted work no earlier than its stored baseline start; "logic-only" uses classic CPM early dates.</p>`;
+  $('study').innerHTML = studyHtml(site);
+  const perProject = site.levelled.perProject ?? [];
+  const onlyMoved = $<HTMLInputElement>('only-moved');
+  const studyRows = () => projectRows(perProject, onlyMoved.checked);
+  const drawProjects = () => ($('study-projects').innerHTML = projectTableHtml(studyRows()));
+  onlyMoved.onchange = drawProjects;
+  drawProjects();
+  $('study-csv').onclick = () => download(`watch_list_study_by_project${onlyMoved.checked ? '_path_moved' : ''}.csv`, studyRows());
 
   const sel = resolveSelection(site.projects, new URLSearchParams(location.search));
   showNotice(sel.notice);

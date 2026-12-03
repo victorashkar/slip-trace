@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { buildModel, replayAll } from '../src/replay.js';
-import { catchRate, falseAlarmRate, studyProject } from '../src/rulestudy.js';
+import { catchRate, falseAlarmRate, poolRules, studyProject } from '../src/rulestudy.js';
 import { slippageReport } from '../src/slippage.js';
 import { dayEnd, handProject } from './helpers/handproject.js';
 
@@ -88,6 +88,15 @@ describe('rule study on the hand project (threshold 5 working days)', () => {
     expect([catchRate(t.baselineCritical), falseAlarmRate(t.baselineCritical)]).toEqual([3 / 6, 6 / 9]);
     expect([catchRate(t.currentCritical), falseAlarmRate(t.currentCritical)]).toEqual([4 / 6, 5 / 9]);
     expect([catchRate(t.lowFloat), falseAlarmRate(t.lowFloat)]).toEqual([6 / 6, 8 / 14]);
+  });
+
+  it('pools projects by adding counts, not by averaging rates', () => {
+    const one = { baselineCritical: { flagged: 4, caught: 1, truth: 2 }, currentCritical: { flagged: 1, caught: 1, truth: 1 }, lowFloat: { flagged: 0, caught: 0, truth: 0 } };
+    const p = poolRules([st.totals, one]);
+    // baseline: (3 + 1) / (6 + 2) = 50%, not the mean of 50% and 50%; current: (4 + 1) / (6 + 1) = 5/7
+    expect(p.baselineCritical).toEqual({ flagged: 13, caught: 4, truth: 8 });
+    expect(catchRate(p.currentCritical)).toBe(5 / 7);
+    expect(p.lowFloat).toEqual(st.totals.lowFloat);
   });
 
   it('refuses a project whose last period is not complete', () => {

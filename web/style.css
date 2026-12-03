@@ -17,6 +17,7 @@ body { margin: 0; }
 header { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; padding: 14px 20px; background: var(--surface); border-bottom: 1px solid var(--grid); flex-wrap: wrap; }
 h1 { margin: 0; font-size: 22px; }
 h2 { font-size: 15px; margin: 0 0 6px; }
+h3 { font-size: 13px; margin: 14px 0 4px; }
 .sub, .hint { color: var(--text-2); margin: 2px 0 8px; font-size: 13px; }
 .controls { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; font-size: 13px; }
 .controls select { font-size: 13px; padding: 3px; max-width: 320px; }

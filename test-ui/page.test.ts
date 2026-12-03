@@ -125,6 +125,14 @@ describe('the built page in a browser', () => {
     }
   });
 
+  it('lists the studied projects and filters to those where the path moved', async () => {
+    await open('');
+    const study = JSON.parse(readFileSync('data/derived/study.json', 'utf8')).levelled;
+    expect(await page.locator('#study-projects tbody tr').count()).toBe(study.studied);
+    await page.check('#only-moved');
+    expect(await page.locator('#study-projects tbody tr').count()).toBe(study.byPathMovement.moved.projects);
+  });
+
   it('raised no script errors', () => {
     expect(errors).toEqual([]);
   });

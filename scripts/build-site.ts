@@ -29,7 +29,7 @@ for (const p of extract.projects) {
 mkdirSync(OUT, { recursive: true });
 writeFileSync(`${OUT}/slip.sqlite`, db.export());
 
-const pick = (m: typeof study.levelled) => ({
+const pick = (m: typeof study.levelled, withProjects: boolean) => ({
   studied: m.studied,
   activitiesStudied: m.activitiesStudied,
   periodsCompared: m.periodsCompared,
@@ -39,6 +39,8 @@ const pick = (m: typeof study.levelled) => ({
   bestOrTiedBestCatchRate: m.bestOrTiedBestCatchRate,
   lowFloatThresholdSensitivity: m.lowFloatThresholdSensitivity,
   finalSlipDays: m.finalSlipDays,
+  byPathMovement: m.byPathMovement,
+  perProject: withProjects ? m.perProject.map(({ slipByPeriod, asBuiltLength, ...p }: Record<string, unknown>) => p) : undefined,
 });
 writeFileSync(
   `${OUT}/site.json`,
@@ -48,8 +50,8 @@ writeFileSync(
     thresholdDays: study.thresholdDays,
     inventory: { files: study.inventory.files, read: study.inventory.read, activitiesRead: study.inventory.activitiesRead },
     agreement: study.agreement,
-    levelled: pick(study.levelled),
-    logic: pick(study.logic),
+    levelled: pick(study.levelled, true),
+    logic: pick(study.logic, false),
     projects,
   }),
 );
