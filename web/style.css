@@ -40,6 +40,9 @@ section { background: var(--surface); border: 1px solid var(--grid); border-radi
 .side { min-width: 0; }
 .sql-panel textarea { width: 100%; box-sizing: border-box; height: 230px; font: 12px/1.4 ui-monospace, Menlo, monospace; border: 1px solid var(--grid); border-radius: 4px; padding: 6px; }
 .sql-actions { display: flex; gap: 10px; align-items: center; margin: 6px 0; font-size: 12px; color: var(--text-2); }
+button.secondary { background: var(--surface); color: var(--bar); padding: 1px 8px; font-size: 12px; }
+.notice { margin: 10px 20px 0; padding: 8px 12px; border: 1px solid #e0b000; background: #fff8dc; border-radius: 4px; font-size: 13px; }
+#sql-msg.error { color: #b3261e; }
 button { font: inherit; padding: 4px 14px; border-radius: 4px; border: 1px solid var(--bar); background: var(--bar); color: white; cursor: pointer; }
 .table-scroll { overflow: auto; max-height: 360px; }
 table { border-collapse: collapse; font-size: 12px; width: 100%; font-variant-numeric: tabular-nums; }

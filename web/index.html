@@ -18,6 +18,7 @@
         <div id="period-label" class="period-label"></div>
       </div>
     </header>
+    <p id="notice" class="notice" role="status" hidden></p>
     <main>
       <section class="kpis" id="kpis" aria-label="KPI tiles"></section>
       <section class="gantt-wrap">
@@ -29,18 +30,18 @@
           <h2 id="sql-title">SQL</h2>
           <p class="hint">Every number above is one of these queries on the SQLite file, run in your browser with sql.js. Edit and run.</p>
           <textarea id="sql" spellcheck="false"></textarea>
-          <div class="sql-actions"><button id="run">Run</button><span id="sql-msg"></span></div>
+          <div class="sql-actions"><button id="run">Run</button><button id="sql-csv" class="secondary">CSV</button><span id="sql-msg"></span></div>
           <div id="sql-result" class="table-scroll"></div>
         </div>
       </section>
       <section class="why">
         <h2 id="why-title">Why the finish is where it is</h2>
-        <p class="hint">The driving path at this status date: each activity starts when the reason on its row allows, and the last one sets the forecast finish. <a href="#" id="why-sql">Show SQL</a></p>
+        <p class="hint">The driving path at this status date: each activity starts when the reason on its row allows, and the last one sets the forecast finish. <a href="#" id="why-sql">Show SQL</a> <button id="why-csv" class="secondary">CSV</button></p>
         <div id="why-table" class="table-scroll"></div>
       </section>
       <section class="slip">
         <h2>Slippage at this status date</h2>
-        <p class="hint">Unfinished work that moved since the previous status date, is critical, or changed role on the path. Working days. <a href="#" id="slip-sql">Show SQL</a></p>
+        <p class="hint">Unfinished work that moved since the previous status date, is critical, or changed role on the path. Working days. <a href="#" id="slip-sql">Show SQL</a> <button id="slip-csv" class="secondary">CSV</button></p>
         <div id="slip-table" class="table-scroll"></div>
       </section>
       <section class="study">

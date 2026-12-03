@@ -1,10 +1,12 @@
 import initSqlJs, { type Database } from 'sql.js';
 import wasmUrl from 'sql.js/dist/sql-wasm.wasm?url';
-import { query, type Row } from '../src/db.js';
+import { toCsv } from '../src/csv.js';
+import { query, runUserQuery, type Row } from '../src/db.js';
 import { KPIS } from '../src/kpi.js';
 import { RULES, RULE_LABELS } from '../src/rulestudy.js';
 import { isoDate } from '../src/calendar.js';
 import { drawGantt, legend } from './gantt.js';
+import { resolveSelection } from './selection.js';
 
 const SQL_FILES = import.meta.glob('../sql/*.sql', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
 const sqlText = (file: string) => SQL_FILES[`../sql/${file}`];
@@ -29,14 +31,33 @@ function table(rows: Row[], numeric = true): string {
 
 const pct = (x: number) => `${(100 * x).toFixed(1)}%`;
 
+function download(name: string, rows: Row[]): void {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([toCsv(rows)], { type: 'text/csv' }));
+  a.download = name;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+async function load(url: string): Promise<Response> {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`);
+  return r;
+}
+
+function showNotice(text?: string): void {
+  const n = $('notice');
+  n.hidden = !text;
+  n.textContent = text ?? '';
+}
+
 async function main() {
   const [SQL, dbBytes, site] = await Promise.all([
     initSqlJs({ locateFile: () => wasmUrl }),
-    fetch('./data/slip.sqlite').then((r) => r.arrayBuffer()),
-    fetch('./data/site.json').then((r) => r.json() as Promise<Site>),
+    load('./data/slip.sqlite').then((r) => r.arrayBuffer()),
+    load('./data/site.json').then((r) => r.json() as Promise<Site>),
   ]);
   const db: Database = new SQL.Database(new Uint8Array(dbBytes));
-  const params = new URLSearchParams(location.search);
 
   const projSel = $<HTMLSelectElement>('project');
   const slider = $<HTMLInputElement>('period');
@@ -57,20 +78,20 @@ async function main() {
     document.querySelectorAll('.tile').forEach((t) => t.classList.toggle('active', (t as HTMLElement).dataset.file === file));
   }
 
+  let sqlRows: Row[] = [];
   function runSql() {
     const { p, period } = current();
     const msg = $('sql-msg');
-    try {
-      const t0 = performance.now();
-      const rows = query(db, $<HTMLTextAreaElement>('sql').value, { code: p.code, period: period.no });
-      msg.textContent = `${rows.length} rows, ${(performance.now() - t0).toFixed(1)} ms, :code = '${p.code}', :period = ${period.no}`;
-      $('sql-result').innerHTML = table(rows);
-    } catch (e) {
-      msg.textContent = `error: ${(e as Error).message}`;
-      $('sql-result').innerHTML = '';
-    }
+    const t0 = performance.now();
+    const res = runUserQuery(db, $<HTMLTextAreaElement>('sql').value, { code: p.code, period: period.no });
+    msg.classList.toggle('error', !res.ok);
+    sqlRows = res.ok ? res.rows : [];
+    if (res.ok) msg.textContent = `${res.rows.length} rows, ${(performance.now() - t0).toFixed(1)} ms, :code = '${p.code}', :period = ${period.no}`;
+    else msg.textContent = res.message;
+    $('sql-result').innerHTML = res.ok ? table(res.rows) : '';
   }
 
+  const exports: { slip: Row[]; why: Row[] } = { slip: [], why: [] };
   function render() {
     const { p, period } = current();
     const args = { code: p.code, period: period.no };
@@ -86,6 +107,7 @@ async function main() {
     drawGantt($('gantt'), query(db, sqlText('gantt.sql'), args), period.statusDate);
 
     const slip = query(db, sqlText('slippage_table.sql'), args);
+    exports.slip = slip;
     $('slip-table').innerHTML = slip.length
       ? `<table><thead><tr><th>ID</th><th>Activity</th><th>Status</th><th class="num">Start var.</th><th class="num">Finish var.</th><th class="num">Moved since last</th><th class="num">Float now</th><th class="num">Float used</th><th>Path</th></tr></thead><tbody>${slip
           .map((r) => {
@@ -101,7 +123,8 @@ async function main() {
 
     const fin = query(db, 'SELECT forecast_finish_date FROM period WHERE code = :code AND period_no = :period', args)[0];
     $('why-title').textContent = `Why the forecast finish is ${isoDate(fin.forecast_finish_date as number)}`;
-    $('why-table').innerHTML = table(query(db, sqlText('driving_path.sql'), args));
+    exports.why = query(db, sqlText('driving_path.sql'), args);
+    $('why-table').innerHTML = table(exports.why);
 
     openSql(active.file, active.title);
     const url = new URL(location.href);
@@ -119,9 +142,19 @@ async function main() {
     render();
   }
 
-  projSel.onchange = () => setProject(projSel.value);
-  slider.oninput = render;
+  projSel.onchange = () => {
+    showNotice();
+    setProject(projSel.value);
+  };
+  slider.oninput = () => {
+    showNotice();
+    render();
+  };
   $('run').onclick = runSql;
+  const stem = () => `${current().p.code}_period${current().period.no}`;
+  $('slip-csv').onclick = () => download(`${stem()}_slippage.csv`, exports.slip);
+  $('why-csv').onclick = () => download(`${stem()}_driving_path.csv`, exports.why);
+  $('sql-csv').onclick = () => download(`${stem()}_${active.file.replace('.sql', '')}.csv`, sqlRows);
   for (const [link, file, title] of [
     ['slip-sql', 'slippage_table.sql', 'Slippage table'],
     ['why-sql', 'driving_path.sql', 'Driving path'],
@@ -144,9 +177,11 @@ async function main() {
   <table><thead><tr><th>Watch list</th><th class="num">Driving activities caught (levelled baseline)</th><th class="num">Not driving, on the list</th><th class="num">Caught (logic-only CPM)</th><th class="num">Not driving (logic-only)</th></tr></thead><tbody>${studyRows}</tbody></table>
   <p class="hint">Computed by <code>npm run study</code> on DSLIB release data retrieved ${site.retrieved}; ${site.inventory.read} of ${site.inventory.files} workbooks readable. "Levelled" keeps unstarted work no earlier than its stored baseline start; "logic-only" uses classic CPM early dates.</p>`;
 
-  setProject(params.get('project') ?? site.projects[0].code, params.has('period') ? Number(params.get('period')) : undefined);
+  const sel = resolveSelection(site.projects, new URLSearchParams(location.search));
+  showNotice(sel.notice);
+  setProject(sel.code, sel.periodNo);
 }
 
 main().catch((e) => {
-  document.body.insertAdjacentHTML('afterbegin', `<p style="color:#b3261e;padding:12px">Could not load: ${esc((e as Error).message)}</p>`);
+  showNotice(`The page could not load its data (${(e as Error).message}). Run "npm run dev" or "npm run build" first: they write web/public/data/.`);
 });

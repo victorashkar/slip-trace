@@ -6,8 +6,8 @@ SELECT
   d.id,
   a.name,
   ap.status,
-  date(ap.start_date + 2415018.5) AS start,
-  date(ap.finish_date + 2415018.5) AS finish,
+  date(julianday('1899-12-30') + ap.start_date) AS start,
+  date(julianday('1899-12-30') + ap.finish_date) AS finish,
   ROUND((ap.ef_h - a.bl_ef_h) / pr.hours_per_day, 1) AS finish_var,
   d.reason
 FROM driving_step d

@@ -83,3 +83,25 @@ export function query(db: Database, sql: string, params: Record<string, string |
   st.free();
   return out;
 }
+
+export type QueryResult = { ok: true; rows: Row[] } | { ok: false; message: string };
+
+/**
+ * Run SQL typed by a person. Empty input and SQLite errors come back as a
+ * message, and the query runs inside a savepoint that is always rolled back,
+ * so an UPDATE or DROP cannot change the data the page shows.
+ */
+export function runUserQuery(db: Database, sql: string, params: Record<string, string | number>): QueryResult {
+  const body = sql.replace(/--[^\n]*/g, '').replace(/\/\*[\s\S]*?\*\//g, '').trim();
+  if (!body.replace(/;/g, '').trim()) return { ok: false, message: 'Write a query first, for example SELECT * FROM period WHERE code = :code.' };
+  if (/;\s*\S/.test(body.replace(/'(?:[^']|'')*'/g, "''"))) return { ok: false, message: 'One statement at a time: remove everything after the first semicolon.' };
+  db.run('SAVEPOINT user_query');
+  try {
+    return { ok: true, rows: query(db, sql, params) };
+  } catch (e) {
+    return { ok: false, message: `SQLite: ${(e as Error).message}` };
+  } finally {
+    db.run('ROLLBACK TO user_query');
+    db.run('RELEASE user_query');
+  }
+}
