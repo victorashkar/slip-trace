@@ -28,8 +28,8 @@ mattered.
 - Median project beside the pooled rate in the headline and path-movement tables. It changed the reading: pooled, the recalculated path catches about 10 points more than the baseline list; for the median project (levelled mode) it catches about 5 points less.
 
 - Paired comparison of the recalculated path against the baseline list, project by project. The "median project does 5 points worse" reading compared two medians of different projects; paired, 65 of 111 projects tie, 27 gain, 19 lose, and three long projects give 841 of the 954 extra catches. Only projects with more than 20 status periods gain clearly more often than they lose; logic quality, size and path movement did not separate winners from losers.
+- BEI, CPLI and slip growth scored as warnings of further slip by the next status date. BEI and CPLI are below 0.95 at most dates and are right 31% and 36% of the time against a 25% base rate; "the slip grew last period" is right 53% of the time. CPLI is the current slip over the remaining time, so it cannot lead the slip.
 
 ## Next sessions
 
 1. **GitHub Pages deployment** from CI (`dist/` is already a static site with relative paths), once the data terms are confirmed for hosting the extract.
-2. **Schedule quality over time.** BEI and CPLI are shown per status date in the page but not yet studied: does a falling CPLI warn of slip earlier than the slip itself?

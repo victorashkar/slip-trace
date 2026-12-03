@@ -3,6 +3,7 @@
 import type { Row } from '../src/db.js';
 import { SIGNAL_LABELS, type Signal } from '../src/leadindicator.js';
 import type { PairedComparison } from '../src/pairedrules.js';
+import { SLIP_SIGNAL_LABELS, type SlipSignal, type SlipWarningCounts } from '../src/slipwarning.js';
 import { RULES, RULE_LABELS, catchRate, type RuleCounts, type RuleName } from '../src/rulestudy.js';
 import { esc, pct, table } from './html.js';
 
@@ -35,6 +36,7 @@ export interface ModeSummary {
   recalculatedVsBaseline: { all: PairedComparison; byLength: ({ band: string } & PairedComparison)[] };
   asBuiltGapSensitivity: { maxGapDays: number | null; meanPathLength: number; pooled: Record<RuleName, Rated> }[];
   earlyWarning: { projects: number; signals: WarningSummary[] };
+  slipWarning: { projects: number; signals: ({ signal: SlipSignal; baseRate: number; precision: number; recall: number } & SlipWarningCounts)[] };
   bySector: GroupRow[];
   byNetworkShape: GroupRow[];
   constructionByShape: GroupRow[];
@@ -99,6 +101,7 @@ export function studyHtml(site: StudySite): string {
   <p class="hint">By the logic check of the schedule quality table: a network passes when at most 5% of its activities lack a predecessor or a successor (beyond one start and one finish).</p>
   ${groupTable('Logic check', L.byLogicCheck)}
   ${earlyWarningHtml(L.earlyWarning)}
+  ${slipWarningHtml(L.slipWarning)}
   <p class="hint">Computed by <code>npm run study</code> on DSLIB release data retrieved ${esc(site.retrieved)}; ${site.inventory.read} of ${site.inventory.files} workbooks readable. "Levelled" keeps unstarted work no earlier than its stored baseline start; "logic-only" uses classic CPM early dates.</p>`;
 }
 
@@ -135,6 +138,16 @@ function earlyWarningHtml(w: ModeSummary['earlyWarning']): string {
   return `<h3>Can the schedule warn that the path is about to move?</h3>
   <p class="hint">At each status date, a signal lists unfinished non-critical work with float at or below k working days (optionally only if that float shrank since the last status date). It is scored against the next status date: did the path move to new work, and was that work on the list? ${w.projects} projects with two or more status dates; the path moved to new work in ${moves} of ${pairs} steps (${pct(moves / pairs)}), which is what a warning at every date would score. Levelled mode.</p>
   <table><thead><tr><th>Signal</th><th class="num">k (working days)</th><th class="num">Status dates with a warning</th><th class="num">Moves named one date ahead</th><th class="num">Warnings followed by a named move</th><th class="num">New critical work listed 2+ dates ahead</th></tr></thead><tbody>${rows}</tbody></table>`;
+}
+
+function slipWarningHtml(w: ModeSummary['slipWarning']): string {
+  const { pairs, grew, baseRate } = w.signals[0];
+  const rows = w.signals
+    .map((s) => `<tr><td>${esc(SLIP_SIGNAL_LABELS[s.signal])}</td><td class="num">${s.warned} (${pct(s.warned / s.pairs)})</td><td class="num">${s.hits} (${pct(s.precision)})</td><td class="num">${s.hits} / ${s.grew} (${pct(s.recall)})</td></tr>`)
+    .join('');
+  return `<h3>Do BEI and CPLI warn that the finish will slip further?</h3>
+  <p class="hint">At each status date a signal warns or not; it is scored against the next status date: did the forecast finish slip by at least one more working day? ${w.projects} projects; the slip grew in ${grew} of ${pairs} steps (${pct(baseRate)}), which is what a warning at every date would score. CPLI below 0.95 means the slip so far is more than about 5% of the remaining time, so it repeats a slip already shown. Levelled mode.</p>
+  <table><thead><tr><th>Signal</th><th class="num">Status dates with a warning</th><th class="num">Followed by further slip</th><th class="num">Further slips warned of</th></tr></thead><tbody>${rows}</tbody></table>`;
 }
 
 export function projectTableHtml(rows: Row[]): string {

@@ -46,6 +46,7 @@ const pick = (m: typeof study.levelled, withProjects: boolean) => ({
   byPathMovement: m.byPathMovement,
   asBuiltGapSensitivity: m.asBuiltGapSensitivity,
   earlyWarning: m.earlyWarning,
+  slipWarning: m.slipWarning,
   bySector: m.bySector,
   byNetworkShape: m.byNetworkShape,
   constructionByShape: m.constructionByShape,

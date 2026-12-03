@@ -779,6 +779,41 @@
     }
    ]
   },
+  "slipWarning": {
+   "projects": 117,
+   "signals": [
+    {
+     "signal": "bei",
+     "pairs": 1394,
+     "grew": 353,
+     "warned": 875,
+     "hits": 271,
+     "baseRate": 0.253,
+     "precision": 0.31,
+     "recall": 0.768
+    },
+    {
+     "signal": "cpli",
+     "pairs": 1394,
+     "grew": 353,
+     "warned": 720,
+     "hits": 258,
+     "baseRate": 0.253,
+     "precision": 0.358,
+     "recall": 0.731
+    },
+    {
+     "signal": "slipGrew",
+     "pairs": 1394,
+     "grew": 353,
+     "warned": 360,
+     "hits": 192,
+     "baseRate": 0.253,
+     "precision": 0.533,
+     "recall": 0.544
+    }
+   ]
+  },
   "bySector": [
    {
     "group": "Construction",
@@ -6730,6 +6765,41 @@
       "atLeast2": 54,
       "atLeast3": 4
      }
+    }
+   ]
+  },
+  "slipWarning": {
+   "projects": 117,
+   "signals": [
+    {
+     "signal": "bei",
+     "pairs": 1394,
+     "grew": 665,
+     "warned": 1135,
+     "hits": 587,
+     "baseRate": 0.477,
+     "precision": 0.517,
+     "recall": 0.883
+    },
+    {
+     "signal": "cpli",
+     "pairs": 1394,
+     "grew": 665,
+     "warned": 1095,
+     "hits": 557,
+     "baseRate": 0.477,
+     "precision": 0.509,
+     "recall": 0.838
+    },
+    {
+     "signal": "slipGrew",
+     "pairs": 1394,
+     "grew": 665,
+     "warned": 713,
+     "hits": 482,
+     "baseRate": 0.477,
+     "precision": 0.676,
+     "recall": 0.725
     }
    ]
   },

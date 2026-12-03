@@ -409,6 +409,28 @@ the 189 real networks only 51 pass the logic check; in the study, the
 recalculated critical path did much better on the 16 projects that pass
 (README, Results). These counts are in `test/schedulequality.test.ts`.
 
+**Do BEI and CPLI tell you the slip will get worse?** A report that says
+"BEI 0.83" is useful only if it says something about the next report. The
+study (`src/slipwarning.ts`) treats each index as a warning: below 0.95 at a
+status date, does the forecast finish slip by at least one more working day by
+the next one? It compares that with the simplest rule a coordinator has: "the
+slip grew since last time". In the example:
+
+| Status date | BEI | CPLI | Slip (days) | Slip grows by the next date? |
+|---|---|---|---|---|
+| 1 (day 5) | 1.00 | 1.00 | 0 | no |
+| 2 (day 9) | 0.60 | 1.00 | 0 | yes, to 2 |
+| 3 (day 12) | 0.83 | 0.71 | 2 | no |
+| 4 (finished) | 1.00 | none | 2 | |
+
+BEI warns at dates 2 and 3: one of the two warnings comes true, and it caught
+the only further slip before it appeared. CPLI and "slip grew" only warn at
+date 3, after the slip is already there, and nothing follows. On the real
+projects it is the other way round: BEI and CPLI are below 0.95 at most status
+dates and are right about 3 times in 10, against a base rate of 2.5 in 10,
+while "slip grew" is right about 5 times in 10 (README, Results). One worked
+example cannot show which rule is better; it only lets you check the counting.
+
 ## 11. The KPIs and their SQL
 
 All KPIs are SQL queries in `sql/` over five tables (`project`, `activity`,

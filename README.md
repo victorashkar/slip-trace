@@ -118,6 +118,7 @@ flowchart LR
 | `src/schedulequality.ts` | DCMA-style checks: logic, leads, lags, link types, high float and duration; missed tasks, BEI, CPLI |
 | `src/analysissheet.ts`, `src/projectgroups.ts` | sector and SP from the DSLIB analysis sheet, the check of computed SP against it; study counts by group |
 | `src/pairedrules.ts` | two watch lists compared project by project: better, same, worse, median difference |
+| `src/slipwarning.ts` | BEI, CPLI and slip growth at a status date scored as warnings of further slip |
 | `src/leadindicator.ts` | early-warning signals for a path move, scored against the next status date |
 | `src/db.ts`, `sql/*.sql`, `src/kpi.ts` | SQLite tables, named KPI queries, SQL typed by a person (rolled back) |
 | `src/csv.ts` | rows to CSV for the export buttons |
@@ -335,6 +336,26 @@ for the next report, not an early forecast; the page shows it as the "Early
 warning" tile (`sql/early_warning.sql`) at every status date. Logic mode gives the same picture
 (34.6% to 34.8% of shrinking-float warnings come true against a 13.5% base
 rate).
+
+**Do BEI and CPLI warn that the finish will slip further?** At each status
+date a signal warns or not, and is scored against the next status date: did
+the forecast finish slip by at least one more working day? Over the same 117
+projects (levelled mode) the slip grew in 353 of 1,394 steps (25.3%).
+
+| Signal | Status dates with a warning | Followed by further slip | Further slips warned of |
+|---|---|---|---|
+| BEI below 0.95 | 875 (62.8%) | 271 (31.0%) | 271 / 353 (76.8%) |
+| CPLI below 0.95 | 720 (51.6%) | 258 (35.8%) | 258 / 353 (73.1%) |
+| Slip grew since the last status date | 360 (25.8%) | 192 (53.3%) | 192 / 353 (54.4%) |
+
+BEI and CPLI are below 0.95 at most status dates, so they flag most slips but
+are only a little better than the base rate when they warn (31% and 36%
+against 25%). The plain fact that the slip grew last period is right about
+half the time, twice the base rate. CPLI adds little of its own because it is
+the slip so far set against the remaining time. A slip that has started tends
+to continue; a low BEI says work is behind, not that the next report will be
+worse. In logic mode the slip grew in 47.7% of steps; the three signals were
+right 51.7%, 50.9% and 67.6% of the time.
 
 Other findings:
 

@@ -14,6 +14,7 @@ import { topology } from '../src/topology.js';
 import { baselineChecks } from '../src/schedulequality.js';
 import { SP_BANDS, median, medianCatchRates, sectorGroup, spBand, summarizeGroups } from '../src/projectgroups.js';
 import { compareByLength, comparePaired } from '../src/pairedrules.js';
+import { SLIP_SIGNALS, SLIP_SIGNAL_LABELS, baseRate, poolSlipWarnings, precision, recall, scoreSlipWarnings, statusPoints } from '../src/slipwarning.js';
 import { SIGNALS, SIGNAL_LABELS, hitRate, namedRate, poolWarnings, scoreWarnings } from '../src/leadindicator.js';
 import { RULES, RULE_LABELS, catchRate, falseAlarmRate, poolRules, studyProject, type RuleCounts, type RuleName } from '../src/rulestudy.js';
 import type { Mode } from '../src/replay.js';
@@ -175,6 +176,15 @@ function runMode(mode: Mode) {
       }),
     ),
   };
+  // does BEI or CPLI at a status date warn that the slip grows by the next one?
+  const points = tracked.map((a) => statusPoints(a.model, a.states, a.reports));
+  const slipWarning = {
+    projects: tracked.length,
+    signals: SLIP_SIGNALS.map((signal) => {
+      const c = poolSlipWarnings(points.map((p) => scoreSlipWarnings(p, signal)));
+      return { signal, ...c, baseRate: round(baseRate(c) ?? NaN), precision: round(precision(c) ?? NaN), recall: round(recall(c) ?? NaN) };
+    }),
+  };
   const finals = perProject.map((p) => p.finalSlipDays).sort((a, b) => a - b);
   return {
     analyses,
@@ -196,6 +206,7 @@ function runMode(mode: Mode) {
       lowFloatThresholdSensitivity: sensitivity,
       asBuiltGapSensitivity: asBuiltGap,
       earlyWarning,
+      slipWarning,
       bySector,
       byNetworkShape,
       constructionByShape,
@@ -325,6 +336,11 @@ for (const [mode, R] of [['levelled', levelled.out], ['logic', logic.out]] as co
     console.log(
       `| ${SIGNAL_LABELS[w.signal]} | ${w.k} | ${w.warned} (${pct(w.warned / w.pairs)}) | ${w.named} / ${w.moves} (${pct(w.namedRate)}) | ${pct(w.hitRate)} | ${[w.listedAhead.atLeast1, w.listedAhead.atLeast2, w.listedAhead.atLeast3].map((n) => pct(n / w.newCritical)).join(' / ')} of ${w.newCritical} |`,
     );
+  const S = R.slipWarning;
+  console.log(`\nWarning of further slip by the next status date (${S.projects} projects, ${S.signals[0].pairs} pairs, slip grew by 1+ working day in ${S.signals[0].grew} = ${pct(S.signals[0].baseRate)})`);
+  console.log('| Signal | Dates with a warning | Followed by further slip | Further slips warned of |');
+  console.log('|---|---|---|---|');
+  for (const w of S.signals) console.log(`| ${SLIP_SIGNAL_LABELS[w.signal]} | ${w.warned} (${pct(w.warned / w.pairs)}) | ${w.hits} (${pct(w.precision)}) | ${w.hits} / ${w.grew} (${pct(w.recall)}) |`);
   console.log('\nLow-float threshold | caught | false alarms');
   for (const s of R.lowFloatThresholdSensitivity) console.log(`${s.days} d | ${pct(s.catchRate)} | ${pct(s.falseAlarmRate)}`);
 }

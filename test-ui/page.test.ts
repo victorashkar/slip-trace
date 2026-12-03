@@ -255,6 +255,16 @@ describe('the built page in a browser', () => {
     expect(all[7]).toContain(`${v.all.largest[0].code} +${v.all.largest[0].extraCaught}`);
   });
 
+  it('scores BEI, CPLI and slip growth as warnings of further slip', async () => {
+    await open('');
+    const w = JSON.parse(readFileSync('data/derived/study.json', 'utf8')).levelled.slipWarning;
+    const rows = page.locator('#study table').filter({ hasText: 'Further slips warned of' }).locator('tbody tr');
+    expect(await rows.count()).toBe(w.signals.length);
+    const bei = await rows.first().locator('td').allInnerTexts();
+    expect(bei[0]).toBe('BEI below 0.95');
+    expect(bei[3]).toBe(`${w.signals[0].hits} / ${w.signals[0].grew} (${(100 * w.signals[0].recall).toFixed(1)}%)`);
+  });
+
   it('raised no script errors', () => {
     expect(errors).toEqual([]);
   });
