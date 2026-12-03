@@ -230,7 +230,21 @@ split does not hold up: IT's low pooled 16.5% comes almost entirely from one
 project (C2016-08, 126 activities, 831 of IT's 1,259 driving activities to
 catch); the median IT project caught 50% with every list. Most IT projects
 here are also very parallel (15 of 19 have SP below 0.25), so sector and shape
-cannot be separated with this many projects.
+cannot be separated by sector alone. Within the 78 construction projects,
+though, shape still matters (levelled mode):
+
+| Construction only | Projects | Path changes / steps | Critical at baseline | Critical now |
+|---|---|---|---|---|
+| SP below 0.25 | 12 | 39 / 143 (27.3%) | 53.2% (28.3%) | 53.3% (20.4%) |
+| SP 0.25 to 0.5 | 23 | 46 / 248 (18.5%) | 37.8% (31.8%) | 41.8% (48.5%) |
+| SP 0.5 to 0.75 | 37 | 30 / 325 (9.2%) | 69.8% (100.0%) | 81.1% (100.0%) |
+| SP 0.75 or more | 6 | 19 / 86 (22.1%) | 53.5% (71.3%) | 78.4% (63.9%) |
+
+Up to SP 0.75 the path moves less and the baseline list does better as the
+network gets more serial; the 6 most serial projects do not follow the trend,
+and 6 is too few to say why. A coordinator can read SP off the network before
+work starts, so it is a cheap way to decide how much to trust the baseline
+critical path.
 
 **Can the schedule warn that the path is about to move?** At each status
 date a signal lists unfinished non-critical work with float at or below k

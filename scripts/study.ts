@@ -118,14 +118,16 @@ function runMode(mode: Mode) {
     for (const r of RULES) if ((catchRate(p.rules[r]) ?? -1) === best) wins[r]++;
   }
   // the same counts by sector and by network shape (serial/parallel indicator)
-  const grouped = (key: (p: (typeof perProject)[number]) => string, order?: string[]) =>
+  const grouped = (key: (p: (typeof perProject)[number]) => string, order?: string[], list = perProject) =>
     summarizeGroups(
-      perProject.map((p) => ({ group: key(p), periodsCompared: p.periods - 1, pathChanges: p.pathChanges, rules: p.rules })),
+      list.map((p) => ({ group: key(p), periodsCompared: p.periods - 1, pathChanges: p.pathChanges, rules: p.rules })),
       undefined,
       order,
     ).map((g) => ({ ...g, rules: rated(g.rules), medianCatchRate: Object.fromEntries(RULES.map((r) => [r, g.medianCatchRate[r] === null ? null : round(g.medianCatchRate[r]!)])) }));
   const bySector = grouped((p) => p.sector);
   const byNetworkShape = grouped((p) => spBand(p.sp), SP_BANDS);
+  // shape inside the largest sector, so that sector cannot explain the difference
+  const constructionByShape = grouped((p) => spBand(p.sp), SP_BANDS, perProject.filter((p) => p.sector === 'Construction'));
   // early warning: every project with two or more status periods, finished or not
   const tracked = analyses.filter((a) => a.reports.length >= 2);
   const earlyWarning = {
@@ -170,6 +172,7 @@ function runMode(mode: Mode) {
       earlyWarning,
       bySector,
       byNetworkShape,
+      constructionByShape,
       perProject,
     },
   };
@@ -255,7 +258,7 @@ for (const [mode, R] of [['levelled', levelled.out], ['logic', logic.out]] as co
   console.log('\nAs-built trace stops at gaps over | mean path length | ' + RULES.map((r) => `${RULE_LABELS[r]} caught / not driving`).join(' | '));
   for (const g of R.asBuiltGapSensitivity)
     console.log(`${g.maxGapDays === null ? 'never' : `${g.maxGapDays} d`} | ${g.meanPathLength} | ${RULES.map((r) => `${pct(g.pooled[r].catchRate)} / ${pct(g.pooled[r].falseAlarmRate)}`).join(' | ')}`);
-  for (const [title, groups] of [['sector', R.bySector], ['network shape', R.byNetworkShape]] as const) {
+  for (const [title, groups] of [['sector', R.bySector], ['network shape', R.byNetworkShape], ['network shape, construction only', R.constructionByShape]] as const) {
     console.log(`\nBy ${title} | projects | path moved in | path changes / steps | ${RULES.map((r) => `${RULE_LABELS[r]} caught`).join(' | ')}`);
     for (const g of groups)
       console.log(`${g.group} | ${g.projects} | ${g.projectsPathMoved} | ${g.pathChanges} / ${g.periodsCompared} (${pct(g.pathChanges / g.periodsCompared)}) | ${RULES.map((r) => `${g.rules[r].caught} / ${g.rules[r].truth} (${pct(g.rules[r].catchRate)}; median ${pct(g.medianCatchRate[r])})`).join(' | ')}`);

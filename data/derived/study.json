@@ -857,6 +857,148 @@
     }
    }
   ],
+  "constructionByShape": [
+   {
+    "group": "SP below 0.25 (mostly parallel)",
+    "projects": 12,
+    "projectsPathMoved": 10,
+    "periodsCompared": 143,
+    "pathChanges": 39,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 838,
+      "caught": 310,
+      "truth": 583,
+      "catchRate": 0.532,
+      "falseAlarmRate": 0.63
+     },
+     "currentCritical": {
+      "flagged": 822,
+      "caught": 311,
+      "truth": 583,
+      "catchRate": 0.533,
+      "falseAlarmRate": 0.622
+     },
+     "lowFloat": {
+      "flagged": 1039,
+      "caught": 330,
+      "truth": 583,
+      "catchRate": 0.566,
+      "falseAlarmRate": 0.682
+     }
+    },
+    "medianCatchRate": {
+     "baselineCritical": 0.283,
+     "currentCritical": 0.204,
+     "lowFloat": 0.204
+    }
+   },
+   {
+    "group": "SP 0.25 to 0.5",
+    "projects": 23,
+    "projectsPathMoved": 15,
+    "periodsCompared": 248,
+    "pathChanges": 46,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 1061,
+      "caught": 810,
+      "truth": 2145,
+      "catchRate": 0.378,
+      "falseAlarmRate": 0.237
+     },
+     "currentCritical": {
+      "flagged": 1318,
+      "caught": 897,
+      "truth": 2145,
+      "catchRate": 0.418,
+      "falseAlarmRate": 0.319
+     },
+     "lowFloat": {
+      "flagged": 1636,
+      "caught": 970,
+      "truth": 2145,
+      "catchRate": 0.452,
+      "falseAlarmRate": 0.407
+     }
+    },
+    "medianCatchRate": {
+     "baselineCritical": 0.318,
+     "currentCritical": 0.485,
+     "lowFloat": 0.6
+    }
+   },
+   {
+    "group": "SP 0.5 to 0.75",
+    "projects": 37,
+    "projectsPathMoved": 12,
+    "periodsCompared": 325,
+    "pathChanges": 30,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 2658,
+      "caught": 2143,
+      "truth": 3072,
+      "catchRate": 0.698,
+      "falseAlarmRate": 0.194
+     },
+     "currentCritical": {
+      "flagged": 2984,
+      "caught": 2490,
+      "truth": 3072,
+      "catchRate": 0.811,
+      "falseAlarmRate": 0.166
+     },
+     "lowFloat": {
+      "flagged": 3688,
+      "caught": 2744,
+      "truth": 3072,
+      "catchRate": 0.893,
+      "falseAlarmRate": 0.256
+     }
+    },
+    "medianCatchRate": {
+     "baselineCritical": 1,
+     "currentCritical": 1,
+     "lowFloat": 1
+    }
+   },
+   {
+    "group": "SP 0.75 or more (mostly serial)",
+    "projects": 6,
+    "projectsPathMoved": 5,
+    "periodsCompared": 86,
+    "pathChanges": 19,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 492,
+      "caught": 403,
+      "truth": 753,
+      "catchRate": 0.535,
+      "falseAlarmRate": 0.181
+     },
+     "currentCritical": {
+      "flagged": 689,
+      "caught": 590,
+      "truth": 753,
+      "catchRate": 0.784,
+      "falseAlarmRate": 0.144
+     },
+     "lowFloat": {
+      "flagged": 799,
+      "caught": 656,
+      "truth": 753,
+      "catchRate": 0.871,
+      "falseAlarmRate": 0.179
+     }
+    },
+    "medianCatchRate": {
+     "baselineCritical": 0.713,
+     "currentCritical": 0.639,
+     "lowFloat": 0.844
+    }
+   }
+  ],
   "perProject": [
    {
     "code": "C2011-05",
@@ -6259,6 +6401,148 @@
     }
    }
   ],
+  "constructionByShape": [
+   {
+    "group": "SP below 0.25 (mostly parallel)",
+    "projects": 12,
+    "projectsPathMoved": 10,
+    "periodsCompared": 143,
+    "pathChanges": 40,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 1038,
+      "caught": 457,
+      "truth": 583,
+      "catchRate": 0.784,
+      "falseAlarmRate": 0.56
+     },
+     "currentCritical": {
+      "flagged": 1043,
+      "caught": 444,
+      "truth": 583,
+      "catchRate": 0.762,
+      "falseAlarmRate": 0.574
+     },
+     "lowFloat": {
+      "flagged": 1258,
+      "caught": 457,
+      "truth": 583,
+      "catchRate": 0.784,
+      "falseAlarmRate": 0.637
+     }
+    },
+    "medianCatchRate": {
+     "baselineCritical": 0,
+     "currentCritical": 0.23,
+     "lowFloat": 0.23
+    }
+   },
+   {
+    "group": "SP 0.25 to 0.5",
+    "projects": 23,
+    "projectsPathMoved": 15,
+    "periodsCompared": 248,
+    "pathChanges": 44,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 2116,
+      "caught": 1227,
+      "truth": 2145,
+      "catchRate": 0.572,
+      "falseAlarmRate": 0.42
+     },
+     "currentCritical": {
+      "flagged": 2149,
+      "caught": 1249,
+      "truth": 2145,
+      "catchRate": 0.582,
+      "falseAlarmRate": 0.419
+     },
+     "lowFloat": {
+      "flagged": 2566,
+      "caught": 1305,
+      "truth": 2145,
+      "catchRate": 0.608,
+      "falseAlarmRate": 0.491
+     }
+    },
+    "medianCatchRate": {
+     "baselineCritical": 0.599,
+     "currentCritical": 0.728,
+     "lowFloat": 0.788
+    }
+   },
+   {
+    "group": "SP 0.5 to 0.75",
+    "projects": 37,
+    "projectsPathMoved": 9,
+    "periodsCompared": 325,
+    "pathChanges": 25,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 4047,
+      "caught": 2760,
+      "truth": 3072,
+      "catchRate": 0.898,
+      "falseAlarmRate": 0.318
+     },
+     "currentCritical": {
+      "flagged": 3914,
+      "caught": 2851,
+      "truth": 3072,
+      "catchRate": 0.928,
+      "falseAlarmRate": 0.272
+     },
+     "lowFloat": {
+      "flagged": 4689,
+      "caught": 2975,
+      "truth": 3072,
+      "catchRate": 0.968,
+      "falseAlarmRate": 0.366
+     }
+    },
+    "medianCatchRate": {
+     "baselineCritical": 1,
+     "currentCritical": 1,
+     "lowFloat": 1
+    }
+   },
+   {
+    "group": "SP 0.75 or more (mostly serial)",
+    "projects": 6,
+    "projectsPathMoved": 3,
+    "periodsCompared": 86,
+    "pathChanges": 17,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 799,
+      "caught": 720,
+      "truth": 753,
+      "catchRate": 0.956,
+      "falseAlarmRate": 0.099
+     },
+     "currentCritical": {
+      "flagged": 971,
+      "caught": 710,
+      "truth": 753,
+      "catchRate": 0.943,
+      "falseAlarmRate": 0.269
+     },
+     "lowFloat": {
+      "flagged": 1055,
+      "caught": 715,
+      "truth": 753,
+      "catchRate": 0.95,
+      "falseAlarmRate": 0.322
+     }
+    },
+    "medianCatchRate": {
+     "baselineCritical": 1,
+     "currentCritical": 0.967,
+     "lowFloat": 0.967
+    }
+   }
+  ],
   "perProject": [
    {
     "code": "C2011-05",
@@ -10997,7 +11281,7 @@
   ]
  },
  "seconds": {
-  "readWorkbooks": 8.4,
-  "total": 9
+  "readWorkbooks": 8.2,
+  "total": 8.7
  }
 }

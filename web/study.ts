@@ -33,6 +33,7 @@ export interface ModeSummary {
   earlyWarning: { projects: number; signals: WarningSummary[] };
   bySector: GroupRow[];
   byNetworkShape: GroupRow[];
+  constructionByShape: GroupRow[];
   perProject?: StudyProject[];
 }
 export interface StudySite { thresholdDays: number; retrieved: string; inventory: { files: number; read: number }; levelled: ModeSummary; logic: ModeSummary }
@@ -87,6 +88,8 @@ export function studyHtml(site: StudySite): string {
   <p class="hint">The same counts by sector and by the serial/parallel indicator (SP) from the DSLIB analysis sheet: SP is 1 for a single chain of activities and near 0 when most work runs in parallel. Sectors with fewer than 5 projects are pooled as "Other". Each rate is given twice: pooled over all driving activities (long projects weigh more) and, in brackets, the median of the projects' own rates (one vote per project). When the two disagree, a few large projects drive the pooled number. Levelled mode.</p>
   ${groupTable('Sector', L.bySector)}
   ${groupTable('Network shape', L.byNetworkShape)}
+  <p class="hint">Most IT networks here are very parallel, so sector and shape overlap. Within the construction projects alone:</p>
+  ${groupTable('Network shape, construction only', L.constructionByShape)}
   ${earlyWarningHtml(L.earlyWarning)}
   <p class="hint">Computed by <code>npm run study</code> on DSLIB release data retrieved ${esc(site.retrieved)}; ${site.inventory.read} of ${site.inventory.files} workbooks readable. "Levelled" keeps unstarted work no earlier than its stored baseline start; "logic-only" uses classic CPM early dates.</p>`;
 }
