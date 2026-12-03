@@ -1,5 +1,6 @@
 // Builds the data the static page loads: a SQLite file with the extract
-// projects replayed (levelled mode) and a JSON summary of the full study.
+// projects replayed (levelled mode), a JSON summary of the full study, and the
+// extract projects themselves for the what-if panel, which replays in the page.
 //   npm run build:data
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { insertProject } from '../src/db.js';
@@ -28,6 +29,7 @@ for (const p of extract.projects) {
 }
 mkdirSync(OUT, { recursive: true });
 writeFileSync(`${OUT}/slip.sqlite`, db.export());
+writeFileSync(`${OUT}/projects.json`, JSON.stringify(extract.projects));
 
 const pick = (m: typeof study.levelled, withProjects: boolean) => ({
   studied: m.studied,
@@ -56,4 +58,4 @@ writeFileSync(
     projects,
   }),
 );
-console.log(`wrote ${OUT}/slip.sqlite and ${OUT}/site.json for ${projects.length} projects`);
+console.log(`wrote ${OUT}/slip.sqlite, site.json and projects.json for ${projects.length} projects`);

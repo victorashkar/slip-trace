@@ -2,8 +2,8 @@
 
 Critical path scheduling, status-period replay, a slippage report and SQL KPIs
 on real tracked projects from the public DSLIB project database, shown in a
-static web page that explains why the forecast finish is where it is and
-prints a one-page status report.
+static web page that explains why the forecast finish is where it is, lets
+you try your own status update, and prints a one-page status report.
 
 ![The web page at the status date where the critical path changes on project C2013-03](docs/screenshot.png)
 
@@ -62,6 +62,9 @@ The data is public research data; nothing here is any employer's work or data.
   start: an actual date, a named link (with its type and lag), a "not earlier
   than" planned start, or the status date. The page walks the driving path back
   from the finish and prints that reason for each step.
+- **What if.** A person types new remaining durations at a status date; the
+  page replays that date in both modes and shows the change in the finish,
+  the path entries and exits, and the new "why" rows.
 - **KPIs in SQL.** The replayed projects are loaded into SQLite (sql.js). Each
   KPI is a named file in [sql/](sql/); the web page runs the same files in the
   browser.
@@ -93,7 +96,8 @@ flowchart LR
   W --> J[data/derived/study.json]
   I --> E[data/extract/projects.json<br/>6 real projects, committed]
   E --> B[build-site.ts] --> D
-  D --> UI[web/: Gantt, period slider,<br/>KPI tiles, editable SQL,<br/>why panel, slippage table,<br/>CSV export, print report]
+  B --> UI
+  D --> UI[web/: Gantt, period slider,<br/>KPI tiles, editable SQL,<br/>why panel, what-if panel,<br/>slippage table, CSV export,<br/>print report]
   J --> UI
 ```
 
@@ -104,6 +108,7 @@ flowchart LR
 | `src/ingest.ts` | read one DSLIB workbook into a typed project |
 | `src/cpm.ts` | forward/backward pass, float, what set each start, cycle check, driving path |
 | `src/explain.ts` | the driving path at a status date, with the reason for each step |
+| `src/whatif.ts` | a status date replayed with typed remaining durations, and the messages for bad input |
 | `src/replay.ts` | baseline and status-date schedules |
 | `src/slippage.ts` | per-period slippage report |
 | `src/agreement.ts` | compare computed dates with the stored ones |
@@ -112,7 +117,7 @@ flowchart LR
 | `src/csv.ts` | rows to CSV for the export buttons |
 | `src/pipeline.ts` | one project through all steps, with the reason when a step cannot run |
 | `scripts/study.ts` | the measurement over all workbooks |
-| `web/` | the static page: `main.ts` wiring, `gantt.ts` SVG, `selection.ts` URL checks, `report.ts` print view, `study.ts` study tables |
+| `web/` | the static page: `main.ts` wiring, `gantt.ts` SVG, `selection.ts` URL checks, `report.ts` print view, `study.ts` study tables, `whatif.ts` what-if panel |
 
 ## Results
 
@@ -242,17 +247,29 @@ What you can do on the page:
   anything that writes is rolled back, so the page data cannot be changed;
 - export the slippage table, the driving path, a query result or the
   per-project study table as CSV;
+- in "What if", type a new remaining duration for any unfinished activity
+  and press Recalculate: the table gives the forecast finish before and after
+  in levelled and logic mode, which activities joined or left the critical
+  path, and the new driving path with reasons (both exportable as CSV). An
+  empty, negative or non-numeric value is named by activity; nothing is saved;
 - "Print status report" prints one A4 page for the selected status date
   (below);
 - open a view directly with `?project=C2013-03&period=7`; an unknown project
   or period is named in a notice and the nearest valid view is shown.
+
+![The what-if panel on C2013-03 at its 7th status date after setting activity 753 to 0 days](docs/whatif.png)
+
+*Even with activity 753's 253 remaining days set to zero, the finish moves
+only 3 working days earlier: the next floor (754, 250 days left against
+753's 253) takes over the path. Cutting one driving activity buys only the
+margin to the next-longest path.*
 
 ![The printed one-page status report for C2013-03 at its 7th status date](docs/status-report.png)
 
 Other commands:
 
 ```bash
-npm test              # 293 tests, offline: hand-checked fixtures + committed real extract
+npm test              # 305 tests, offline: hand-checked fixtures + committed real extract
 npm run build         # static site in dist/
 npm run test:ui       # after build: drives the built page in headless Chrome (set CHROME_PATH if needed)
 npm run bench         # timing on the committed extract
@@ -261,7 +278,7 @@ npm run bench         # timing on the committed extract
 npm run fetch
 npm run study         # rewrites data/derived/study.json and data/extract/projects.json
 
-npm run screenshot    # docs/screenshot.png and docs/status-report.png with headless Chrome
+npm run screenshot    # docs/screenshot.png, docs/whatif.png and docs/status-report.png with headless Chrome
 ```
 
 ## Limitations
@@ -284,7 +301,9 @@ npm run screenshot    # docs/screenshot.png and docs/status-report.png with head
 - **The page holds six projects.** The study covers 112, but the page loads the
   six-project extract (to keep the download small and the data terms simple);
   other projects need `npm run fetch` and a change to the extract list.
-  It is a viewer: you cannot enter your own project or status update in it.
+  You cannot load your own project file; the what-if panel changes remaining
+  durations only (not actual dates, links or the calendar) and does not save
+  them.
 - **One calendar per project**, as in the files. Lags in weeks are read as
   working days per week times hours per day; the files do not say which
   convention the tool used.

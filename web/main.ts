@@ -4,10 +4,14 @@ import { toCsv } from '../src/csv.js';
 import { query, runUserQuery, type Row } from '../src/db.js';
 import { KPIS } from '../src/kpi.js';
 import { isoDate } from '../src/calendar.js';
+import { buildModel, type ProjectModel } from '../src/replay.js';
+import type { Project } from '../src/types.js';
+import { parseEdits, whatIf } from '../src/whatif.js';
 import { drawGantt, legend } from './gantt.js';
 import { esc, table } from './html.js';
 import { reportHtml } from './report.js';
 import { resolveSelection } from './selection.js';
+import { changedInputs, comparisonRows, drivingRows, inputsHtml, resultHtml } from './whatif.js';
 import { projectRows, projectTableHtml, studyHtml, type StudySite } from './study.js';
 
 const SQL_FILES = import.meta.glob('../sql/*.sql', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
@@ -39,11 +43,20 @@ function showNotice(text?: string): void {
 }
 
 async function main() {
-  const [SQL, dbBytes, site] = await Promise.all([
+  const [SQL, dbBytes, site, sources] = await Promise.all([
     initSqlJs({ locateFile: () => wasmUrl }),
     load('./data/slip.sqlite').then((r) => r.arrayBuffer()),
     load('./data/site.json').then((r) => r.json() as Promise<Site>),
+    load('./data/projects.json').then((r) => r.json() as Promise<Project[]>),
   ]);
+  const models = new Map<string, { levelled: ProjectModel; logic: ProjectModel }>();
+  const modelsOf = (code: string) => {
+    if (!models.has(code)) {
+      const project = sources.find((x) => x.code === code)!;
+      models.set(code, { levelled: buildModel(project, 'levelled'), logic: buildModel(project, 'logic') });
+    }
+    return models.get(code)!;
+  };
   const db: Database = new SQL.Database(new Uint8Array(dbBytes));
 
   const projSel = $<HTMLSelectElement>('project');
@@ -78,7 +91,44 @@ async function main() {
     $('sql-result').innerHTML = res.ok ? table(res.rows) : '';
   }
 
-  const exports: { slip: Row[]; why: Row[] } = { slip: [], why: [] };
+  const exports: { slip: Row[]; why: Row[]; whatIf: Row[]; whatIfWhy: Row[] } = { slip: [], why: [], whatIf: [], whatIfWhy: [] };
+  const trackingPeriod = (m: ProjectModel, no: number) => m.project.periods.find((t) => t.index === no)!;
+
+  function whatIfMessage(text: string, error = false) {
+    const msg = $('whatif-msg');
+    msg.textContent = text;
+    msg.classList.toggle('error', error);
+  }
+
+  function resetWhatIf() {
+    const { p, period } = current();
+    const m = modelsOf(p.code).levelled;
+    $('whatif-inputs').innerHTML = inputsHtml(m, trackingPeriod(m, period.no));
+    $('whatif-result').innerHTML = '';
+    exports.whatIf = [];
+    exports.whatIfWhy = [];
+    whatIfMessage('The boxes show the remaining durations reported in the file at this status date.');
+  }
+
+  function runWhatIf() {
+    const { p, period } = current();
+    const { levelled, logic } = modelsOf(p.code);
+    const edits = changedInputs($('whatif-inputs'));
+    $('whatif-result').innerHTML = '';
+    exports.whatIf = [];
+    exports.whatIfWhy = [];
+    if (!edits.length) return whatIfMessage('Nothing to recalculate: change at least one remaining duration first.', true);
+    const parsed = parseEdits(levelled, trackingPeriod(levelled, period.no), edits);
+    if (!parsed.ok) return whatIfMessage(parsed.messages.join(' '), true);
+    const byMode: [string, ReturnType<typeof whatIf>][] = [
+      ['levelled (plan dates kept)', whatIf(levelled, trackingPeriod(levelled, period.no), parsed.remainingH)],
+      ['logic only', whatIf(logic, trackingPeriod(logic, period.no), parsed.remainingH)],
+    ];
+    exports.whatIf = comparisonRows(byMode);
+    exports.whatIfWhy = drivingRows(levelled, byMode[0][1]);
+    $('whatif-result').innerHTML = resultHtml(exports.whatIf, exports.whatIfWhy);
+    whatIfMessage(`Recalculated with ${edits.map((e) => `${e.id} = ${e.text.trim()} days`).join(', ')}.`);
+  }
   function render() {
     const { p, period } = current();
     const args = { code: p.code, period: period.no };
@@ -133,6 +183,7 @@ async function main() {
       slip,
     });
 
+    resetWhatIf();
     openSql(active.file, active.title);
     const url = new URL(location.href);
     url.searchParams.set('project', p.code);
@@ -158,10 +209,18 @@ async function main() {
     render();
   };
   $('run').onclick = runSql;
+  $('whatif-run').onclick = runWhatIf;
+  $('whatif-reset').onclick = resetWhatIf;
+  $('whatif-inputs').oninput = (e) => {
+    const i = e.target as HTMLInputElement;
+    i.classList.toggle('edited', i.value.trim() !== i.dataset.reported);
+  };
   $('print').onclick = () => window.print();
   const stem = () => `${current().p.code}_period${current().period.no}`;
   $('slip-csv').onclick = () => download(`${stem()}_slippage.csv`, exports.slip);
   $('why-csv').onclick = () => download(`${stem()}_driving_path.csv`, exports.why);
+  $('whatif-csv').onclick = () => download(`${stem()}_whatif.csv`, exports.whatIf);
+  $('whatif-why-csv').onclick = () => download(`${stem()}_whatif_driving_path.csv`, exports.whatIfWhy);
   $('sql-csv').onclick = () => download(`${stem()}_${active.file.replace('.sql', '')}.csv`, sqlRows);
   for (const [link, file, title] of [
     ['slip-sql', 'slippage_table.sql', 'Slippage table'],

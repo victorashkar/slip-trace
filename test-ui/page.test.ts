@@ -11,6 +11,8 @@ import { KPIS } from '../src/kpi.js';
 import { analyze } from '../src/pipeline.js';
 import { openDatabase, readSql } from '../src/sqlfiles.js';
 import { chromePath } from '../scripts/chrome.js';
+import { buildModel } from '../src/replay.js';
+import { whatIf } from '../src/whatif.js';
 
 const PORT = 4179;
 let server: PreviewServer;
@@ -131,6 +133,41 @@ describe('the built page in a browser', () => {
     expect(await page.locator('#study-projects tbody tr').count()).toBe(study.studied);
     await page.check('#only-moved');
     expect(await page.locator('#study-projects tbody tr').count()).toBe(study.byPathMovement.moved.projects);
+  });
+
+  it('recalculates a typed remaining duration in both modes with the same numbers as Node', async () => {
+    await open('?project=C2013-03&period=7');
+    const box = page.locator('input.remaining[data-id="753"]');
+    expect(await box.inputValue()).toBe('253');
+    await box.fill('0');
+    await page.click('#whatif-run');
+    const cells = async (n: number) => page.locator('#whatif-result table').first().locator('tbody tr').nth(n).locator('td').allInnerTexts();
+    const p = extract.projects.find((x) => x.code === 'C2013-03')!;
+    const t = p.periods.find((x) => x.index === 7)!;
+    for (const [n, mode] of [[0, 'levelled'], [1, 'logic']] as const) {
+      const m = buildModel(p, mode);
+      const w = whatIf(m, t, new Map([['753', 0]]));
+      const row = await cells(n);
+      expect(row.slice(3), mode).toEqual([String(w.changeDays), String(w.slipAfterDays), w.entered.join(', ') || '-', w.left.join(', ') || '-']);
+    }
+    // removing all 253 days of 753 gains only 3 days: 754 takes over the path
+    expect((await cells(0)).slice(3)).toEqual(['-3', '12', '754', '753']);
+    const [dl] = await Promise.all([page.waitForEvent('download'), page.click('#whatif-csv')]);
+    expect(dl.suggestedFilename()).toBe('C2013-03_period7_whatif.csv');
+    expect(readFileSync(await dl.path(), 'utf8').trimEnd().split('\r\n')).toHaveLength(3);
+  });
+
+  it('names the activity when a typed remaining duration is empty or not a number, and says when nothing changed', async () => {
+    await open('?project=C2013-03&period=7');
+    await page.click('#whatif-run');
+    expect(await page.locator('#whatif-msg').innerText()).toMatch(/^Nothing to recalculate/);
+    await page.locator('input.remaining[data-id="753"]').fill('');
+    await page.locator('input.remaining[data-id="754"]').fill('-2');
+    await page.click('#whatif-run');
+    const msg = await page.locator('#whatif-msg').innerText();
+    expect(msg).toContain('Remaining duration of activity 753 is empty');
+    expect(msg).toContain('Remaining duration of activity 754 is "-2"');
+    expect(await page.locator('#whatif-result').innerHTML()).toBe('');
   });
 
   it('raised no script errors', () => {
