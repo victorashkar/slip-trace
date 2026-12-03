@@ -1,7 +1,7 @@
 import * as XLSX from 'xlsx';
 import { describe, expect, it } from 'vitest';
 import { readAnalysisSheet } from '../src/analysissheet.js';
-import { SP_BANDS, sectorGroup, spBand, summarizeGroups, type GroupInput } from '../src/projectgroups.js';
+import { SP_BANDS, median, sectorGroup, spBand, summarizeGroups, type GroupInput } from '../src/projectgroups.js';
 
 describe('sector and network shape', () => {
   it('keeps the sector before the bracket and normalises case', () => {
@@ -39,6 +39,15 @@ describe('group summaries', () => {
   it('adds counts: group A baseline list caught 4 + 1 of 4 + 4 driving activities', () => {
     expect(out[1].rules.baselineCritical).toEqual({ flagged: 20, caught: 5, truth: 8 });
     expect(out[2].rules.baselineCritical).toEqual({ flagged: 20, caught: 2, truth: 4 });
+  });
+
+  it('gives each project one vote in the median: A 4/4 and 1/4 -> 0.625; B 2/5, 2/5, 5/5 -> 0.4; Other 0/2 and 2/2 -> 0.5', () => {
+    expect(out.map((g) => g.medianCatchRate.baselineCritical)).toEqual([0.4, 0.625, 0.5]);
+    expect(out.map((g) => g.medianCatchRate.currentCritical)).toEqual([1, 1, 1]);
+  });
+
+  it('median of nothing is null', () => {
+    expect([median([]), median([3]), median([1, 4]), median([5, 1, 3])]).toEqual([null, 3, 2.5, 3]);
   });
 
   it('follows a given order', () => {

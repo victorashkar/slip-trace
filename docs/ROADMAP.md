@@ -20,11 +20,11 @@ mattered.
 - As-built trace sensitivity: the study rerun with the trace stopping at long gaps.
 - Plan check in the page: stored starts later or earlier than logic, by activity, with the predecessor that sets the logic date.
 - Early warning of a path move: near-critical and shrinking-float signals scored against the next status date. Result: shrinking float is right about 4 times in 10 against a base rate near 1 in 10, but only one status date ahead. Shown in the page as the "Early warning" KPI tile (`sql/early_warning.sql`), checked against the study code on every period of the extract.
-- Study split by sector and by network shape (SP from the DSLIB analysis sheet). Parallel networks moved their path more and the baseline list caught less; IT projects are the weak case for the baseline list.
+- Study split by sector and by network shape (SP from the DSLIB analysis sheet). Parallel networks moved their path more and the baseline list caught less, on pooled and median rates; the apparent IT weakness was one large project.
 - What-if status update: type remaining durations or "cannot start before" dates at a status date, replayed in the page in both modes with the change, path entries and exits and new "why" rows; hand-checked in both modes.
 
 ## Next sessions
 
 1. **Network view.** An SVG activity-on-node drawing of the current driving path and its neighbours for small projects, next to the Gantt.
-2. **Shape and sector together.** Sector and SP overlap (IT networks may simply be more parallel); a two-way table or a simple regression of catch rate on SP with sector would separate them, if the group sizes allow.
+2. **Shape within one sector.** Most IT networks are very parallel, so sector and SP overlap. Within the 78 construction projects alone the path-change rate falls from 27% (SP below 0.25, 12 projects) to 9% (SP 0.5 to 0.75, 37 projects); report this within-sector table, and the per-project medians in the other study tables too.
 3. **GitHub Pages deployment** from CI (`dist/` is already a static site with relative paths), once the data terms are confirmed for hosting the extract.

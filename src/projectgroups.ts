@@ -1,6 +1,6 @@
 // Splits the rule study by project sector and by network shape, adding counts
 // (never averaging rates) so that each group's rates are pooled like the whole.
-import { poolRules, type RuleCounts, type RuleName } from './rulestudy.js';
+import { RULES, catchRate, poolRules, type RuleCounts, type RuleName } from './rulestudy.js';
 
 /** Groups with fewer projects than this are reported together as "Other". */
 export const MIN_GROUP = 5;
@@ -34,6 +34,19 @@ export interface GroupSummary {
   periodsCompared: number;
   pathChanges: number;
   rules: Record<RuleName, RuleCounts>;
+  /**
+   * Median of the projects' own catch rates (projects with nothing to catch
+   * left out). Pooled counts weigh long projects heavily; the median gives
+   * each project one vote.
+   */
+  medianCatchRate: Record<RuleName, number | null>;
+}
+
+export function median(xs: number[]): number | null {
+  if (!xs.length) return null;
+  const s = [...xs].sort((a, b) => a - b);
+  const m = Math.floor(s.length / 2);
+  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
 }
 
 /**
@@ -56,6 +69,7 @@ export function summarizeGroups(list: GroupInput[], minGroup = MIN_GROUP, order?
       periodsCompared: ps.reduce((n, p) => n + p.periodsCompared, 0),
       pathChanges: ps.reduce((n, p) => n + p.pathChanges, 0),
       rules: poolRules(ps.map((p) => p.rules)),
+      medianCatchRate: Object.fromEntries(RULES.map((r) => [r, median(ps.map((p) => catchRate(p.rules[r])).filter((x): x is number => x !== null))])) as Record<RuleName, number | null>,
     }))
     .sort((a, b) => rank(a.group) - rank(b.group) || b.projects - a.projects || a.group.localeCompare(b.group));
 }

@@ -20,7 +20,7 @@ export interface WarningSummary {
   newCritical: number;
   listedAhead: { atLeast1: number; atLeast2: number; atLeast3: number };
 }
-interface GroupRow { group: string; projects: number; projectsPathMoved: number; periodsCompared: number; pathChanges: number; rules: Record<RuleName, Rated> }
+interface GroupRow { group: string; projects: number; projectsPathMoved: number; periodsCompared: number; pathChanges: number; rules: Record<RuleName, Rated>; medianCatchRate: Record<RuleName, number | null> }
 export interface ModeSummary {
   studied: number;
   activitiesStudied: number;
@@ -84,7 +84,7 @@ export function studyHtml(site: StudySite): string {
     .map((g) => `<tr><td>${g.maxGapDays === null ? 'never (default)' : `${g.maxGapDays} working days`}</td><td class="num">${g.meanPathLength}</td>${RULES.map((r) => `<td class="num">${pct(g.pooled[r].catchRate)} / ${pct(g.pooled[r].falseAlarmRate)}</td>`).join('')}</tr>`)
     .join('')}</tbody></table>
   <h3>Does it depend on the sector or the shape of the network?</h3>
-  <p class="hint">The same counts by sector and by the serial/parallel indicator (SP) from the DSLIB analysis sheet: SP is 1 for a single chain of activities and near 0 when most work runs in parallel. Sectors with fewer than 5 projects are pooled as "Other". Small groups are shown with their size; read them with care. Levelled mode.</p>
+  <p class="hint">The same counts by sector and by the serial/parallel indicator (SP) from the DSLIB analysis sheet: SP is 1 for a single chain of activities and near 0 when most work runs in parallel. Sectors with fewer than 5 projects are pooled as "Other". Each rate is given twice: pooled over all driving activities (long projects weigh more) and, in brackets, the median of the projects' own rates (one vote per project). When the two disagree, a few large projects drive the pooled number. Levelled mode.</p>
   ${groupTable('Sector', L.bySector)}
   ${groupTable('Network shape', L.byNetworkShape)}
   ${earlyWarningHtml(L.earlyWarning)}
@@ -95,10 +95,10 @@ function groupTable(label: string, groups: GroupRow[]): string {
   const rows = groups
     .map(
       (g) =>
-        `<tr><td>${esc(g.group)}</td><td class="num">${g.projects}</td><td class="num">${g.projectsPathMoved}</td><td class="num">${g.pathChanges} / ${g.periodsCompared} (${pct(g.pathChanges / g.periodsCompared)})</td>${RULES.map((r) => `<td class="num">${pct(g.rules[r].catchRate)}</td>`).join('')}</tr>`,
+        `<tr><td>${esc(g.group)}</td><td class="num">${g.projects}</td><td class="num">${g.projectsPathMoved}</td><td class="num">${g.pathChanges} / ${g.periodsCompared} (${pct(g.pathChanges / g.periodsCompared)})</td>${RULES.map((r) => `<td class="num">${pct(g.rules[r].catchRate)} (${pct(g.medianCatchRate[r])})</td>`).join('')}</tr>`,
     )
     .join('');
-  return `<table><thead><tr><th>${esc(label)}</th><th class="num">Projects</th><th class="num">Path moved in</th><th class="num">Path changes / steps</th>${RULES.map((r) => `<th class="num">${esc(RULE_LABELS[r])}: caught</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table>`;
+  return `<table><thead><tr><th>${esc(label)}</th><th class="num">Projects</th><th class="num">Path moved in</th><th class="num">Path changes / steps</th>${RULES.map((r) => `<th class="num">${esc(RULE_LABELS[r])}: caught, pooled (median project)</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table>`;
 }
 
 function earlyWarningHtml(w: ModeSummary['earlyWarning']): string {

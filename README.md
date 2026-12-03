@@ -205,30 +205,32 @@ Widening the low-float threshold trades catches for noise (levelled mode):
 **Does it depend on the sector or the shape of the network?** The same counts
 split by sector and by the serial/parallel indicator (SP) that the DSLIB
 analysis sheet gives for each project (1 = one chain of activities, near 0 =
-mostly parallel). Sectors under 5 projects are pooled as "Other". Levelled
-mode, share of driving activities caught:
+mostly parallel). Sectors under 5 projects are pooled as "Other". Each rate is
+shown pooled over all driving activities and, in brackets, as the median of
+the projects' own rates, because pooled counts give long projects more weight.
+Levelled mode, share of driving activities caught:
 
 | Group | Projects | Path moved in | Path changes / steps | Critical at baseline | Critical now | Float <= 5 d |
 |---|---|---|---|---|---|---|
-| Construction | 78 | 42 | 134 / 802 (16.7%) | 55.9% | 65.4% | 71.7% |
-| IT | 19 | 8 | 23 / 111 (20.7%) | 16.5% | 48.4% | 71.1% |
-| Engineering | 8 | 8 | 38 / 132 (28.8%) | 87.6% | 75.3% | 81.5% |
-| Other (education, events, mobility) | 7 | 4 | 17 / 217 (7.8%) | 77.0% | 77.8% | 94.1% |
-| SP below 0.25 (mostly parallel) | 32 | 18 | 61 / 263 (23.2%) | 48.5% | 45.4% | 54.4% |
-| SP 0.25 to 0.5 | 31 | 22 | 79 / 472 (16.7%) | 40.3% | 50.8% | 61.1% |
-| SP 0.5 to 0.75 | 42 | 16 | 51 / 413 (12.3%) | 68.9% | 79.8% | 89.2% |
-| SP 0.75 or more (mostly serial) | 7 | 6 | 21 / 114 (18.4%) | 67.1% | 82.5% | 90.9% |
+| Construction | 78 | 42 | 134 / 802 (16.7%) | 55.9% (99.2%) | 65.4% (90.4%) | 71.7% (100.0%) |
+| IT | 19 | 8 | 23 / 111 (20.7%) | 16.5% (50.0%) | 48.4% (50.0%) | 71.1% (50.0%) |
+| Engineering | 8 | 8 | 38 / 132 (28.8%) | 87.6% (75.2%) | 75.3% (45.2%) | 81.5% (49.7%) |
+| Other (education, events, mobility) | 7 | 4 | 17 / 217 (7.8%) | 77.0% (81.5%) | 77.8% (81.6%) | 94.1% (90.6%) |
+| SP below 0.25 (mostly parallel) | 32 | 18 | 61 / 263 (23.2%) | 48.5% (50.0%) | 45.4% (41.3%) | 54.4% (50.0%) |
+| SP 0.25 to 0.5 | 31 | 22 | 79 / 472 (16.7%) | 40.3% (51.7%) | 50.8% (46.9%) | 61.1% (60.0%) |
+| SP 0.5 to 0.75 | 42 | 16 | 51 / 413 (12.3%) | 68.9% (100.0%) | 79.8% (100.0%) | 89.2% (100.0%) |
+| SP 0.75 or more (mostly serial) | 7 | 6 | 21 / 114 (18.4%) | 67.1% (72.9%) | 82.5% (68.4%) | 90.9% (100.0%) |
 
-Networks with more serial structure (SP 0.5 and above) had their driving work
-on the baseline list far more often (67% to 69% against 40% to 49%). In logic
-mode the pattern is sharper: the path changed in 33.5% of steps for SP below
-0.25 and 7.7% for SP 0.5 to 0.75, and the baseline list caught 55.8% against
-88.1%. The top band has only 7 projects. Among sectors, the 19 IT projects
-stand out: their levelled baseline critical path caught only 16.5% of the
-driving work, against 48.4% for the recalculated path, so for them the
-baseline list is a poor guide. Engineering (8 projects) is the reverse. These
-groups are small, and sector and network shape overlap, so the split
-describes this collection, not a rule.
+Network shape holds up on both measures: in networks with SP from 0.5 to
+0.75 the median project had all of its driving work on the baseline list,
+against about half for SP below 0.5, and its path changed in 12.3% of steps
+against 23.2% for the most parallel band. In logic mode the same split is
+7.7% against 33.5% of steps. The top band has only 7 projects. The sector
+split does not hold up: IT's low pooled 16.5% comes almost entirely from one
+project (C2016-08, 126 activities, 831 of IT's 1,259 driving activities to
+catch); the median IT project caught 50% with every list. Most IT projects
+here are also very parallel (15 of 19 have SP below 0.25), so sector and shape
+cannot be separated with this many projects.
 
 **Can the schedule warn that the path is about to move?** At each status
 date a signal lists unfinished non-critical work with float at or below k
@@ -337,7 +339,7 @@ margin to the next-longest path.*
 Other commands:
 
 ```bash
-npm test              # 333 tests, offline: hand-checked fixtures + committed real extract
+npm test              # 335 tests, offline: hand-checked fixtures + committed real extract
 npm run build         # static site in dist/
 npm run test:ui       # after build: drives the built page in headless Chrome (set CHROME_PATH if needed)
 npm run bench         # timing on the committed extract

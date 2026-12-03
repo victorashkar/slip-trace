@@ -123,7 +123,7 @@ function runMode(mode: Mode) {
       perProject.map((p) => ({ group: key(p), periodsCompared: p.periods - 1, pathChanges: p.pathChanges, rules: p.rules })),
       undefined,
       order,
-    ).map((g) => ({ ...g, rules: rated(g.rules) }));
+    ).map((g) => ({ ...g, rules: rated(g.rules), medianCatchRate: Object.fromEntries(RULES.map((r) => [r, g.medianCatchRate[r] === null ? null : round(g.medianCatchRate[r]!)])) }));
   const bySector = grouped((p) => p.sector);
   const byNetworkShape = grouped((p) => spBand(p.sp), SP_BANDS);
   // early warning: every project with two or more status periods, finished or not
@@ -258,7 +258,7 @@ for (const [mode, R] of [['levelled', levelled.out], ['logic', logic.out]] as co
   for (const [title, groups] of [['sector', R.bySector], ['network shape', R.byNetworkShape]] as const) {
     console.log(`\nBy ${title} | projects | path moved in | path changes / steps | ${RULES.map((r) => `${RULE_LABELS[r]} caught`).join(' | ')}`);
     for (const g of groups)
-      console.log(`${g.group} | ${g.projects} | ${g.projectsPathMoved} | ${g.pathChanges} / ${g.periodsCompared} (${pct(g.pathChanges / g.periodsCompared)}) | ${RULES.map((r) => `${g.rules[r].caught} / ${g.rules[r].truth} (${pct(g.rules[r].catchRate)})`).join(' | ')}`);
+      console.log(`${g.group} | ${g.projects} | ${g.projectsPathMoved} | ${g.pathChanges} / ${g.periodsCompared} (${pct(g.pathChanges / g.periodsCompared)}) | ${RULES.map((r) => `${g.rules[r].caught} / ${g.rules[r].truth} (${pct(g.rules[r].catchRate)}; median ${pct(g.medianCatchRate[r])})`).join(' | ')}`);
   }
   const W = R.earlyWarning;
   const first = W.signals[0];

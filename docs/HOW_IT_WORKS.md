@@ -237,8 +237,13 @@ data agrees: the more parallel the network, the more often the path moved and
 the less the baseline list caught (README, Results).
 
 Rates are pooled inside each group the same way as for all projects: add the
-caught and to-catch counts, then divide once (tested in
-`test/projectgroups.test.ts`).
+caught and to-catch counts, then divide once. That gives a project with 800
+driving activities 40 times the weight of one with 20, so each group also
+shows the **median** of its projects' own rates, where every project counts
+once. When the two numbers disagree, a few big projects are behind the pooled
+one. In the IT group that is exactly what happened: one large project pulled
+the pooled baseline rate down to 16.5% while the median IT project was at 50%
+(both tested in `test/projectgroups.test.ts`).
 
 ### Can the schedule warn that the path is about to move?
 
