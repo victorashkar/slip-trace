@@ -223,13 +223,24 @@ The same counts are added up per group of projects. Two groupings:
 
 - **sector**, as the DSLIB authors recorded it (construction, IT,
   engineering; groups under 5 projects are pooled as "Other");
-- **network shape**, from the authors' serial/parallel indicator **SP**. Think
+- **network shape**, from the serial/parallel indicator **SP** defined by
+  Vanhoucke and co-authors (2008). Think
   of a project as a set of lanes: SP is 1 when all activities sit in one lane,
   one after another, and near 0 when almost all of them run side by side. The
   example in section 1 has 5 "steps" from start to finish (A; then B, C;
   then D, E, F; then G; then H) for 8 activities. The authors' formula is
   SP = (steps - 1) / (activities - 1) = (5 - 1) / (8 - 1) = 0.57, so it is
   slightly more serial than parallel.
+
+  To find the steps, give every activity a **level**: 1 if nothing comes
+  before it, otherwise one more than the highest level among the activities
+  that come before it. The number of steps is the highest level. Link types
+  and lags do not matter here, only who follows whom. The code computes SP
+  this way from each workbook (`src/topology.ts`) and compares it with the
+  number the authors printed in their analysis sheet: they agree for 178 of
+  189 projects, and the study prints each difference with its likely cause
+  (most often the sheet counts a different number of activities than the
+  workbook holds).
 
 Why shape should matter: in a chain there is one path, so it cannot move. With
 many parallel lanes, any lane that slips can overtake the others. The real

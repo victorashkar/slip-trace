@@ -27,8 +27,12 @@ with descriptive indicators. The study reads two columns from its "DSLIB"
 sheet (`src/analysissheet.ts`): **Sector** (for example "Construction
 (commercial building)"; grouped by the part before the bracket) and **SP**,
 the serial/parallel indicator of the network (1 = a single chain, near 0 =
-almost everything in parallel), as computed by the authors. Only the sector
-and SP of the studied projects appear in the committed results.
+almost everything in parallel), as computed by the authors, with the
+**# activities** column. The study computes SP itself from each workbook's
+links and groups projects by that value; the sheet's SP is used as a check
+(178 of 189 agree to its two decimals, each difference is listed with its
+cause in `data/derived/study.json` under `spCheck`). Only the sector and SP of
+the studied projects appear in the committed results.
 
 ## Licence and terms
 

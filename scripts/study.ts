@@ -9,7 +9,8 @@ import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { IngestError, readProject } from '../src/ingest.js';
 import { analyze, type Analysis } from '../src/pipeline.js';
 import { compactProject, type ExtractFile } from '../src/extract.js';
-import { readAnalysisSheet } from '../src/analysissheet.js';
+import { readAnalysisSheet, spDifference } from '../src/analysissheet.js';
+import { topology } from '../src/topology.js';
 import { SP_BANDS, sectorGroup, spBand, summarizeGroups } from '../src/projectgroups.js';
 import { SIGNALS, SIGNAL_LABELS, hitRate, namedRate, poolWarnings, scoreWarnings } from '../src/leadindicator.js';
 import { RULES, RULE_LABELS, catchRate, falseAlarmRate, poolRules, studyProject, type RuleCounts, type RuleName } from '../src/rulestudy.js';
@@ -54,6 +55,13 @@ for (const f of files) {
 }
 const readSeconds = (performance.now() - t0) / 1000;
 
+// network shape computed from each workbook, checked against the authors' sheet
+const spOf = new Map(projects.map((p) => [p.code, topology(p.activities.map((a) => a.id), p.links).sp]));
+const spDifferences = projects.flatMap((p) => {
+  const reason = spDifference(spOf.get(p.code)!, p.activities.length, p.links.length, facts.get(p.code));
+  return reason ? [{ code: p.code, computed: round(spOf.get(p.code)!), sheet: facts.get(p.code)?.sp ?? null, reason }] : [];
+});
+
 function runMode(mode: Mode) {
   const networkFailures: { code: string; reason: string }[] = [];
   const notStudied: Record<string, number> = {};
@@ -81,7 +89,8 @@ function runMode(mode: Mode) {
       code: a.model.project.code,
       name: a.model.project.name,
       sector: f ? sectorGroup(f.sector) : 'Unknown',
-      sp: f?.sp ?? null,
+      sp: round(spOf.get(a.model.project.code)!),
+      sheetSp: f?.sp ?? null,
       activities: a.model.project.activities.length,
       periods: a.reports.length,
       pathChanges: changes,
@@ -198,6 +207,7 @@ const result = {
   thresholdDays: THRESHOLD_DAYS,
   inventory: { files: files.length, read: projects.length, readFailures, activitiesRead, rejectedRows },
   agreement,
+  spCheck: { projects: projects.length, agree: projects.length - spDifferences.length, differences: spDifferences },
   levelled: levelled.out,
   logic: logic.out,
   seconds: { readWorkbooks: round(readSeconds, 1), total: round((performance.now() - t0) / 1000, 1) },
@@ -235,6 +245,11 @@ console.log(`- scheduled without network errors: ${L.scheduled}; network errors:
 for (const f of L.networkFailures) console.log(`  - ${f.code}: ${f.reason}`);
 console.log(`- used in the rule study: ${L.studied} projects, ${L.activitiesStudied} activities`);
 for (const [k, v] of Object.entries(L.notStudied)) console.log(`  - not studied, ${k}: ${v}`);
+const bandMoved = L.perProject.filter((p) => spBand(p.sp) !== spBand(p.sheetSp)).map((p) => p.code);
+console.log(`\n## SP computed from the workbook against the analysis sheet\n`);
+console.log(`- agree to two decimals: ${result.spCheck.agree} of ${projects.length}`);
+for (const d of spDifferences) console.log(`  - ${d.code}: ${d.computed} here, ${d.sheet} in the sheet; ${d.reason}`);
+console.log(`- studied projects whose SP band differs from the sheet's: ${bandMoved.length ? bandMoved.join(', ') : 'none'}`);
 
 console.log(`\n## Agreement with the stored baseline (${agreement.activities} activities)\n`);
 console.log(`- finish reproduced from stored start + duration on the project calendar: ${agreement.durationMatches} (${pct(agreement.durationMatches / agreement.activities)})`);

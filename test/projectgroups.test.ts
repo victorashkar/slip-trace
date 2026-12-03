@@ -61,17 +61,18 @@ describe('analysis sheet reader (SYNTHETIC two-project sheet in the DSLIB layout
     XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(rows), 'DSLIB');
     return new Uint8Array(XLSX.write(wb, { type: 'array', bookType: 'xlsx' }));
   };
-  const header = ['Code', 'Project name', 'Sector', 'SP'];
+  const header = ['Code', 'Project name', 'Sector', '# activities', 'SP'];
 
-  it('reads sector and SP by column name below the title rows, skipping non-project rows', () => {
-    const m = readAnalysisSheet(sheet([['Project database'], [], header, ['C2011-01', 'X', 'Construction (road)', 0.61], ['C2011-02', 'Y', 'IT', 'N/A'], ['Total', null, null, null]]));
+  it('reads sector, activity count and SP by column name below the title rows, skipping non-project rows', () => {
+    const m = readAnalysisSheet(sheet([['Project database'], [], header, ['C2011-01', 'X', 'Construction (road)', 153, 0.61], ['C2011-02', 'Y', 'IT', 'N/A', 'N/A'], ['Total', null, null, null, null]]));
     expect([...m]).toEqual([
-      ['C2011-01', { sector: 'Construction (road)', sp: 0.61 }],
-      ['C2011-02', { sector: 'IT', sp: null }],
+      ['C2011-01', { sector: 'Construction (road)', activities: 153, sp: 0.61 }],
+      ['C2011-02', { sector: 'IT', activities: null, sp: null }],
     ]);
   });
 
   it('says which column is missing', () => {
     expect(() => readAnalysisSheet(sheet([['Code', 'Sector']]))).toThrow('no "SP" column');
+    expect(() => readAnalysisSheet(sheet([['Code', 'Sector', 'SP']]))).toThrow('no "# activities" column');
   });
 });

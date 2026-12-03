@@ -114,7 +114,8 @@ flowchart LR
 | `src/slippage.ts` | per-period slippage report |
 | `src/agreement.ts` | compare computed dates with the stored ones |
 | `src/rulestudy.ts` | as-built path and watch-list scoring |
-| `src/analysissheet.ts`, `src/projectgroups.ts` | sector and SP from the DSLIB analysis sheet; study counts by group |
+| `src/topology.ts` | progressive levels and the serial/parallel indicator SP of a network |
+| `src/analysissheet.ts`, `src/projectgroups.ts` | sector and SP from the DSLIB analysis sheet, the check of computed SP against it; study counts by group |
 | `src/leadindicator.ts` | early-warning signals for a path move, scored against the next status date |
 | `src/db.ts`, `sql/*.sql`, `src/kpi.ts` | SQLite tables, named KPI queries, SQL typed by a person (rolled back) |
 | `src/csv.ts` | rows to CSV for the export buttons |
@@ -203,9 +204,12 @@ Widening the low-float threshold trades catches for noise (levelled mode):
 | Listed but not driving | 27.8% | 30.3% | 34.4% | 42.6% | 49.4% |
 
 **Does it depend on the sector or the shape of the network?** The same counts
-split by sector and by the serial/parallel indicator (SP) that the DSLIB
-analysis sheet gives for each project (1 = one chain of activities, near 0 =
-mostly parallel). Sectors under 5 projects are pooled as "Other". Each rate is
+split by sector and by the serial/parallel indicator (SP) of each network
+(1 = one chain of activities, near 0 = mostly parallel). SP is computed from
+the links in the workbook (`src/topology.ts`) and agrees with the value in the
+DSLIB analysis sheet to its two decimals for 178 of 189 projects; 10 of the 11
+differences are workbooks with a different activity count or no links at all,
+and only one studied project (C2019-03, no links) changes band. Sectors under 5 projects are pooled as "Other". Each rate is
 shown pooled over all driving activities and, in brackets, as the median of
 the projects' own rates, because pooled counts give long projects more weight.
 Levelled mode, share of driving activities caught:
@@ -216,16 +220,16 @@ Levelled mode, share of driving activities caught:
 | IT | 19 | 8 | 23 / 111 (20.7%) | 16.5% (50.0%) | 48.4% (50.0%) | 71.1% (50.0%) |
 | Engineering | 8 | 8 | 38 / 132 (28.8%) | 87.6% (75.2%) | 75.3% (45.2%) | 81.5% (49.7%) |
 | Other (education, events, mobility) | 7 | 4 | 17 / 217 (7.8%) | 77.0% (81.5%) | 77.8% (81.6%) | 94.1% (90.6%) |
-| SP below 0.25 (mostly parallel) | 32 | 18 | 61 / 263 (23.2%) | 48.5% (50.0%) | 45.4% (41.3%) | 54.4% (50.0%) |
-| SP 0.25 to 0.5 | 31 | 22 | 79 / 472 (16.7%) | 40.3% (51.7%) | 50.8% (46.9%) | 61.1% (60.0%) |
+| SP below 0.25 (mostly parallel) | 33 | 18 | 61 / 284 (21.5%) | 49.7% (50.0%) | 46.7% (46.7%) | 55.4% (50.0%) |
+| SP 0.25 to 0.5 | 30 | 22 | 79 / 451 (17.5%) | 39.9% (50.0%) | 50.6% (43.8%) | 60.9% (53.3%) |
 | SP 0.5 to 0.75 | 42 | 16 | 51 / 413 (12.3%) | 68.9% (100.0%) | 79.8% (100.0%) | 89.2% (100.0%) |
 | SP 0.75 or more (mostly serial) | 7 | 6 | 21 / 114 (18.4%) | 67.1% (72.9%) | 82.5% (68.4%) | 90.9% (100.0%) |
 
 Network shape holds up on both measures: in networks with SP from 0.5 to
 0.75 the median project had all of its driving work on the baseline list,
 against about half for SP below 0.5, and its path changed in 12.3% of steps
-against 23.2% for the most parallel band. In logic mode the same split is
-7.7% against 33.5% of steps. The top band has only 7 projects. The sector
+against 21.5% for the most parallel band. In logic mode the same split is
+7.7% against 31.0% of steps. The top band has only 7 projects. The sector
 split does not hold up: IT's low pooled 16.5% comes almost entirely from one
 project (C2016-08, 126 activities, 831 of IT's 1,259 driving activities to
 catch); the median IT project caught 50% with every list. Most IT projects
@@ -235,8 +239,8 @@ though, shape still matters (levelled mode):
 
 | Construction only | Projects | Path changes / steps | Critical at baseline | Critical now |
 |---|---|---|---|---|
-| SP below 0.25 | 12 | 39 / 143 (27.3%) | 53.2% (28.3%) | 53.3% (20.4%) |
-| SP 0.25 to 0.5 | 23 | 46 / 248 (18.5%) | 37.8% (31.8%) | 41.8% (48.5%) |
+| SP below 0.25 | 13 | 39 / 164 (23.8%) | 54.8% (28.3%) | 55.0% (28.3%) |
+| SP 0.25 to 0.5 | 22 | 46 / 227 (20.3%) | 37.1% (23.2%) | 41.2% (43.8%) |
 | SP 0.5 to 0.75 | 37 | 30 / 325 (9.2%) | 69.8% (100.0%) | 81.1% (100.0%) |
 | SP 0.75 or more | 6 | 19 / 86 (22.1%) | 53.5% (71.3%) | 78.4% (63.9%) |
 
@@ -391,6 +395,11 @@ npm run screenshot    # docs/screenshot.png, docs/whatif.png and docs/status-rep
 - **One calendar per project**, as in the files. Lags in weeks are read as
   working days per week times hours per day; the files do not say which
   convention the tool used.
+- **A workbook without links is scheduled as given.** C2019-03 has 17
+  activities and no links, so every activity starts at the project start and
+  the "critical path" is the longest single activity. It stays in the study
+  (it is what the file says) and is the one project whose computed SP of 0
+  differs from the authors' 0.37.
 - **The 112 studied projects are those in the collection that were tracked to
   completion.** The study says what happened in this collection, not in
   projects in general.
