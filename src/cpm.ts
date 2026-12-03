@@ -68,6 +68,10 @@ export class ScheduleError extends Error {
 }
 
 const EPS = 1e-6;
+const ACTUAL: StartDriver = { kind: 'actual' };
+const STATUS_DATE: StartDriver = { kind: 'statusDate' };
+const EARLIEST: StartDriver = { kind: 'earliest' };
+const PROJECT_START: StartDriver = { kind: 'projectStart' };
 
 /** Missing predecessors, duplicate IDs, self links and cycles, each by name. */
 export function validateNetwork(acts: CpmActivity[], links: Link[]): string[] {
@@ -195,18 +199,18 @@ export function schedule(acts: CpmActivity[], links: Link[], opts: CpmOptions = 
     if (f) {
       es.set(id, f.es);
       ef.set(id, f.ef);
-      drivenBy.set(id, { kind: 'actual' });
+      drivenBy.set(id, ACTUAL);
       continue;
     }
     const d = dur.get(id)!;
     let t = start;
-    let by: StartDriver = { kind: 'projectStart' };
+    let by = PROJECT_START;
     const bound = (time: number, why: StartDriver) => {
       if (time > t - EPS) [t, by] = [Math.max(t, time), why];
     };
-    if (opts.notBefore !== undefined) bound(opts.notBefore, { kind: 'statusDate' });
+    if (opts.notBefore !== undefined) bound(opts.notBefore, STATUS_DATE);
     const nel = opts.earliest?.get(id);
-    if (nel !== undefined) bound(nel, { kind: 'earliest' });
+    if (nel !== undefined) bound(nel, EARLIEST);
     // among links that tie, the predecessor that finishes latest drives
     let drivingEf = -Infinity;
     for (const l of preds.get(id)!) {

@@ -1,6 +1,7 @@
 # Roadmap
 
-What is done in this first session and what comes next, in order.
+What is done and what comes next, in order. Corrected as the work showed what
+mattered.
 
 ## Done
 
@@ -8,17 +9,21 @@ What is done in this first session and what comes next, in order.
 - Working-hour calendar, CPM with FS/SS/FF/SF links and lags, total and free float, cycle and missing-predecessor detection.
 - Status-period replay in "levelled" and "logic" modes, slippage report, agreement check against stored dates.
 - Watch-list rule study over 112 completed projects, with a low-float threshold sweep.
-- SQLite tables and six named KPI queries (plus Gantt and slippage-table queries) run by sql.js at build time and in the browser.
+- SQLite tables and named KPI queries run by sql.js at build time and in the browser.
 - Static page with Gantt, period slider, KPI tiles with editable SQL, slippage table and study summary.
-- Tests with hand-checked values, benchmark, CI.
+- "Why the forecast finish is ...": the forward pass records what set each start; the page lists the driving path with a reason per step.
+- Clear messages for an unknown project or period in the URL and for empty, failing or multi-statement SQL; user SQL is rolled back.
+- CSV export of the slippage table, driving path, query results and per-project study table.
+- One-page printable status report (A4).
+- Headless-Chrome test of the built page in CI: tiles and SQL panel against Node, CSV, messages, print view.
+- Study split by whether the path ever moved; per-project table with a filter.
+- As-built trace sensitivity: the study rerun with the trace stopping at long gaps.
 
 ## Next sessions
 
-1. **One-page status report to print.** A print view per status date: finish slip, KPI tiles, the top five slipping activities and path changes, laid out for A4. The design asks for it; only a print stylesheet exists now.
-2. **Browser test of the SQL panel.** A headless-browser test that runs every KPI query in the page and compares with the Node results, so "same answer in build and browser" is checked in the real browser too (now it is checked by exporting and reopening the database in Node with the same sql.js build).
-3. **GitHub Pages deployment** from CI (`dist/` is already a static site with relative paths).
-4. **Per-project rule-study table in the page**, with a filter for projects where the path moved at least once, and the per-project catch rates from `study.json`.
-5. **Network view.** An SVG activity-on-node drawing of the current critical path for small projects, next to the Gantt.
-6. **Mismatch list.** Show the agreement check per project in the page (stored start later or earlier than logic, by activity), not only the totals.
-7. **Sector breakdown.** Join the DSLIB analysis sheet (sector, size) to report the rule study by sector, with counts so small groups are not over-read.
-8. **Sensitivity of the as-built trace.** Compare "last-releasing predecessor" with a variant that stops at gaps longer than a set number of days, and report how much the catch rates change.
+1. **Mismatch list in the page.** Show the agreement check per project (stored start later or earlier than logic, by activity), not only the totals in the README.
+2. **Your own status update.** Let a person change an activity's remaining duration or actual start at a status date and see the replay, the "why" rows and the slip change in the page (the replay already runs in the browser bundle's dependencies; it needs the project model in the page, not only the SQLite file).
+3. **Sector breakdown.** Join the DSLIB analysis sheet (sector, size) to report the rule study by sector, with counts so small groups are not over-read.
+4. **Network view.** An SVG activity-on-node drawing of the current driving path and its neighbours for small projects, next to the Gantt.
+5. **A lead indicator for "the path is about to move".** The split shows the baseline list is fine until the path moves; test whether float erosion on non-critical work in the previous period predicts a path change, and how early.
+6. **GitHub Pages deployment** from CI (`dist/` is already a static site with relative paths), once the data terms are confirmed for hosting the extract.

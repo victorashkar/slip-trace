@@ -2,14 +2,17 @@
 
 Critical path scheduling, status-period replay, a slippage report and SQL KPIs
 on real tracked projects from the public DSLIB project database, shown in a
-static web page.
+static web page that explains why the forecast finish is where it is and
+prints a one-page status report.
 
 ![The web page at the status date where the critical path changes on project C2013-03](docs/screenshot.png)
 
 *The Brussels Finance Tower project (DSLIB C2013-03) at its 7th status date:
 activity 753 was not critical in the baseline, starts late, takes over the
 critical path and moves the forecast finish 15 working days. Grey bars are
-the baseline, red bars are critical, the dashed line is the status date.*
+the baseline, red bars are critical, the dashed line is the status date.
+Below the Gantt, "Why the forecast finish is 2007-11-20" gives the reason in
+one row: 753 had not started by the status date.*
 
 ## Problem
 
@@ -55,6 +58,10 @@ The data is public research data; nothing here is any employer's work or data.
 - **Slippage.** Start and finish variance, float used, critical-path entries and
   exits since the previous status date, and the activities on the driving path
   whose finish moved.
+- **Why the finish is there.** The forward pass records what set each early
+  start: an actual date, a named link (with its type and lag), a "not earlier
+  than" planned start, or the status date. The page walks the driving path back
+  from the finish and prints that reason for each step.
 - **KPIs in SQL.** The replayed projects are loaded into SQLite (sql.js). Each
   KPI is a named file in [sql/](sql/); the web page runs the same files in the
   browser.
@@ -62,7 +69,9 @@ The data is public research data; nothing here is any employer's work or data.
   traced back from the last activity through the predecessor that released each
   activity last. At every earlier status date, three watch lists (critical at
   baseline, critical now, float at or below 5 working days now) are scored
-  against the part of that path still unfinished.
+  against the part of that path still unfinished. The study is repeated with
+  the trace stopping at long waiting gaps, and split by whether the path ever
+  moved, to see when the simple rule is enough.
 
 The calculations are worked by hand on a small example in
 [docs/HOW_IT_WORKS.md](docs/HOW_IT_WORKS.md).
@@ -84,7 +93,7 @@ flowchart LR
   W --> J[data/derived/study.json]
   I --> E[data/extract/projects.json<br/>6 real projects, committed]
   E --> B[build-site.ts] --> D
-  D --> UI[web/: Gantt, period slider,<br/>KPI tiles, editable SQL,<br/>slippage table]
+  D --> UI[web/: Gantt, period slider,<br/>KPI tiles, editable SQL,<br/>why panel, slippage table,<br/>CSV export, print report]
   J --> UI
 ```
 
@@ -93,15 +102,17 @@ flowchart LR
 | `src/calendar.ts` | dates to working-hour offsets and back |
 | `src/durations.ts` | read `22d 4h`, `7SS+2d`, `3FS-1w 2d` |
 | `src/ingest.ts` | read one DSLIB workbook into a typed project |
-| `src/cpm.ts` | forward/backward pass, float, cycle check, driving path |
+| `src/cpm.ts` | forward/backward pass, float, what set each start, cycle check, driving path |
+| `src/explain.ts` | the driving path at a status date, with the reason for each step |
 | `src/replay.ts` | baseline and status-date schedules |
 | `src/slippage.ts` | per-period slippage report |
 | `src/agreement.ts` | compare computed dates with the stored ones |
 | `src/rulestudy.ts` | as-built path and watch-list scoring |
-| `src/db.ts`, `sql/*.sql`, `src/kpi.ts` | SQLite tables and named KPI queries |
+| `src/db.ts`, `sql/*.sql`, `src/kpi.ts` | SQLite tables, named KPI queries, SQL typed by a person (rolled back) |
+| `src/csv.ts` | rows to CSV for the export buttons |
 | `src/pipeline.ts` | one project through all steps, with the reason when a step cannot run |
 | `scripts/study.ts` | the measurement over all workbooks |
-| `web/` | the static page (TypeScript, Vite, SVG drawn by hand) |
+| `web/` | the static page: `main.ts` wiring, `gantt.ts` SVG, `selection.ts` URL checks, `report.ts` print view, `study.ts` study tables |
 
 ## Results
 
@@ -144,6 +155,36 @@ unfinished work, threshold 5 working days, levelled mode:
 In logic mode the same three lists catch 76.9%, 79.7% and 83.8%, with 33.8%,
 34.4% and 43.2% of each list not driving.
 
+**When is the baseline list enough?** The same counts split by whether the
+critical path changed between two status dates of the project (levelled mode):
+
+| Watch list | Path moved at least once (62 projects): caught / not driving | Path never moved (50 projects): caught / not driving |
+|---|---|---|
+| Critical at baseline | 47.1% / 34.5% | 81.0% / 16.0% |
+| Critical at the status date | 59.8% / 32.2% | 82.5% / 15.7% |
+| Float at or below 5 working days | 70.8% / 38.1% | 87.9% / 23.0% |
+
+Where the path never moved, recalculating adds 1.5 points; where it moved, it
+adds 12.7. The page marks each status date where the path changed, so a
+coordinator can tell which case they are in while the project runs.
+
+**Does it depend on how the as-built path is traced?** By default a waiting
+gap before an activity's actual start is charged to the predecessor that
+released it last. If gaps longer than a limit are read as hold-ups from
+outside the network, the trace stops there (levelled mode):
+
+| Trace stops at gaps over | Mean path length | Baseline critical: caught / not driving | Critical now | Float <= 5 d |
+|---|---|---|---|---|
+| never (default) | 13.6 | 55.4% / 28.9% | 65.3% / 27.8% | 74.9% / 34.4% |
+| 20 working days | 9.5 | 67.1% / 36.0% | 75.4% / 38.0% | 86.6% / 43.6% |
+| 10 working days | 8.5 | 71.4% / 38.0% | 79.6% / 40.5% | 90.0% / 46.7% |
+| 5 working days | 8.3 | 71.3% / 39.2% | 80.0% / 41.2% | 90.2% / 47.5% |
+| 0 working days | 6 | 80.5% / 49.0% | 84.8% / 53.8% | 90.7% / 60.8% |
+
+The order of the three lists is the same at every limit. The lead of the
+recalculated path over the baseline path is 8.2 to 9.9 points down to a 5-day
+limit and 4.3 points when every gap stops the trace.
+
 Widening the low-float threshold trades catches for noise (levelled mode):
 
 | Float threshold | 0 d | 2 d | 5 d | 10 d | 20 d |
@@ -164,43 +205,64 @@ Other findings:
   slightly smaller share of noise. A low-float list caught more again but a
   third of it was noise. On individual projects the baseline list was still
   as good as or better than the others in 72 of 112 cases, so the simple rule is
-  often enough; it fails on the projects where the path moves.
+  often enough; it fails on the projects where the path moves, and the split
+  above shows that this is where nearly all of the difference comes from.
 
 **Timing** (`npm run bench`, Node 24.20.0 on an Apple-silicon Mac, on the
 committed 6-project extract: 240 activities, 129 status periods):
 
 | Step | Median |
 |---|---|
-| Baseline CPM, all 6 projects | 0.38 ms |
-| Replay of all 129 status periods | 4.37 ms (34 us per period) |
-| Full pipeline, all 6 projects | 6.31 ms |
-| Load into SQLite (sql.js) | 43.9 ms, 942,080 bytes |
-| One KPI query (6 KPI files) | 0.031 to 0.108 ms |
-| Slippage table query | 0.894 ms |
-| CPM on a synthetic random network of 100,000 activities and 185,679 links | 267.6 ms |
+| Baseline CPM, all 6 projects | 0.45 ms |
+| Replay of all 129 status periods | 4.79 ms (37 us per period) |
+| Full pipeline, all 6 projects | 7.01 ms |
+| Load into SQLite (sql.js) | 52.2 ms, 1,032,192 bytes |
+| One KPI query (6 KPI files) | 0.032 to 0.110 ms |
+| Slippage table query | 0.842 ms |
+| CPM on a synthetic random network of 100,000 activities and 185,679 links | 302.0 ms |
 
-The whole study over 231 workbooks took 8.1 s, 7.7 s of it reading Excel.
+The whole study over 231 workbooks took about 8.5 s, 8 s of it reading Excel.
 
 ## How to run
 
-Needs Node 20 or later.
+Needs Node 20 or later. The page, from a fresh clone:
 
 ```bash
 npm ci
-npm test              # 262 tests, offline: hand-checked fixtures + committed real extract
-npm run bench         # timing on the committed extract
-npm run dev           # build the site data and open the page with Vite
+npm run dev           # builds the page data from the committed extract and opens the page
+```
+
+What you can do on the page:
+
+- pick a project and drag the status-period slider; the Gantt, KPI tiles,
+  "why the forecast finish is ..." rows and the slippage table follow;
+- click a KPI tile, or "Show SQL", to read the query behind a number; edit it
+  and press Run (`:code` and `:period` are filled in from the controls). An
+  empty box, a SQLite error or a second statement gets a plain message, and
+  anything that writes is rolled back, so the page data cannot be changed;
+- export the slippage table, the driving path, a query result or the
+  per-project study table as CSV;
+- "Print status report" prints one A4 page for the selected status date
+  (below);
+- open a view directly with `?project=C2013-03&period=7`; an unknown project
+  or period is named in a notice and the nearest valid view is shown.
+
+![The printed one-page status report for C2013-03 at its 7th status date](docs/status-report.png)
+
+Other commands:
+
+```bash
+npm test              # 293 tests, offline: hand-checked fixtures + committed real extract
 npm run build         # static site in dist/
+npm run test:ui       # after build: drives the built page in headless Chrome (set CHROME_PATH if needed)
+npm run bench         # timing on the committed extract
 
 # full study on all projects (downloads 137 MB into data/raw/)
 npm run fetch
 npm run study         # rewrites data/derived/study.json and data/extract/projects.json
 
-npm run screenshot    # docs/screenshot.png with headless Chrome (set CHROME_PATH)
+npm run screenshot    # docs/screenshot.png and docs/status-report.png with headless Chrome
 ```
-
-The page takes `?project=C2013-03&period=7` in the URL. Click a KPI tile to see
-and edit its SQL; `:code` and `:period` are filled in from the controls.
 
 ## Limitations
 
@@ -213,7 +275,16 @@ and edit its SQL; `:code` and `:period` are filled in from the controls.
 - **As-built path.** Gaps between a predecessor's finish and a successor's
   actual start are charged to the predecessor that released it last. A start
   held up by something outside the network (a permit, a crew) is not
-  recognised as such.
+  recognised as such; the gap-limit table above shows how much that choice
+  moves the numbers, but the data cannot say which reading is right.
+- **The "why" rows name one reason per activity.** When two constraints give
+  the same start, a link is named before a planned date or the status date, and
+  of two links the one from the later-finishing predecessor. Work already
+  started is explained only as "actual dates".
+- **The page holds six projects.** The study covers 112, but the page loads the
+  six-project extract (to keep the download small and the data terms simple);
+  other projects need `npm run fetch` and a change to the extract list.
+  It is a viewer: you cannot enter your own project or status update in it.
 - **One calendar per project**, as in the files. Lags in weeks are read as
   working days per week times hours per day; the files do not say which
   convention the tool used.

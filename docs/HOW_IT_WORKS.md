@@ -248,3 +248,31 @@ in the build step and in the browser.
 
 In the real files PV, EV and actual cost are taken as recorded for each
 activity at each status date; the SQL only adds them up.
+
+## 12. The printed status report
+
+"Print status report" turns the selected status date into one A4 page for a
+weekly meeting. Its first paragraph is built from the numbers above, in this
+order: the forecast finish and how far it is from the baseline finish; how
+much that changed since the previous status date; which activities joined or
+left the critical path; and the reason the driving path starts where it does.
+For the example at day 12 it reads:
+
+> Forecast finish 2011-09-01, 2 working days later than the baseline finish
+> 2011-08-30; +2 working days since the last status date. Critical path: F
+> joined; G left. The driving path now starts at F (Activity F): Not started by
+> the status date 2011-08-23, so it can start no earlier than 2011-08-24.
+
+Below it are the KPI tiles, the "why" rows, and the five unfinished activities
+furthest behind their baseline finish (at day 12: F 7 days, H 2 days; G is on
+time, so it is not listed). This exact text is checked in `test/report.test.ts`.
+
+## 13. Typing your own SQL
+
+The SQL box runs one statement against the same SQLite data as the tiles.
+`:code` and `:period` are replaced by the selected project and status date. If
+the box is empty, the statement has an error, or there is a second statement
+after a semicolon, the page says so instead of showing an empty table. Every
+query runs inside a savepoint that is rolled back afterwards, so even a
+`DELETE` cannot change what the rest of the page shows. Every table has a CSV
+button; the file opens in a spreadsheet.
