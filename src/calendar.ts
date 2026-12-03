@@ -62,7 +62,8 @@ export class WorkCalendar {
     this.extendTo(i);
     let h = this.cum[i];
     if (this.isWorkDay(day)) {
-      const t = Math.max(0, (serial - day) * 24);
+      // times in the files are whole minutes; snapping removes float noise in the serials
+      const t = Math.max(0, Math.round((serial - day) * 1440) / 60);
       for (const s of this.slots) h += Math.min(1, Math.max(0, t - s));
     }
     return round6(h);

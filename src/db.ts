@@ -16,10 +16,10 @@ export function insertProject(db: Database, model: ProjectModel, states: PeriodS
     [p.code, p.name, model.mode, model.hoursPerDay, p.start, model.startH, p.baselineFinish, baseline.finish],
   ]);
   run(
-    'INSERT INTO activity VALUES (?,?,?,?,?,?,?,?,?,?,?,?)',
+    'INSERT INTO activity VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
     p.activities.map((a) => {
       const b = baseline.byId.get(a.id)!;
-      return [p.code, a.id, a.name, a.wbs, a.durationH, a.cost, cal.toOffset(a.baselineStart), cal.toOffset(a.baselineFinish), b.es, b.ef, b.totalFloat, b.critical ? 1 : 0];
+      return [p.code, a.id, a.name, a.wbs, a.durationH, a.cost, a.baselineStart, a.baselineFinish, cal.toOffset(a.baselineStart), cal.toOffset(a.baselineFinish), b.es, b.ef, b.totalFloat, b.critical ? 1 : 0];
     }),
   );
   run('INSERT INTO link VALUES (?,?,?,?,?)', p.links.map((l) => [p.code, l.pred, l.succ, l.type, l.lagH]));
@@ -28,8 +28,13 @@ export function insertProject(db: Database, model: ProjectModel, states: PeriodS
     run('INSERT INTO period VALUES (?,?,?,?,?,?,?,?,?)', [
       [p.code, st.period.index, st.period.name, st.period.statusDate, st.statusH, st.schedule.finish, rep.finishDate, rep.slipDays, rep.criticalChanged ? 1 : 0],
     ]);
+    run('INSERT INTO period_change VALUES (?,?,?,?)', [
+      ...rep.entered.map((id) => [p.code, st.period.index, id, 'entered']),
+      ...rep.left.map((id) => [p.code, st.period.index, id, 'left']),
+      ...rep.drivers.map((id) => [p.code, st.period.index, id, 'driver']),
+    ]);
     run(
-      'INSERT INTO activity_period VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
+      'INSERT INTO activity_period VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
       p.activities.map((a) => {
         const s = st.status.get(a.id);
         const x = st.schedule.byId.get(a.id)!;
@@ -49,6 +54,8 @@ export function insertProject(db: Database, model: ProjectModel, states: PeriodS
           s?.ac ?? 0,
           x.es,
           x.ef,
+          cal.toSerial(x.es, 'start'),
+          cal.toSerial(x.ef, x.ef > x.es ? 'finish' : 'start'),
           unfinished ? x.totalFloat : 0,
           st.critical.has(a.id) ? 1 : 0,
         ];

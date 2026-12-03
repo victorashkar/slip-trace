@@ -72,12 +72,12 @@ describe('milestone hit rate', () => {
     const m = await openDatabase(db.export());
     // M due at start+40h, finished 8h late; N due at start+56h, finished on time; Q due after the status date.
     const start = (query(m, 'SELECT start_h FROM project')[0].start_h as number) ?? 0;
-    m.run(`INSERT INTO activity VALUES ('${code}','M','M','1.M',0,0,${start + 40},${start + 40},0,0,0,0),
-      ('${code}','N','N','1.N',0,0,${start + 56},${start + 56},0,0,0,0),
-      ('${code}','Q','Q','1.Q',0,0,${start + 200},${start + 200},0,0,0,0)`);
-    m.run(`INSERT INTO activity_period VALUES ('${code}',2,'M','Finished',${start + 48},${start + 48},0,1,0,0,0,0,0,0,0),
-      ('${code}',2,'N','Finished',${start + 56},${start + 56},0,1,0,0,0,0,0,0,0),
-      ('${code}',2,'Q','Not Started',NULL,NULL,0,0,0,0,0,0,0,0,0)`);
+    m.run(`INSERT INTO activity VALUES ('${code}','M','M','1.M',0,0,0,0,${start + 40},${start + 40},0,0,0,0),
+      ('${code}','N','N','1.N',0,0,0,0,${start + 56},${start + 56},0,0,0,0),
+      ('${code}','Q','Q','1.Q',0,0,0,0,${start + 200},${start + 200},0,0,0,0)`);
+    m.run(`INSERT INTO activity_period VALUES ('${code}',2,'M','Finished',${start + 48},${start + 48},0,1,0,0,0,0,0,0,0,0,0),
+      ('${code}',2,'N','Finished',${start + 56},${start + 56},0,1,0,0,0,0,0,0,0,0,0),
+      ('${code}',2,'Q','Not Started',NULL,NULL,0,0,0,0,0,0,0,0,0,0,0)`);
     expect(query(m, readSql('milestone_hit_rate.sql'), { code, period: 2 })).toEqual([{ milestones_due: 2, hit: 1, hit_rate: 0.5 }]);
     expect(query(m, readSql('milestone_hit_rate.sql'), { code, period: 1 })).toEqual([{ milestones_due: 0, hit: 0, hit_rate: null }]);
   });

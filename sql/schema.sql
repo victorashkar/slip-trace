@@ -20,6 +20,8 @@ CREATE TABLE activity (
   wbs TEXT,
   duration_h REAL NOT NULL,
   cost REAL NOT NULL,
+  bl_start_date REAL NOT NULL,     -- stored baseline start (serial)
+  bl_finish_date REAL NOT NULL,
   bl_start_h REAL NOT NULL,        -- stored baseline start
   bl_finish_h REAL NOT NULL,       -- stored baseline finish
   bl_es_h REAL NOT NULL,           -- computed baseline early start
@@ -64,7 +66,19 @@ CREATE TABLE activity_period (
   ac REAL NOT NULL,
   es_h REAL NOT NULL,              -- replayed start (actual or forecast)
   ef_h REAL NOT NULL,              -- replayed finish (actual or forecast)
+  start_date REAL NOT NULL,        -- es_h and ef_h as serials, for drawing
+  finish_date REAL NOT NULL,
   float_h REAL NOT NULL,           -- 0 for finished work
   critical INTEGER NOT NULL,
   PRIMARY KEY (code, period_no, id)
+);
+
+-- Critical-path changes per period: 'entered' / 'left' the critical set since
+-- the previous status date, or 'driver' = on the driving path and later than
+-- at the previous status date (it moved the finish).
+CREATE TABLE period_change (
+  code TEXT NOT NULL,
+  period_no INTEGER NOT NULL,
+  id TEXT NOT NULL,
+  change TEXT NOT NULL CHECK (change IN ('entered', 'left', 'driver'))
 );

@@ -7,11 +7,18 @@
   "scripts": {
     "test": "vitest run",
     "typecheck": "tsc -p tsconfig.json",
-    "fetch": "tsx scripts/fetch.ts"
+    "fetch": "tsx scripts/fetch.ts",
+    "study": "tsx scripts/study.ts",
+    "build:data": "tsx scripts/build-site.ts",
+    "dev": "npm run build:data && vite",
+    "build": "npm run build:data && vite build",
+    "preview": "vite preview",
+    "screenshot": "tsx scripts/screenshot.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
     "@types/sql.js": "^1.16.1",
+    "playwright-core": "^1.65.2",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
     "vite": "^8.4.1",

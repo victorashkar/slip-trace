@@ -1,0 +1,9401 @@
+{
+ "generatedBy": "npm run study",
+ "source": "https://github.com/MarioVanhoucke/DSLIB-Dynamic-Scheduling-Empirical-Project-Library/releases/tag/DSLIB_v3.4",
+ "sha256": "19f87632c589f5d49f72b5f071992efc6379df2beb35f1efd3a60ac1381dc277",
+ "retrieved": "2026-12-03",
+ "thresholdDays": 5,
+ "inventory": {
+  "files": 231,
+  "read": 189,
+  "readFailures": [
+   {
+    "code": "C2023-01",
+    "reason": "project row has no baseline dates"
+   },
+   {
+    "code": "C2023-04",
+    "reason": "project row has no baseline dates"
+   },
+   {
+    "code": "C2023-05",
+    "reason": "project row has no baseline dates"
+   },
+   {
+    "code": "C2023-06",
+    "reason": "project row has no baseline dates"
+   },
+   {
+    "code": "C2023-07",
+    "reason": "project row has no baseline dates"
+   },
+   {
+    "code": "C2023-08",
+    "reason": "project row has no baseline dates"
+   },
+   {
+    "code": "C2023-09",
+    "reason": "no activities"
+   },
+   {
+    "code": "C2023-11",
+    "reason": "project row has no baseline dates"
+   },
+   {
+    "code": "C2023-12",
+    "reason": "project row has no baseline dates"
+   },
+   {
+    "code": "C2023-13",
+    "reason": "project row has no baseline dates"
+   },
+   {
+    "code": "C2024-01",
+    "reason": "project row has no baseline dates"
+   },
+   {
+    "code": "C2024-02",
+    "reason": "no Agenda sheet, so no working calendar"
+   },
+   {
+    "code": "C2024-03",
+    "reason": "no Agenda sheet, so no working calendar"
+   },
+   {
+    "code": "C2024-04",
+    "reason": "no Agenda sheet, so no working calendar"
+   },
+   {
+    "code": "C2025-01",
+    "reason": "project row has no baseline dates"
+   },
+   {
+    "code": "C2025-02",
+    "reason": "project row has no baseline dates"
+   },
+   {
+    "code": "C2025-03",
+    "reason": "project row has no baseline dates"
+   },
+   {
+    "code": "C2025-04",
+    "reason": "project row has no baseline dates"
+   },
+   {
+    "code": "C2025-05",
+    "reason": "project row has no baseline dates"
+   },
+   {
+    "code": "C2025-06",
+    "reason": "project row has no baseline dates"
+   },
+   {
+    "code": "C2025-07",
+    "reason": "no project row (ID 0) in Baseline Schedule"
+   },
+   {
+    "code": "C2025-08",
+    "reason": "no project row (ID 0) in Baseline Schedule"
+   },
+   {
+    "code": "C2025-09",
+    "reason": "project row has no baseline dates"
+   },
+   {
+    "code": "C2025-10",
+    "reason": "project row has no baseline dates"
+   },
+   {
+    "code": "C2025-11",
+    "reason": "project row has no baseline dates"
+   },
+   {
+    "code": "C2025-12",
+    "reason": "project row has no baseline dates"
+   },
+   {
+    "code": "C2025-13",
+    "reason": "project row has no baseline dates"
+   },
+   {
+    "code": "C2025-14",
+    "reason": "project row has no baseline dates"
+   },
+   {
+    "code": "C2025-15",
+    "reason": "project row has no baseline dates"
+   },
+   {
+    "code": "C2025-16",
+    "reason": "project row has no baseline dates"
+   },
+   {
+    "code": "C2025-17",
+    "reason": "project row has no baseline dates"
+   },
+   {
+    "code": "C2025-18",
+    "reason": "no project row (ID 0) in Baseline Schedule"
+   },
+   {
+    "code": "C2025-19",
+    "reason": "no project row (ID 0) in Baseline Schedule"
+   },
+   {
+    "code": "C2025-20",
+    "reason": "project row has no baseline dates"
+   },
+   {
+    "code": "C2025-21",
+    "reason": "project row has no baseline dates"
+   },
+   {
+    "code": "C2025-22",
+    "reason": "project row has no baseline dates"
+   },
+   {
+    "code": "C2025-23",
+    "reason": "project row has no baseline dates"
+   },
+   {
+    "code": "C2025-24",
+    "reason": "project row has no baseline dates"
+   },
+   {
+    "code": "C2025-25",
+    "reason": "project row has no baseline dates"
+   },
+   {
+    "code": "C2025-26",
+    "reason": "project row has no baseline dates"
+   },
+   {
+    "code": "C2025-27",
+    "reason": "project row has no baseline dates"
+   },
+   {
+    "code": "C2025-28",
+    "reason": "project row has no baseline dates"
+   }
+  ],
+  "activitiesRead": 17488,
+  "rejectedRows": {
+   "Started but no actual start": 1
+  }
+ },
+ "agreement": {
+  "activities": 17488,
+  "durationMatches": 17488,
+  "logic": {
+   "matches logic": 11471,
+   "later than logic (levelling or manual date)": 5965,
+   "earlier than logic (link not respected)": 52
+  },
+  "earlyStartMatchesLogicMode": 3124
+ },
+ "levelled": {
+  "scheduled": 189,
+  "networkFailures": [],
+  "notStudied": {
+   "no tracking periods": 72,
+   "last tracking period still has unfinished activities": 5
+  },
+  "studied": 112,
+  "activitiesStudied": 6107,
+  "periodsCompared": 1262,
+  "pathChangePeriods": 212,
+  "finalSlipDays": {
+   "median": 10,
+   "min": -135,
+   "max": 322,
+   "late": 67,
+   "early": 25
+  },
+  "pooled": {
+   "baselineCritical": {
+    "flagged": 7463,
+    "caught": 5303,
+    "truth": 9580,
+    "catchRate": 0.554,
+    "falseAlarmRate": 0.289
+   },
+   "currentCritical": {
+    "flagged": 8669,
+    "caught": 6257,
+    "truth": 9580,
+    "catchRate": 0.653,
+    "falseAlarmRate": 0.278
+   },
+   "lowFloat": {
+    "flagged": 10942,
+    "caught": 7179,
+    "truth": 9580,
+    "catchRate": 0.749,
+    "falseAlarmRate": 0.344
+   }
+  },
+  "bestOrTiedBestCatchRate": {
+   "baselineCritical": 72,
+   "currentCritical": 62,
+   "lowFloat": 99
+  },
+  "lowFloatThresholdSensitivity": [
+   {
+    "days": 0,
+    "flagged": 8669,
+    "caught": 6257,
+    "truth": 9580,
+    "catchRate": 0.653,
+    "falseAlarmRate": 0.278
+   },
+   {
+    "days": 2,
+    "flagged": 9689,
+    "caught": 6756,
+    "truth": 9580,
+    "catchRate": 0.705,
+    "falseAlarmRate": 0.303
+   },
+   {
+    "days": 5,
+    "flagged": 10942,
+    "caught": 7179,
+    "truth": 9580,
+    "catchRate": 0.749,
+    "falseAlarmRate": 0.344
+   },
+   {
+    "days": 10,
+    "flagged": 13263,
+    "caught": 7619,
+    "truth": 9580,
+    "catchRate": 0.795,
+    "falseAlarmRate": 0.426
+   },
+   {
+    "days": 20,
+    "flagged": 15838,
+    "caught": 8019,
+    "truth": 9580,
+    "catchRate": 0.837,
+    "falseAlarmRate": 0.494
+   }
+  ],
+  "perProject": [
+   {
+    "code": "C2011-05",
+    "name": "Telecom System Agnes",
+    "activities": 21,
+    "periods": 5,
+    "pathChanges": 1,
+    "finalSlipDays": 10,
+    "slipByPeriod": [
+     0,
+     0,
+     2,
+     7,
+     10
+    ],
+    "asBuiltLength": 12,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 30,
+      "caught": 19,
+      "truth": 26
+     },
+     "currentCritical": {
+      "flagged": 31,
+      "caught": 22,
+      "truth": 26
+     },
+     "lowFloat": {
+      "flagged": 40,
+      "caught": 26,
+      "truth": 26
+     }
+    }
+   },
+   {
+    "code": "C2011-07",
+    "name": "Patient Transport System",
+    "activities": 49,
+    "periods": 23,
+    "pathChanges": 9,
+    "finalSlipDays": 55,
+    "slipByPeriod": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     5.5,
+     16,
+     36,
+     10,
+     28,
+     45,
+     46,
+     50,
+     53,
+     53,
+     53,
+     54.38,
+     55
+    ],
+    "asBuiltLength": 27,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 209,
+      "caught": 107,
+      "truth": 293
+     },
+     "currentCritical": {
+      "flagged": 311,
+      "caught": 180,
+      "truth": 293
+     },
+     "lowFloat": {
+      "flagged": 454,
+      "caught": 235,
+      "truth": 293
+     }
+    }
+   },
+   {
+    "code": "C2011-10",
+    "name": "Building a House",
+    "activities": 34,
+    "periods": 41,
+    "pathChanges": 1,
+    "finalSlipDays": 8.13,
+    "slipByPeriod": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     11.5,
+     11.5,
+     11.5,
+     11.5,
+     11.5,
+     11.5,
+     11.5,
+     11.5,
+     11.5,
+     11.5,
+     11.5,
+     11.5,
+     11.5,
+     11.5,
+     10.75,
+     10.75,
+     8.88,
+     8.88,
+     8.88,
+     5.88,
+     6.5,
+     6.5,
+     9.25,
+     9.25,
+     9.25,
+     9.25,
+     9.5,
+     9.13,
+     9.5,
+     12.63,
+     12.63,
+     12.63,
+     12.63,
+     8.13,
+     8.13
+    ],
+    "asBuiltLength": 16,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 156,
+      "caught": 79,
+      "truth": 409
+     },
+     "currentCritical": {
+      "flagged": 378,
+      "caught": 332,
+      "truth": 409
+     },
+     "lowFloat": {
+      "flagged": 476,
+      "caught": 362,
+      "truth": 409
+     }
+    }
+   },
+   {
+    "code": "C2011-12",
+    "name": "Claeys-Verhelst Premises",
+    "activities": 49,
+    "periods": 8,
+    "pathChanges": 2,
+    "finalSlipDays": 10.75,
+    "slipByPeriod": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     9.75,
+     10.75,
+     10.75
+    ],
+    "asBuiltLength": 8,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 39,
+      "caught": 29,
+      "truth": 45
+     },
+     "currentCritical": {
+      "flagged": 42,
+      "caught": 30,
+      "truth": 45
+     },
+     "lowFloat": {
+      "flagged": 77,
+      "caught": 40,
+      "truth": 45
+     }
+    }
+   },
+   {
+    "code": "C2012-13",
+    "name": "Pumping Station Jabbeke",
+    "activities": 74,
+    "periods": 28,
+    "pathChanges": 4,
+    "finalSlipDays": 15,
+    "slipByPeriod": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     3,
+     3,
+     8,
+     7,
+     9,
+     14,
+     17,
+     22,
+     15
+    ],
+    "asBuiltLength": 21,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 54,
+      "caught": 27,
+      "truth": 212
+     },
+     "currentCritical": {
+      "flagged": 77,
+      "caught": 44,
+      "truth": 212
+     },
+     "lowFloat": {
+      "flagged": 232,
+      "caught": 120,
+      "truth": 212
+     }
+    }
+   },
+   {
+    "code": "C2012-15",
+    "name": "The Master Project",
+    "activities": 134,
+    "periods": 7,
+    "pathChanges": 0,
+    "finalSlipDays": 0,
+    "slipByPeriod": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "asBuiltLength": 26,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 6,
+      "caught": 6,
+      "truth": 82
+     },
+     "currentCritical": {
+      "flagged": 6,
+      "caught": 6,
+      "truth": 82
+     },
+     "lowFloat": {
+      "flagged": 97,
+      "caught": 48,
+      "truth": 82
+     }
+    }
+   },
+   {
+    "code": "C2012-17",
+    "name": "Building a Dream",
+    "activities": 33,
+    "periods": 41,
+    "pathChanges": 1,
+    "finalSlipDays": 59.63,
+    "slipByPeriod": [
+     0,
+     0,
+     4.75,
+     4.75,
+     4.75,
+     6.13,
+     6.13,
+     10.88,
+     10.88,
+     15,
+     15,
+     15,
+     24,
+     24,
+     24,
+     24,
+     27.88,
+     27.88,
+     30.75,
+     33.63,
+     33.63,
+     33.63,
+     33.63,
+     33.63,
+     33.63,
+     36.38,
+     36.38,
+     36.38,
+     43.5,
+     43.5,
+     43.5,
+     46.88,
+     46.88,
+     54.25,
+     54.25,
+     54.25,
+     54.63,
+     56.25,
+     57.63,
+     59.38,
+     59.63
+    ],
+    "asBuiltLength": 20,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 452,
+      "caught": 408,
+      "truth": 468
+     },
+     "currentCritical": {
+      "flagged": 462,
+      "caught": 423,
+      "truth": 468
+     },
+     "lowFloat": {
+      "flagged": 612,
+      "caught": 468,
+      "truth": 468
+     }
+    }
+   },
+   {
+    "code": "C2013-01",
+    "name": "Wiedauwkaai Fenders",
+    "activities": 42,
+    "periods": 6,
+    "pathChanges": 3,
+    "finalSlipDays": 0,
+    "slipByPeriod": [
+     0,
+     22,
+     1,
+     0,
+     3,
+     0
+    ],
+    "asBuiltLength": 16,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 15,
+      "caught": 0,
+      "truth": 40
+     },
+     "currentCritical": {
+      "flagged": 8,
+      "caught": 0,
+      "truth": 40
+     },
+     "lowFloat": {
+      "flagged": 33,
+      "caught": 0,
+      "truth": 40
+     }
+    }
+   },
+   {
+    "code": "C2013-02",
+    "name": "Sewage Plant Hove",
+    "activities": 181,
+    "periods": 17,
+    "pathChanges": 4,
+    "finalSlipDays": 5,
+    "slipByPeriod": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     5,
+     5,
+     5,
+     5
+    ],
+    "asBuiltLength": 1,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 32,
+      "caught": 16,
+      "truth": 16
+     },
+     "currentCritical": {
+      "flagged": 23,
+      "caught": 16,
+      "truth": 16
+     },
+     "lowFloat": {
+      "flagged": 35,
+      "caught": 16,
+      "truth": 16
+     }
+    }
+   },
+   {
+    "code": "C2013-03",
+    "name": "Brussels Finance Tower",
+    "activities": 55,
+    "periods": 18,
+    "pathChanges": 8,
+    "finalSlipDays": 1,
+    "slipByPeriod": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     15,
+     30,
+     50,
+     67,
+     80,
+     101,
+     108,
+     128,
+     150,
+     151,
+     145,
+     1
+    ],
+    "asBuiltLength": 1,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 68,
+      "caught": 0,
+      "truth": 17
+     },
+     "currentCritical": {
+      "flagged": 29,
+      "caught": 0,
+      "truth": 17
+     },
+     "lowFloat": {
+      "flagged": 39,
+      "caught": 0,
+      "truth": 17
+     }
+    }
+   },
+   {
+    "code": "C2013-04",
+    "name": "Kitchen Tower Anderlecht",
+    "activities": 252,
+    "periods": 11,
+    "pathChanges": 1,
+    "finalSlipDays": 120,
+    "slipByPeriod": [
+     22,
+     164,
+     166,
+     166,
+     106,
+     104,
+     105,
+     102,
+     123,
+     121,
+     120
+    ],
+    "asBuiltLength": 114,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 30,
+      "caught": 10,
+      "truth": 520
+     },
+     "currentCritical": {
+      "flagged": 19,
+      "caught": 0,
+      "truth": 520
+     },
+     "lowFloat": {
+      "flagged": 20,
+      "caught": 0,
+      "truth": 520
+     }
+    }
+   },
+   {
+    "code": "C2013-05",
+    "name": "PET Packaging",
+    "activities": 28,
+    "periods": 31,
+    "pathChanges": 5,
+    "finalSlipDays": 152,
+    "slipByPeriod": [
+     0,
+     0,
+     43,
+     43,
+     43,
+     43,
+     43,
+     43,
+     43,
+     43,
+     43,
+     43,
+     67,
+     67,
+     67,
+     67,
+     67,
+     87,
+     109,
+     132,
+     152,
+     152,
+     154,
+     152,
+     152,
+     152,
+     152,
+     152,
+     152,
+     152,
+     152
+    ],
+    "asBuiltLength": 1,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 200,
+      "caught": 30,
+      "truth": 30
+     },
+     "currentCritical": {
+      "flagged": 84,
+      "caught": 14,
+      "truth": 30
+     },
+     "lowFloat": {
+      "flagged": 87,
+      "caught": 16,
+      "truth": 30
+     }
+    }
+   },
+   {
+    "code": "C2013-06",
+    "name": "Government Office Building",
+    "activities": 276,
+    "periods": 18,
+    "pathChanges": 6,
+    "finalSlipDays": -8,
+    "slipByPeriod": [
+     0,
+     0,
+     4,
+     4,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     -8
+    ],
+    "asBuiltLength": 1,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 95,
+      "caught": 0,
+      "truth": 17
+     },
+     "currentCritical": {
+      "flagged": 129,
+      "caught": 0,
+      "truth": 17
+     },
+     "lowFloat": {
+      "flagged": 173,
+      "caught": 0,
+      "truth": 17
+     }
+    }
+   },
+   {
+    "code": "C2013-07",
+    "name": "Family Residence",
+    "activities": 46,
+    "periods": 11,
+    "pathChanges": 0,
+    "finalSlipDays": 13,
+    "slipByPeriod": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     13,
+     13
+    ],
+    "asBuiltLength": 19,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 19,
+      "caught": 0,
+      "truth": 97
+     },
+     "currentCritical": {
+      "flagged": 19,
+      "caught": 0,
+      "truth": 97
+     },
+     "lowFloat": {
+      "flagged": 25,
+      "caught": 4,
+      "truth": 97
+     }
+    }
+   },
+   {
+    "code": "C2013-08",
+    "name": "Timber House",
+    "activities": 42,
+    "periods": 13,
+    "pathChanges": 1,
+    "finalSlipDays": 19,
+    "slipByPeriod": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     7,
+     7,
+     16,
+     16,
+     18,
+     19
+    ],
+    "asBuiltLength": 1,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 12,
+      "caught": 12,
+      "truth": 12
+     },
+     "currentCritical": {
+      "flagged": 31,
+      "caught": 7,
+      "truth": 12
+     },
+     "lowFloat": {
+      "flagged": 44,
+      "caught": 8,
+      "truth": 12
+     }
+    }
+   },
+   {
+    "code": "C2013-09",
+    "name": "Urban Development Project",
+    "activities": 71,
+    "periods": 10,
+    "pathChanges": 0,
+    "finalSlipDays": 69,
+    "slipByPeriod": [
+     0,
+     0,
+     0,
+     0,
+     10,
+     18,
+     18,
+     67,
+     67,
+     69
+    ],
+    "asBuiltLength": 23,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 108,
+      "caught": 63,
+      "truth": 106
+     },
+     "currentCritical": {
+      "flagged": 108,
+      "caught": 63,
+      "truth": 106
+     },
+     "lowFloat": {
+      "flagged": 152,
+      "caught": 78,
+      "truth": 106
+     }
+    }
+   },
+   {
+    "code": "C2013-10",
+    "name": "Town Square",
+    "activities": 197,
+    "periods": 30,
+    "pathChanges": 3,
+    "finalSlipDays": -1,
+    "slipByPeriod": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     7,
+     8,
+     8,
+     8,
+     8,
+     8,
+     8,
+     8,
+     8,
+     0,
+     0,
+     7,
+     15,
+     15,
+     15,
+     15,
+     14,
+     14,
+     -1
+    ],
+    "asBuiltLength": 1,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 89,
+      "caught": 0,
+      "truth": 29
+     },
+     "currentCritical": {
+      "flagged": 90,
+      "caught": 0,
+      "truth": 29
+     },
+     "lowFloat": {
+      "flagged": 125,
+      "caught": 3,
+      "truth": 29
+     }
+    }
+   },
+   {
+    "code": "C2013-11",
+    "name": "Recreation Complex",
+    "activities": 167,
+    "periods": 20,
+    "pathChanges": 6,
+    "finalSlipDays": -41,
+    "slipByPeriod": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     -10,
+     -10,
+     -10,
+     -10,
+     -10,
+     -10,
+     -41,
+     -41
+    ],
+    "asBuiltLength": 40,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 13,
+      "caught": 0,
+      "truth": 235
+     },
+     "currentCritical": {
+      "flagged": 63,
+      "caught": 6,
+      "truth": 235
+     },
+     "lowFloat": {
+      "flagged": 72,
+      "caught": 7,
+      "truth": 235
+     }
+    }
+   },
+   {
+    "code": "C2013-12",
+    "name": "Young Cattle Barn",
+    "activities": 29,
+    "periods": 5,
+    "pathChanges": 1,
+    "finalSlipDays": 73,
+    "slipByPeriod": [
+     8,
+     15,
+     56,
+     76,
+     73
+    ],
+    "asBuiltLength": 18,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 59,
+      "caught": 42,
+      "truth": 42
+     },
+     "currentCritical": {
+      "flagged": 41,
+      "caught": 40,
+      "truth": 42
+     },
+     "lowFloat": {
+      "flagged": 44,
+      "caught": 42,
+      "truth": 42
+     }
+    }
+   },
+   {
+    "code": "C2013-13",
+    "name": "Office Finishing Works (1)",
+    "activities": 11,
+    "periods": 9,
+    "pathChanges": 3,
+    "finalSlipDays": -19,
+    "slipByPeriod": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     25,
+     39,
+     -19
+    ],
+    "asBuiltLength": 2,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 8,
+      "caught": 0,
+      "truth": 15
+     },
+     "currentCritical": {
+      "flagged": 17,
+      "caught": 6,
+      "truth": 15
+     },
+     "lowFloat": {
+      "flagged": 18,
+      "caught": 6,
+      "truth": 15
+     }
+    }
+   },
+   {
+    "code": "C2013-14",
+    "name": "Office Finishing Works (2)",
+    "activities": 9,
+    "periods": 2,
+    "pathChanges": 0,
+    "finalSlipDays": 19,
+    "slipByPeriod": [
+     34,
+     19
+    ],
+    "asBuiltLength": 1,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 3,
+      "caught": 1,
+      "truth": 1
+     },
+     "currentCritical": {
+      "flagged": 2,
+      "caught": 1,
+      "truth": 1
+     },
+     "lowFloat": {
+      "flagged": 2,
+      "caught": 1,
+      "truth": 1
+     }
+    }
+   },
+   {
+    "code": "C2013-15",
+    "name": "Office Finishing Works (3)",
+    "activities": 17,
+    "periods": 6,
+    "pathChanges": 1,
+    "finalSlipDays": -56,
+    "slipByPeriod": [
+     2,
+     24,
+     -19,
+     -96,
+     -96,
+     -56
+    ],
+    "asBuiltLength": 1,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 3,
+      "caught": 0,
+      "truth": 0
+     },
+     "currentCritical": {
+      "flagged": 5,
+      "caught": 0,
+      "truth": 0
+     },
+     "lowFloat": {
+      "flagged": 5,
+      "caught": 0,
+      "truth": 0
+     }
+    }
+   },
+   {
+    "code": "C2013-16",
+    "name": "Office Finishing Works (4)",
+    "activities": 7,
+    "periods": 5,
+    "pathChanges": 1,
+    "finalSlipDays": -66,
+    "slipByPeriod": [
+     -83,
+     -82,
+     -79,
+     -85.87,
+     -66
+    ],
+    "asBuiltLength": 1,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 3,
+      "caught": 0,
+      "truth": 4
+     },
+     "currentCritical": {
+      "flagged": 13,
+      "caught": 1,
+      "truth": 4
+     },
+     "lowFloat": {
+      "flagged": 16,
+      "caught": 1,
+      "truth": 4
+     }
+    }
+   },
+   {
+    "code": "C2013-17",
+    "name": "Office Finishing Works (5)",
+    "activities": 23,
+    "periods": 5,
+    "pathChanges": 2,
+    "finalSlipDays": -31,
+    "slipByPeriod": [
+     34,
+     0,
+     0,
+     9,
+     -31
+    ],
+    "asBuiltLength": 8,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 7,
+      "caught": 0,
+      "truth": 16
+     },
+     "currentCritical": {
+      "flagged": 12,
+      "caught": 7,
+      "truth": 16
+     },
+     "lowFloat": {
+      "flagged": 13,
+      "caught": 8,
+      "truth": 16
+     }
+    }
+   },
+   {
+    "code": "C2014-01",
+    "name": "Mixed-use Building",
+    "activities": 53,
+    "periods": 24,
+    "pathChanges": 10,
+    "finalSlipDays": -26,
+    "slipByPeriod": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     6,
+     6,
+     6,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     15,
+     20,
+     40,
+     0,
+     0,
+     -26
+    ],
+    "asBuiltLength": 18,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 178,
+      "caught": 88,
+      "truth": 208
+     },
+     "currentCritical": {
+      "flagged": 227,
+      "caught": 104,
+      "truth": 208
+     },
+     "lowFloat": {
+      "flagged": 279,
+      "caught": 134,
+      "truth": 208
+     }
+    }
+   },
+   {
+    "code": "C2014-02",
+    "name": "Playing Cards",
+    "activities": 23,
+    "periods": 29,
+    "pathChanges": 2,
+    "finalSlipDays": 22,
+    "slipByPeriod": [
+     0,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     15,
+     15,
+     15,
+     15,
+     15,
+     15,
+     15,
+     15,
+     15,
+     20,
+     22,
+     22,
+     22,
+     22,
+     22,
+     22,
+     22,
+     22,
+     22,
+     22
+    ],
+    "asBuiltLength": 18,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 339,
+      "caught": 311,
+      "truth": 311
+     },
+     "currentCritical": {
+      "flagged": 324,
+      "caught": 288,
+      "truth": 311
+     },
+     "lowFloat": {
+      "flagged": 357,
+      "caught": 311,
+      "truth": 311
+     }
+    }
+   },
+   {
+    "code": "C2014-03",
+    "name": "Organizational Development",
+    "activities": 112,
+    "periods": 13,
+    "pathChanges": 4,
+    "finalSlipDays": 31.25,
+    "slipByPeriod": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     11.5,
+     46.38,
+     76.38,
+     76.38,
+     76.38,
+     31.25
+    ],
+    "asBuiltLength": 2,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 34,
+      "caught": 0,
+      "truth": 20
+     },
+     "currentCritical": {
+      "flagged": 74,
+      "caught": 6,
+      "truth": 20
+     },
+     "lowFloat": {
+      "flagged": 104,
+      "caught": 6,
+      "truth": 20
+     }
+    }
+   },
+   {
+    "code": "C2014-04",
+    "name": "Compressor Station Zelzate",
+    "activities": 24,
+    "periods": 36,
+    "pathChanges": 1,
+    "finalSlipDays": 322,
+    "slipByPeriod": [
+     0,
+     211.38,
+     25.25,
+     134,
+     45.63,
+     53.25,
+     76.38,
+     243,
+     108.63,
+     89.25,
+     87,
+     75.5,
+     103.38,
+     93.63,
+     53.75,
+     89,
+     74,
+     40,
+     52,
+     72,
+     58,
+     31,
+     58,
+     131,
+     132,
+     133,
+     134,
+     136,
+     157,
+     157,
+     180.63,
+     205.25,
+     217,
+     322,
+     372.63,
+     322
+    ],
+    "asBuiltLength": 24,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 95,
+      "caught": 95,
+      "truth": 374
+     },
+     "currentCritical": {
+      "flagged": 354,
+      "caught": 354,
+      "truth": 374
+     },
+     "lowFloat": {
+      "flagged": 374,
+      "caught": 374,
+      "truth": 374
+     }
+    }
+   },
+   {
+    "code": "C2014-05",
+    "name": "Apartment Building (1)",
+    "activities": 25,
+    "periods": 13,
+    "pathChanges": 1,
+    "finalSlipDays": 46,
+    "slipByPeriod": [
+     15,
+     20,
+     40,
+     40,
+     40,
+     40,
+     40,
+     35,
+     40,
+     40,
+     40,
+     45,
+     46
+    ],
+    "asBuiltLength": 15,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 120,
+      "caught": 100,
+      "truth": 100
+     },
+     "currentCritical": {
+      "flagged": 119,
+      "caught": 100,
+      "truth": 100
+     },
+     "lowFloat": {
+      "flagged": 152,
+      "caught": 100,
+      "truth": 100
+     }
+    }
+   },
+   {
+    "code": "C2014-06",
+    "name": "Apartment Building (2)",
+    "activities": 29,
+    "periods": 19,
+    "pathChanges": 1,
+    "finalSlipDays": 64,
+    "slipByPeriod": [
+     0,
+     5,
+     45,
+     45,
+     60,
+     60,
+     60,
+     55,
+     50,
+     58,
+     58,
+     57,
+     60,
+     60,
+     60,
+     63,
+     63,
+     63,
+     64
+    ],
+    "asBuiltLength": 17,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 184,
+      "caught": 155,
+      "truth": 155
+     },
+     "currentCritical": {
+      "flagged": 182,
+      "caught": 155,
+      "truth": 155
+     },
+     "lowFloat": {
+      "flagged": 219,
+      "caught": 155,
+      "truth": 155
+     }
+    }
+   },
+   {
+    "code": "C2014-07",
+    "name": "Apartment Building (3)",
+    "activities": 25,
+    "periods": 14,
+    "pathChanges": 2,
+    "finalSlipDays": 51,
+    "slipByPeriod": [
+     15,
+     25,
+     35,
+     35,
+     45,
+     30,
+     30,
+     35,
+     35,
+     35,
+     35,
+     45,
+     45,
+     51
+    ],
+    "asBuiltLength": 15,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 129,
+      "caught": 98,
+      "truth": 98
+     },
+     "currentCritical": {
+      "flagged": 127,
+      "caught": 98,
+      "truth": 98
+     },
+     "lowFloat": {
+      "flagged": 140,
+      "caught": 98,
+      "truth": 98
+     }
+    }
+   },
+   {
+    "code": "C2014-08",
+    "name": "Apartment Building (4)",
+    "activities": 39,
+    "periods": 13,
+    "pathChanges": 0,
+    "finalSlipDays": 42,
+    "slipByPeriod": [
+     0,
+     0,
+     5,
+     10,
+     5,
+     10,
+     15,
+     20,
+     25,
+     25,
+     35,
+     35,
+     42
+    ],
+    "asBuiltLength": 18,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 141,
+      "caught": 118,
+      "truth": 119
+     },
+     "currentCritical": {
+      "flagged": 141,
+      "caught": 118,
+      "truth": 119
+     },
+     "lowFloat": {
+      "flagged": 141,
+      "caught": 118,
+      "truth": 119
+     }
+    }
+   },
+   {
+    "code": "C2015-01",
+    "name": "Young Cattle Barn (2)",
+    "activities": 27,
+    "periods": 9,
+    "pathChanges": 0,
+    "finalSlipDays": 78.88,
+    "slipByPeriod": [
+     7,
+     0.88,
+     22.88,
+     37.88,
+     48,
+     67.88,
+     75,
+     96.88,
+     78.88
+    ],
+    "asBuiltLength": 16,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 29,
+      "caught": 29,
+      "truth": 65
+     },
+     "currentCritical": {
+      "flagged": 65,
+      "caught": 65,
+      "truth": 65
+     },
+     "lowFloat": {
+      "flagged": 95,
+      "caught": 65,
+      "truth": 65
+     }
+    }
+   },
+   {
+    "code": "C2015-02",
+    "name": "Railway Station (1)",
+    "activities": 216,
+    "periods": 9,
+    "pathChanges": 5,
+    "finalSlipDays": 84,
+    "slipByPeriod": [
+     33,
+     88,
+     143,
+     130,
+     164,
+     181,
+     236,
+     264,
+     84
+    ],
+    "asBuiltLength": 1,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 54,
+      "caught": 8,
+      "truth": 8
+     },
+     "currentCritical": {
+      "flagged": 68,
+      "caught": 1,
+      "truth": 8
+     },
+     "lowFloat": {
+      "flagged": 150,
+      "caught": 1,
+      "truth": 8
+     }
+    }
+   },
+   {
+    "code": "C2015-04",
+    "name": "Apartment Building (5)",
+    "activities": 56,
+    "periods": 8,
+    "pathChanges": 1,
+    "finalSlipDays": 45,
+    "slipByPeriod": [
+     0,
+     0,
+     0,
+     5,
+     35,
+     34.13,
+     60,
+     45
+    ],
+    "asBuiltLength": 14,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 69,
+      "caught": 55,
+      "truth": 55
+     },
+     "currentCritical": {
+      "flagged": 73,
+      "caught": 55,
+      "truth": 55
+     },
+     "lowFloat": {
+      "flagged": 89,
+      "caught": 55,
+      "truth": 55
+     }
+    }
+   },
+   {
+    "code": "C2015-05",
+    "name": "Apartment Building (6)",
+    "activities": 64,
+    "periods": 5,
+    "pathChanges": 1,
+    "finalSlipDays": 10,
+    "slipByPeriod": [
+     0,
+     0,
+     5,
+     30.13,
+     10
+    ],
+    "asBuiltLength": 14,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 40,
+      "caught": 18,
+      "truth": 28
+     },
+     "currentCritical": {
+      "flagged": 42,
+      "caught": 18,
+      "truth": 28
+     },
+     "lowFloat": {
+      "flagged": 51,
+      "caught": 27,
+      "truth": 28
+     }
+    }
+   },
+   {
+    "code": "C2015-06",
+    "name": "Family Residence (2)",
+    "activities": 184,
+    "periods": 10,
+    "pathChanges": 6,
+    "finalSlipDays": 30,
+    "slipByPeriod": [
+     15,
+     25,
+     35,
+     50,
+     30,
+     20,
+     25,
+     20,
+     35,
+     30
+    ],
+    "asBuiltLength": 33,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 320,
+      "caught": 168,
+      "truth": 168
+     },
+     "currentCritical": {
+      "flagged": 218,
+      "caught": 146,
+      "truth": 168
+     },
+     "lowFloat": {
+      "flagged": 228,
+      "caught": 146,
+      "truth": 168
+     }
+    }
+   },
+   {
+    "code": "C2015-07",
+    "name": "Industrial Complex (2)",
+    "activities": 138,
+    "periods": 9,
+    "pathChanges": 3,
+    "finalSlipDays": 16,
+    "slipByPeriod": [
+     0,
+     0,
+     0,
+     0,
+     32,
+     71,
+     25,
+     27,
+     16
+    ],
+    "asBuiltLength": 26,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 7,
+      "caught": 0,
+      "truth": 83
+     },
+     "currentCritical": {
+      "flagged": 67,
+      "caught": 27,
+      "truth": 83
+     },
+     "lowFloat": {
+      "flagged": 107,
+      "caught": 39,
+      "truth": 83
+     }
+    }
+   },
+   {
+    "code": "C2015-08",
+    "name": "Garden Center",
+    "activities": 186,
+    "periods": 8,
+    "pathChanges": 0,
+    "finalSlipDays": -5,
+    "slipByPeriod": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     9,
+     -5
+    ],
+    "asBuiltLength": 28,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 39,
+      "caught": 32,
+      "truth": 113
+     },
+     "currentCritical": {
+      "flagged": 39,
+      "caught": 32,
+      "truth": 113
+     },
+     "lowFloat": {
+      "flagged": 39,
+      "caught": 32,
+      "truth": 113
+     }
+    }
+   },
+   {
+    "code": "C2015-09",
+    "name": "Railway Station (2)",
+    "activities": 348,
+    "periods": 9,
+    "pathChanges": 3,
+    "finalSlipDays": 215.13,
+    "slipByPeriod": [
+     10,
+     34,
+     88,
+     126,
+     165,
+     175,
+     213,
+     273.13,
+     215.13
+    ],
+    "asBuiltLength": 1,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 16,
+      "caught": 0,
+      "truth": 8
+     },
+     "currentCritical": {
+      "flagged": 62,
+      "caught": 0,
+      "truth": 8
+     },
+     "lowFloat": {
+      "flagged": 63,
+      "caught": 0,
+      "truth": 8
+     }
+    }
+   },
+   {
+    "code": "C2015-10",
+    "name": "Tax Return System (1)",
+    "activities": 20,
+    "periods": 3,
+    "pathChanges": 0,
+    "finalSlipDays": 0,
+    "slipByPeriod": [
+     0,
+     0,
+     0
+    ],
+    "asBuiltLength": 1,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 6,
+      "caught": 2,
+      "truth": 2
+     },
+     "currentCritical": {
+      "flagged": 6,
+      "caught": 2,
+      "truth": 2
+     },
+     "lowFloat": {
+      "flagged": 8,
+      "caught": 2,
+      "truth": 2
+     }
+    }
+   },
+   {
+    "code": "C2015-11",
+    "name": "Staff Authorization System",
+    "activities": 13,
+    "periods": 3,
+    "pathChanges": 0,
+    "finalSlipDays": -0.12,
+    "slipByPeriod": [
+     0,
+     0,
+     -0.12
+    ],
+    "asBuiltLength": 2,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 2,
+      "caught": 2,
+      "truth": 4
+     },
+     "currentCritical": {
+      "flagged": 2,
+      "caught": 2,
+      "truth": 4
+     },
+     "lowFloat": {
+      "flagged": 2,
+      "caught": 2,
+      "truth": 4
+     }
+    }
+   },
+   {
+    "code": "C2015-12",
+    "name": "Premium Payment System",
+    "activities": 42,
+    "periods": 3,
+    "pathChanges": 0,
+    "finalSlipDays": -0.12,
+    "slipByPeriod": [
+     0,
+     0,
+     -0.12
+    ],
+    "asBuiltLength": 2,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 2,
+      "caught": 2,
+      "truth": 4
+     },
+     "currentCritical": {
+      "flagged": 2,
+      "caught": 2,
+      "truth": 4
+     },
+     "lowFloat": {
+      "flagged": 2,
+      "caught": 2,
+      "truth": 4
+     }
+    }
+   },
+   {
+    "code": "C2015-13",
+    "name": "Broker Account Conversion System",
+    "activities": 22,
+    "periods": 4,
+    "pathChanges": 0,
+    "finalSlipDays": -0.12,
+    "slipByPeriod": [
+     0,
+     0,
+     0,
+     -0.12
+    ],
+    "asBuiltLength": 2,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 3,
+      "caught": 3,
+      "truth": 6
+     },
+     "currentCritical": {
+      "flagged": 3,
+      "caught": 3,
+      "truth": 6
+     },
+     "lowFloat": {
+      "flagged": 11,
+      "caught": 6,
+      "truth": 6
+     }
+    }
+   },
+   {
+    "code": "C2015-14",
+    "name": "Supplementary Pensions Database",
+    "activities": 24,
+    "periods": 4,
+    "pathChanges": 0,
+    "finalSlipDays": -0.25,
+    "slipByPeriod": [
+     0,
+     0,
+     0,
+     -0.25
+    ],
+    "asBuiltLength": 3,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 3,
+      "caught": 0,
+      "truth": 9
+     },
+     "currentCritical": {
+      "flagged": 3,
+      "caught": 0,
+      "truth": 9
+     },
+     "lowFloat": {
+      "flagged": 7,
+      "caught": 3,
+      "truth": 9
+     }
+    }
+   },
+   {
+    "code": "C2015-15",
+    "name": "FACTA System",
+    "activities": 19,
+    "periods": 3,
+    "pathChanges": 0,
+    "finalSlipDays": 0,
+    "slipByPeriod": [
+     0,
+     0,
+     0
+    ],
+    "asBuiltLength": 4,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 6,
+      "caught": 4,
+      "truth": 7
+     },
+     "currentCritical": {
+      "flagged": 6,
+      "caught": 4,
+      "truth": 7
+     },
+     "lowFloat": {
+      "flagged": 6,
+      "caught": 4,
+      "truth": 7
+     }
+    }
+   },
+   {
+    "code": "C2015-16",
+    "name": "Generic Document Output System",
+    "activities": 30,
+    "periods": 6,
+    "pathChanges": 2,
+    "finalSlipDays": -0.12,
+    "slipByPeriod": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     -0.12
+    ],
+    "asBuiltLength": 2,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 5,
+      "caught": 5,
+      "truth": 10
+     },
+     "currentCritical": {
+      "flagged": 14,
+      "caught": 5,
+      "truth": 10
+     },
+     "lowFloat": {
+      "flagged": 18,
+      "caught": 5,
+      "truth": 10
+     }
+    }
+   },
+   {
+    "code": "C2015-17",
+    "name": "Insurance Bundling System",
+    "activities": 91,
+    "periods": 5,
+    "pathChanges": 1,
+    "finalSlipDays": 27.63,
+    "slipByPeriod": [
+     0,
+     0,
+     0,
+     0,
+     27.63
+    ],
+    "asBuiltLength": 1,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 12,
+      "caught": 0,
+      "truth": 4
+     },
+     "currentCritical": {
+      "flagged": 14,
+      "caught": 0,
+      "truth": 4
+     },
+     "lowFloat": {
+      "flagged": 20,
+      "caught": 0,
+      "truth": 4
+     }
+    }
+   },
+   {
+    "code": "C2015-18",
+    "name": "Tax Return System (2)",
+    "activities": 21,
+    "periods": 3,
+    "pathChanges": 0,
+    "finalSlipDays": -0.12,
+    "slipByPeriod": [
+     0,
+     0,
+     -0.12
+    ],
+    "asBuiltLength": 2,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 2,
+      "caught": 2,
+      "truth": 4
+     },
+     "currentCritical": {
+      "flagged": 2,
+      "caught": 2,
+      "truth": 4
+     },
+     "lowFloat": {
+      "flagged": 2,
+      "caught": 2,
+      "truth": 4
+     }
+    }
+   },
+   {
+    "code": "C2015-21",
+    "name": "Investment Product (1)",
+    "activities": 17,
+    "periods": 2,
+    "pathChanges": 0,
+    "finalSlipDays": -0.12,
+    "slipByPeriod": [
+     0,
+     -0.12
+    ],
+    "asBuiltLength": 4,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 1,
+      "caught": 1,
+      "truth": 2
+     },
+     "currentCritical": {
+      "flagged": 1,
+      "caught": 1,
+      "truth": 2
+     },
+     "lowFloat": {
+      "flagged": 1,
+      "caught": 1,
+      "truth": 2
+     }
+    }
+   },
+   {
+    "code": "C2015-22",
+    "name": "Risk Profile Questionnaire",
+    "activities": 31,
+    "periods": 4,
+    "pathChanges": 1,
+    "finalSlipDays": 0,
+    "slipByPeriod": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "asBuiltLength": 3,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 12,
+      "caught": 6,
+      "truth": 9
+     },
+     "currentCritical": {
+      "flagged": 13,
+      "caught": 6,
+      "truth": 9
+     },
+     "lowFloat": {
+      "flagged": 13,
+      "caught": 6,
+      "truth": 9
+     }
+    }
+   },
+   {
+    "code": "C2015-23",
+    "name": "Investment Product (2)",
+    "activities": 40,
+    "periods": 4,
+    "pathChanges": 0,
+    "finalSlipDays": -1.62,
+    "slipByPeriod": [
+     0,
+     -1.5,
+     -1.5,
+     -1.62
+    ],
+    "asBuiltLength": 6,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 4,
+      "caught": 3,
+      "truth": 15
+     },
+     "currentCritical": {
+      "flagged": 4,
+      "caught": 3,
+      "truth": 15
+     },
+     "lowFloat": {
+      "flagged": 4,
+      "caught": 3,
+      "truth": 15
+     }
+    }
+   },
+   {
+    "code": "C2015-24",
+    "name": "CRM System",
+    "activities": 29,
+    "periods": 6,
+    "pathChanges": 0,
+    "finalSlipDays": 0,
+    "slipByPeriod": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "asBuiltLength": 1,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 10,
+      "caught": 5,
+      "truth": 5
+     },
+     "currentCritical": {
+      "flagged": 10,
+      "caught": 5,
+      "truth": 5
+     },
+     "lowFloat": {
+      "flagged": 15,
+      "caught": 5,
+      "truth": 5
+     }
+    }
+   },
+   {
+    "code": "C2015-25",
+    "name": "Beer Tasting",
+    "activities": 26,
+    "periods": 3,
+    "pathChanges": 0,
+    "finalSlipDays": 0,
+    "slipByPeriod": [
+     0,
+     0,
+     0
+    ],
+    "asBuiltLength": 4,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 2,
+      "caught": 2,
+      "truth": 8
+     },
+     "currentCritical": {
+      "flagged": 2,
+      "caught": 2,
+      "truth": 8
+     },
+     "lowFloat": {
+      "flagged": 15,
+      "caught": 8,
+      "truth": 8
+     }
+    }
+   },
+   {
+    "code": "C2015-26",
+    "name": "Debt Collection System",
+    "activities": 220,
+    "periods": 5,
+    "pathChanges": 3,
+    "finalSlipDays": 5,
+    "slipByPeriod": [
+     0,
+     1.63,
+     6.88,
+     13.88,
+     5
+    ],
+    "asBuiltLength": 2,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 8,
+      "caught": 8,
+      "truth": 8
+     },
+     "currentCritical": {
+      "flagged": 109,
+      "caught": 2,
+      "truth": 8
+     },
+     "lowFloat": {
+      "flagged": 162,
+      "caught": 4,
+      "truth": 8
+     }
+    }
+   },
+   {
+    "code": "C2015-27",
+    "name": "Railway Station Antwerp",
+    "activities": 18,
+    "periods": 6,
+    "pathChanges": 0,
+    "finalSlipDays": 13,
+    "slipByPeriod": [
+     0,
+     0,
+     0,
+     0,
+     16,
+     13
+    ],
+    "asBuiltLength": 3,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 17,
+      "caught": 0,
+      "truth": 11
+     },
+     "currentCritical": {
+      "flagged": 17,
+      "caught": 0,
+      "truth": 11
+     },
+     "lowFloat": {
+      "flagged": 17,
+      "caught": 0,
+      "truth": 11
+     }
+    }
+   },
+   {
+    "code": "C2015-28",
+    "name": "Website Tennis Vlaanderen",
+    "activities": 27,
+    "periods": 4,
+    "pathChanges": 0,
+    "finalSlipDays": 11,
+    "slipByPeriod": [
+     0,
+     0,
+     0,
+     11
+    ],
+    "asBuiltLength": 5,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 9,
+      "caught": 6,
+      "truth": 12
+     },
+     "currentCritical": {
+      "flagged": 9,
+      "caught": 6,
+      "truth": 12
+     },
+     "lowFloat": {
+      "flagged": 15,
+      "caught": 6,
+      "truth": 12
+     }
+    }
+   },
+   {
+    "code": "C2015-29",
+    "name": "Fire Station",
+    "activities": 204,
+    "periods": 8,
+    "pathChanges": 0,
+    "finalSlipDays": 13.88,
+    "slipByPeriod": [
+     0,
+     0,
+     0,
+     6.5,
+     5.63,
+     10.25,
+     12.25,
+     13.88
+    ],
+    "asBuiltLength": 99,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 389,
+      "caught": 389,
+      "truth": 389
+     },
+     "currentCritical": {
+      "flagged": 389,
+      "caught": 389,
+      "truth": 389
+     },
+     "lowFloat": {
+      "flagged": 426,
+      "caught": 389,
+      "truth": 389
+     }
+    }
+   },
+   {
+    "code": "C2015-30",
+    "name": "Social Apartments Ypres (1)",
+    "activities": 40,
+    "periods": 14,
+    "pathChanges": 3,
+    "finalSlipDays": 10,
+    "slipByPeriod": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     4,
+     24.88,
+     9.88,
+     10
+    ],
+    "asBuiltLength": 7,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 13,
+      "caught": 0,
+      "truth": 66
+     },
+     "currentCritical": {
+      "flagged": 17,
+      "caught": 4,
+      "truth": 66
+     },
+     "lowFloat": {
+      "flagged": 28,
+      "caught": 4,
+      "truth": 66
+     }
+    }
+   },
+   {
+    "code": "C2015-31",
+    "name": "Social Apartments Ypres (2)",
+    "activities": 29,
+    "periods": 21,
+    "pathChanges": 12,
+    "finalSlipDays": 93,
+    "slipByPeriod": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     13,
+     31.88,
+     51.88,
+     60,
+     76.88,
+     94.88,
+     44.88,
+     45,
+     59,
+     74.88,
+     92,
+     104,
+     93
+    ],
+    "asBuiltLength": 7,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 78,
+      "caught": 40,
+      "truth": 99
+     },
+     "currentCritical": {
+      "flagged": 144,
+      "caught": 59,
+      "truth": 99
+     },
+     "lowFloat": {
+      "flagged": 186,
+      "caught": 73,
+      "truth": 99
+     }
+    }
+   },
+   {
+    "code": "C2015-32",
+    "name": "Social Apartments Ypres (3)",
+    "activities": 53,
+    "periods": 14,
+    "pathChanges": 0,
+    "finalSlipDays": -93,
+    "slipByPeriod": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     -93
+    ],
+    "asBuiltLength": 1,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 13,
+      "caught": 0,
+      "truth": 13
+     },
+     "currentCritical": {
+      "flagged": 13,
+      "caught": 0,
+      "truth": 13
+     },
+     "lowFloat": {
+      "flagged": 39,
+      "caught": 13,
+      "truth": 13
+     }
+    }
+   },
+   {
+    "code": "C2015-33",
+    "name": "IJzertoren Memorial Square",
+    "activities": 12,
+    "periods": 5,
+    "pathChanges": 3,
+    "finalSlipDays": 49,
+    "slipByPeriod": [
+     3,
+     22,
+     16.88,
+     35.88,
+     49
+    ],
+    "asBuiltLength": 8,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 38,
+      "caught": 29,
+      "truth": 29
+     },
+     "currentCritical": {
+      "flagged": 33,
+      "caught": 27,
+      "truth": 29
+     },
+     "lowFloat": {
+      "flagged": 35,
+      "caught": 29,
+      "truth": 29
+     }
+    }
+   },
+   {
+    "code": "C2015-34",
+    "name": "Roadworks Poperinge",
+    "activities": 13,
+    "periods": 7,
+    "pathChanges": 4,
+    "finalSlipDays": 118,
+    "slipByPeriod": [
+     50,
+     34,
+     60.88,
+     43,
+     38,
+     46,
+     118
+    ],
+    "asBuiltLength": 12,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 43,
+      "caught": 43,
+      "truth": 59
+     },
+     "currentCritical": {
+      "flagged": 35,
+      "caught": 35,
+      "truth": 59
+     },
+     "lowFloat": {
+      "flagged": 36,
+      "caught": 36,
+      "truth": 59
+     }
+    }
+   },
+   {
+    "code": "C2015-35",
+    "name": "Retirement Apartments",
+    "activities": 10,
+    "periods": 41,
+    "pathChanges": 6,
+    "finalSlipDays": 101,
+    "slipByPeriod": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     27.88,
+     34,
+     36.88,
+     36.88,
+     36.88,
+     36.88,
+     57,
+     56.88,
+     65.88,
+     66,
+     71,
+     70.88,
+     70.88,
+     70.88,
+     68.88,
+     82,
+     18,
+     18.88,
+     18,
+     18.88,
+     17.88,
+     28.88,
+     48.88,
+     71.88,
+     93,
+     114.88,
+     136.88,
+     158,
+     180.88,
+     202.88,
+     69.88,
+     70.88,
+     84,
+     83.88,
+     110.13,
+     101
+    ],
+    "asBuiltLength": 5,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 35,
+      "caught": 35,
+      "truth": 151
+     },
+     "currentCritical": {
+      "flagged": 77,
+      "caught": 66,
+      "truth": 151
+     },
+     "lowFloat": {
+      "flagged": 79,
+      "caught": 68,
+      "truth": 151
+     }
+    }
+   },
+   {
+    "code": "C2016-01",
+    "name": "Railway Bridge (1)",
+    "activities": 28,
+    "periods": 14,
+    "pathChanges": 1,
+    "finalSlipDays": 49,
+    "slipByPeriod": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     19,
+     37,
+     34,
+     29,
+     39,
+     48,
+     49,
+     49,
+     49
+    ],
+    "asBuiltLength": 15,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 67,
+      "caught": 67,
+      "truth": 123
+     },
+     "currentCritical": {
+      "flagged": 82,
+      "caught": 82,
+      "truth": 123
+     },
+     "lowFloat": {
+      "flagged": 119,
+      "caught": 119,
+      "truth": 123
+     }
+    }
+   },
+   {
+    "code": "C2016-02",
+    "name": "Railway Bridge (2)",
+    "activities": 23,
+    "periods": 13,
+    "pathChanges": 0,
+    "finalSlipDays": 10,
+    "slipByPeriod": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     10,
+     10,
+     10
+    ],
+    "asBuiltLength": 1,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 12,
+      "caught": 12,
+      "truth": 12
+     },
+     "currentCritical": {
+      "flagged": 12,
+      "caught": 12,
+      "truth": 12
+     },
+     "lowFloat": {
+      "flagged": 12,
+      "caught": 12,
+      "truth": 12
+     }
+    }
+   },
+   {
+    "code": "C2016-03",
+    "name": "Railway Bridge (3)",
+    "activities": 25,
+    "periods": 11,
+    "pathChanges": 1,
+    "finalSlipDays": 17,
+    "slipByPeriod": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     9,
+     13,
+     22,
+     17,
+     17,
+     17
+    ],
+    "asBuiltLength": 5,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 31,
+      "caught": 31,
+      "truth": 37
+     },
+     "currentCritical": {
+      "flagged": 32,
+      "caught": 32,
+      "truth": 37
+     },
+     "lowFloat": {
+      "flagged": 32,
+      "caught": 32,
+      "truth": 37
+     }
+    }
+   },
+   {
+    "code": "C2016-04",
+    "name": "Railway Bridge (4)",
+    "activities": 26,
+    "periods": 12,
+    "pathChanges": 1,
+    "finalSlipDays": -6,
+    "slipByPeriod": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     -6,
+     -6,
+     -6
+    ],
+    "asBuiltLength": 17,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 44,
+      "caught": 44,
+      "truth": 119
+     },
+     "currentCritical": {
+      "flagged": 43,
+      "caught": 43,
+      "truth": 119
+     },
+     "lowFloat": {
+      "flagged": 72,
+      "caught": 72,
+      "truth": 119
+     }
+    }
+   },
+   {
+    "code": "C2016-05",
+    "name": "Railway Bridge (5)",
+    "activities": 32,
+    "periods": 10,
+    "pathChanges": 1,
+    "finalSlipDays": 2,
+    "slipByPeriod": [
+     0,
+     0,
+     0,
+     1,
+     2,
+     2,
+     2,
+     0,
+     2,
+     2
+    ],
+    "asBuiltLength": 25,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 53,
+      "caught": 53,
+      "truth": 76
+     },
+     "currentCritical": {
+      "flagged": 52,
+      "caught": 52,
+      "truth": 76
+     },
+     "lowFloat": {
+      "flagged": 76,
+      "caught": 76,
+      "truth": 76
+     }
+    }
+   },
+   {
+    "code": "C2016-06",
+    "name": "Defense Building",
+    "activities": 98,
+    "periods": 14,
+    "pathChanges": 2,
+    "finalSlipDays": 10,
+    "slipByPeriod": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     8,
+     8,
+     16,
+     18,
+     5,
+     10,
+     10
+    ],
+    "asBuiltLength": 12,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 37,
+      "caught": 37,
+      "truth": 131
+     },
+     "currentCritical": {
+      "flagged": 73,
+      "caught": 66,
+      "truth": 131
+     },
+     "lowFloat": {
+      "flagged": 87,
+      "caught": 73,
+      "truth": 131
+     }
+    }
+   },
+   {
+    "code": "C2016-07",
+    "name": "Shopping Village Walkways",
+    "activities": 111,
+    "periods": 11,
+    "pathChanges": 3,
+    "finalSlipDays": 91.88,
+    "slipByPeriod": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1.88,
+     47.88,
+     75.88,
+     83.88,
+     91.88
+    ],
+    "asBuiltLength": 3,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 10,
+      "caught": 0,
+      "truth": 20
+     },
+     "currentCritical": {
+      "flagged": 27,
+      "caught": 6,
+      "truth": 20
+     },
+     "lowFloat": {
+      "flagged": 38,
+      "caught": 8,
+      "truth": 20
+     }
+    }
+   },
+   {
+    "code": "C2016-08",
+    "name": "SCM System",
+    "activities": 126,
+    "periods": 34,
+    "pathChanges": 5,
+    "finalSlipDays": 0,
+    "slipByPeriod": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     16,
+     41,
+     61,
+     90,
+     91,
+     111,
+     136.13,
+     156,
+     118,
+     120,
+     139,
+     139,
+     83,
+     81,
+     81,
+     60,
+     61,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "asBuiltLength": 45,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 66,
+      "caught": 33,
+      "truth": 831
+     },
+     "currentCritical": {
+      "flagged": 496,
+      "caught": 362,
+      "truth": 831
+     },
+     "lowFloat": {
+      "flagged": 757,
+      "caught": 581,
+      "truth": 831
+     }
+    }
+   },
+   {
+    "code": "C2016-09",
+    "name": "Data Loss Prevention System",
+    "activities": 119,
+    "periods": 9,
+    "pathChanges": 1,
+    "finalSlipDays": -6,
+    "slipByPeriod": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     -6,
+     -6,
+     -6
+    ],
+    "asBuiltLength": 1,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 40,
+      "caught": 0,
+      "truth": 8
+     },
+     "currentCritical": {
+      "flagged": 41,
+      "caught": 2,
+      "truth": 8
+     },
+     "lowFloat": {
+      "flagged": 56,
+      "caught": 2,
+      "truth": 8
+     }
+    }
+   },
+   {
+    "code": "C2016-10",
+    "name": "Biofuel Refinery",
+    "activities": 23,
+    "periods": 21,
+    "pathChanges": 5,
+    "finalSlipDays": 14.89,
+    "slipByPeriod": [
+     4.56,
+     4.56,
+     4.56,
+     118.78,
+     118.78,
+     118.78,
+     118.78,
+     118.78,
+     118.78,
+     118.78,
+     118.78,
+     118.78,
+     118.78,
+     54,
+     19.44,
+     26.78,
+     26.78,
+     14.89,
+     14.89,
+     14.89,
+     14.89
+    ],
+    "asBuiltLength": 5,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 137,
+      "caught": 38,
+      "truth": 64
+     },
+     "currentCritical": {
+      "flagged": 66,
+      "caught": 23,
+      "truth": 64
+     },
+     "lowFloat": {
+      "flagged": 78,
+      "caught": 26,
+      "truth": 64
+     }
+    }
+   },
+   {
+    "code": "C2016-11",
+    "name": "Residential House (1)",
+    "activities": 55,
+    "periods": 5,
+    "pathChanges": 0,
+    "finalSlipDays": 13,
+    "slipByPeriod": [
+     4,
+     4,
+     5,
+     6,
+     13
+    ],
+    "asBuiltLength": 32,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 86,
+      "caught": 83,
+      "truth": 83
+     },
+     "currentCritical": {
+      "flagged": 86,
+      "caught": 83,
+      "truth": 83
+     },
+     "lowFloat": {
+      "flagged": 89,
+      "caught": 83,
+      "truth": 83
+     }
+    }
+   },
+   {
+    "code": "C2016-12",
+    "name": "Residential House (2)",
+    "activities": 59,
+    "periods": 5,
+    "pathChanges": 0,
+    "finalSlipDays": 0,
+    "slipByPeriod": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "asBuiltLength": 33,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 97,
+      "caught": 82,
+      "truth": 82
+     },
+     "currentCritical": {
+      "flagged": 97,
+      "caught": 82,
+      "truth": 82
+     },
+     "lowFloat": {
+      "flagged": 110,
+      "caught": 82,
+      "truth": 82
+     }
+    }
+   },
+   {
+    "code": "C2016-13",
+    "name": "Residential House (3)",
+    "activities": 51,
+    "periods": 5,
+    "pathChanges": 0,
+    "finalSlipDays": 24,
+    "slipByPeriod": [
+     9,
+     9,
+     15,
+     24,
+     24
+    ],
+    "asBuiltLength": 33,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 79,
+      "caught": 76,
+      "truth": 76
+     },
+     "currentCritical": {
+      "flagged": 79,
+      "caught": 76,
+      "truth": 76
+     },
+     "lowFloat": {
+      "flagged": 85,
+      "caught": 76,
+      "truth": 76
+     }
+    }
+   },
+   {
+    "code": "C2016-14",
+    "name": "Residential House (4)",
+    "activities": 48,
+    "periods": 5,
+    "pathChanges": 0,
+    "finalSlipDays": -1,
+    "slipByPeriod": [
+     0,
+     7,
+     0,
+     0,
+     -1
+    ],
+    "asBuiltLength": 33,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 72,
+      "caught": 72,
+      "truth": 72
+     },
+     "currentCritical": {
+      "flagged": 72,
+      "caught": 72,
+      "truth": 72
+     },
+     "lowFloat": {
+      "flagged": 76,
+      "caught": 72,
+      "truth": 72
+     }
+    }
+   },
+   {
+    "code": "C2016-15",
+    "name": "Residential House Structural Work",
+    "activities": 13,
+    "periods": 4,
+    "pathChanges": 0,
+    "finalSlipDays": 4,
+    "slipByPeriod": [
+     0,
+     0,
+     1,
+     4
+    ],
+    "asBuiltLength": 9,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 13,
+      "caught": 13,
+      "truth": 13
+     },
+     "currentCritical": {
+      "flagged": 13,
+      "caught": 13,
+      "truth": 13
+     },
+     "lowFloat": {
+      "flagged": 16,
+      "caught": 13,
+      "truth": 13
+     }
+    }
+   },
+   {
+    "code": "C2016-16",
+    "name": "Residential House Finishing Works (1)",
+    "activities": 24,
+    "periods": 4,
+    "pathChanges": 0,
+    "finalSlipDays": 0,
+    "slipByPeriod": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "asBuiltLength": 17,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 31,
+      "caught": 21,
+      "truth": 21
+     },
+     "currentCritical": {
+      "flagged": 31,
+      "caught": 21,
+      "truth": 21
+     },
+     "lowFloat": {
+      "flagged": 31,
+      "caught": 21,
+      "truth": 21
+     }
+    }
+   },
+   {
+    "code": "C2016-17",
+    "name": "Residential House Finishing Works (2)",
+    "activities": 24,
+    "periods": 4,
+    "pathChanges": 0,
+    "finalSlipDays": 0,
+    "slipByPeriod": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "asBuiltLength": 17,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 31,
+      "caught": 21,
+      "truth": 21
+     },
+     "currentCritical": {
+      "flagged": 31,
+      "caught": 21,
+      "truth": 21
+     },
+     "lowFloat": {
+      "flagged": 31,
+      "caught": 21,
+      "truth": 21
+     }
+    }
+   },
+   {
+    "code": "C2016-18",
+    "name": "Residential House Finishing Works (3)",
+    "activities": 25,
+    "periods": 4,
+    "pathChanges": 0,
+    "finalSlipDays": 0,
+    "slipByPeriod": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "asBuiltLength": 18,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 32,
+      "caught": 22,
+      "truth": 22
+     },
+     "currentCritical": {
+      "flagged": 32,
+      "caught": 22,
+      "truth": 22
+     },
+     "lowFloat": {
+      "flagged": 32,
+      "caught": 22,
+      "truth": 22
+     }
+    }
+   },
+   {
+    "code": "C2016-19",
+    "name": "Residential House Finishing Works (4)",
+    "activities": 25,
+    "periods": 4,
+    "pathChanges": 0,
+    "finalSlipDays": 0,
+    "slipByPeriod": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "asBuiltLength": 18,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 32,
+      "caught": 22,
+      "truth": 22
+     },
+     "currentCritical": {
+      "flagged": 32,
+      "caught": 22,
+      "truth": 22
+     },
+     "lowFloat": {
+      "flagged": 32,
+      "caught": 22,
+      "truth": 22
+     }
+    }
+   },
+   {
+    "code": "C2016-20",
+    "name": "Residential House Finishing Works (5)",
+    "activities": 25,
+    "periods": 4,
+    "pathChanges": 0,
+    "finalSlipDays": 0,
+    "slipByPeriod": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "asBuiltLength": 18,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 32,
+      "caught": 22,
+      "truth": 22
+     },
+     "currentCritical": {
+      "flagged": 32,
+      "caught": 22,
+      "truth": 22
+     },
+     "lowFloat": {
+      "flagged": 32,
+      "caught": 22,
+      "truth": 22
+     }
+    }
+   },
+   {
+    "code": "C2016-21",
+    "name": "Residential House Finishing Works (6)",
+    "activities": 24,
+    "periods": 4,
+    "pathChanges": 0,
+    "finalSlipDays": 0,
+    "slipByPeriod": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "asBuiltLength": 17,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 31,
+      "caught": 21,
+      "truth": 21
+     },
+     "currentCritical": {
+      "flagged": 31,
+      "caught": 21,
+      "truth": 21
+     },
+     "lowFloat": {
+      "flagged": 31,
+      "caught": 21,
+      "truth": 21
+     }
+    }
+   },
+   {
+    "code": "C2016-22",
+    "name": "Residential House Finishing Works (7)",
+    "activities": 24,
+    "periods": 4,
+    "pathChanges": 0,
+    "finalSlipDays": 0,
+    "slipByPeriod": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "asBuiltLength": 17,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 31,
+      "caught": 21,
+      "truth": 21
+     },
+     "currentCritical": {
+      "flagged": 31,
+      "caught": 21,
+      "truth": 21
+     },
+     "lowFloat": {
+      "flagged": 31,
+      "caught": 21,
+      "truth": 21
+     }
+    }
+   },
+   {
+    "code": "C2016-23",
+    "name": "Residential House Finishing Works (8)",
+    "activities": 24,
+    "periods": 4,
+    "pathChanges": 0,
+    "finalSlipDays": 0,
+    "slipByPeriod": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "asBuiltLength": 17,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 31,
+      "caught": 21,
+      "truth": 21
+     },
+     "currentCritical": {
+      "flagged": 31,
+      "caught": 21,
+      "truth": 21
+     },
+     "lowFloat": {
+      "flagged": 31,
+      "caught": 21,
+      "truth": 21
+     }
+    }
+   },
+   {
+    "code": "C2016-24",
+    "name": "Residential House Finishing Works (9)",
+    "activities": 24,
+    "periods": 4,
+    "pathChanges": 0,
+    "finalSlipDays": 0,
+    "slipByPeriod": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "asBuiltLength": 17,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 31,
+      "caught": 21,
+      "truth": 21
+     },
+     "currentCritical": {
+      "flagged": 31,
+      "caught": 21,
+      "truth": 21
+     },
+     "lowFloat": {
+      "flagged": 31,
+      "caught": 21,
+      "truth": 21
+     }
+    }
+   },
+   {
+    "code": "C2016-25",
+    "name": "Residential House Finishing Works (10)",
+    "activities": 24,
+    "periods": 4,
+    "pathChanges": 0,
+    "finalSlipDays": 0,
+    "slipByPeriod": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "asBuiltLength": 17,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 31,
+      "caught": 21,
+      "truth": 21
+     },
+     "currentCritical": {
+      "flagged": 31,
+      "caught": 21,
+      "truth": 21
+     },
+     "lowFloat": {
+      "flagged": 31,
+      "caught": 21,
+      "truth": 21
+     }
+    }
+   },
+   {
+    "code": "C2016-26",
+    "name": "Residential House Finishing Works (11)",
+    "activities": 24,
+    "periods": 4,
+    "pathChanges": 0,
+    "finalSlipDays": 0,
+    "slipByPeriod": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "asBuiltLength": 17,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 31,
+      "caught": 21,
+      "truth": 21
+     },
+     "currentCritical": {
+      "flagged": 31,
+      "caught": 21,
+      "truth": 21
+     },
+     "lowFloat": {
+      "flagged": 31,
+      "caught": 21,
+      "truth": 21
+     }
+    }
+   },
+   {
+    "code": "C2016-27",
+    "name": "Apartment Building Foundations",
+    "activities": 16,
+    "periods": 4,
+    "pathChanges": 0,
+    "finalSlipDays": 10,
+    "slipByPeriod": [
+     1,
+     4,
+     7,
+     10
+    ],
+    "asBuiltLength": 11,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 17,
+      "caught": 17,
+      "truth": 17
+     },
+     "currentCritical": {
+      "flagged": 17,
+      "caught": 17,
+      "truth": 17
+     },
+     "lowFloat": {
+      "flagged": 17,
+      "caught": 17,
+      "truth": 17
+     }
+    }
+   },
+   {
+    "code": "C2016-28",
+    "name": "Apartment Building Structural Work (1)",
+    "activities": 19,
+    "periods": 4,
+    "pathChanges": 0,
+    "finalSlipDays": 8,
+    "slipByPeriod": [
+     3,
+     7,
+     6,
+     8
+    ],
+    "asBuiltLength": 11,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 14,
+      "caught": 14,
+      "truth": 14
+     },
+     "currentCritical": {
+      "flagged": 14,
+      "caught": 14,
+      "truth": 14
+     },
+     "lowFloat": {
+      "flagged": 14,
+      "caught": 14,
+      "truth": 14
+     }
+    }
+   },
+   {
+    "code": "C2016-29",
+    "name": "Apartment Building Structural Work (2)",
+    "activities": 19,
+    "periods": 4,
+    "pathChanges": 0,
+    "finalSlipDays": 19,
+    "slipByPeriod": [
+     4,
+     9,
+     14,
+     19
+    ],
+    "asBuiltLength": 14,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 20,
+      "caught": 20,
+      "truth": 20
+     },
+     "currentCritical": {
+      "flagged": 20,
+      "caught": 20,
+      "truth": 20
+     },
+     "lowFloat": {
+      "flagged": 20,
+      "caught": 20,
+      "truth": 20
+     }
+    }
+   },
+   {
+    "code": "C2016-30",
+    "name": "Apartment Building Structural Work (3)",
+    "activities": 23,
+    "periods": 4,
+    "pathChanges": 0,
+    "finalSlipDays": 11,
+    "slipByPeriod": [
+     3,
+     6,
+     9,
+     11
+    ],
+    "asBuiltLength": 18,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 28,
+      "caught": 25,
+      "truth": 25
+     },
+     "currentCritical": {
+      "flagged": 28,
+      "caught": 25,
+      "truth": 25
+     },
+     "lowFloat": {
+      "flagged": 31,
+      "caught": 25,
+      "truth": 25
+     }
+    }
+   },
+   {
+    "code": "C2016-31",
+    "name": "Apartment Building Finishing Works (1)",
+    "activities": 23,
+    "periods": 4,
+    "pathChanges": 0,
+    "finalSlipDays": 12,
+    "slipByPeriod": [
+     2,
+     4,
+     7,
+     12
+    ],
+    "asBuiltLength": 8,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 10,
+      "caught": 10,
+      "truth": 10
+     },
+     "currentCritical": {
+      "flagged": 10,
+      "caught": 10,
+      "truth": 10
+     },
+     "lowFloat": {
+      "flagged": 10,
+      "caught": 10,
+      "truth": 10
+     }
+    }
+   },
+   {
+    "code": "C2016-32",
+    "name": "Apartment Building Finishing Works (2)",
+    "activities": 22,
+    "periods": 4,
+    "pathChanges": 0,
+    "finalSlipDays": 8,
+    "slipByPeriod": [
+     4,
+     8,
+     8,
+     8
+    ],
+    "asBuiltLength": 7,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 11,
+      "caught": 0,
+      "truth": 5
+     },
+     "currentCritical": {
+      "flagged": 11,
+      "caught": 0,
+      "truth": 5
+     },
+     "lowFloat": {
+      "flagged": 20,
+      "caught": 3,
+      "truth": 5
+     }
+    }
+   },
+   {
+    "code": "C2016-33",
+    "name": "Apartment Building Finishing Works (3)",
+    "activities": 23,
+    "periods": 4,
+    "pathChanges": 0,
+    "finalSlipDays": 13,
+    "slipByPeriod": [
+     4,
+     8,
+     8,
+     13
+    ],
+    "asBuiltLength": 12,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 10,
+      "caught": 10,
+      "truth": 10
+     },
+     "currentCritical": {
+      "flagged": 10,
+      "caught": 10,
+      "truth": 10
+     },
+     "lowFloat": {
+      "flagged": 10,
+      "caught": 10,
+      "truth": 10
+     }
+    }
+   },
+   {
+    "code": "C2016-34",
+    "name": "Apartment Building Finishing Works (4)",
+    "activities": 23,
+    "periods": 3,
+    "pathChanges": 0,
+    "finalSlipDays": 9,
+    "slipByPeriod": [
+     4,
+     4,
+     9
+    ],
+    "asBuiltLength": 7,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 4,
+      "caught": 4,
+      "truth": 4
+     },
+     "currentCritical": {
+      "flagged": 4,
+      "caught": 4,
+      "truth": 4
+     },
+     "lowFloat": {
+      "flagged": 10,
+      "caught": 4,
+      "truth": 4
+     }
+    }
+   },
+   {
+    "code": "C2016-42",
+    "name": "Shared bike app development",
+    "activities": 32,
+    "periods": 23,
+    "pathChanges": 8,
+    "finalSlipDays": -11.37,
+    "slipByPeriod": [
+     5.38,
+     0,
+     0,
+     5.13,
+     5.13,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     -11.37,
+     -11.37,
+     -11.37,
+     -11.37,
+     -11.37,
+     -11.37,
+     -11.37,
+     -11.37
+    ],
+    "asBuiltLength": 13,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 106,
+      "caught": 106,
+      "truth": 106
+     },
+     "currentCritical": {
+      "flagged": 94,
+      "caught": 94,
+      "truth": 106
+     },
+     "lowFloat": {
+      "flagged": 96,
+      "caught": 96,
+      "truth": 106
+     }
+    }
+   },
+   {
+    "code": "C2017-06",
+    "name": "Landing gear development",
+    "activities": 21,
+    "periods": 19,
+    "pathChanges": 10,
+    "finalSlipDays": -46,
+    "slipByPeriod": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     -46
+    ],
+    "asBuiltLength": 14,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 196,
+      "caught": 131,
+      "truth": 131
+     },
+     "currentCritical": {
+      "flagged": 173,
+      "caught": 113,
+      "truth": 131
+     },
+     "lowFloat": {
+      "flagged": 176,
+      "caught": 116,
+      "truth": 131
+     }
+    }
+   },
+   {
+    "code": "C2018-08",
+    "name": "Bikesharing platform",
+    "activities": 23,
+    "periods": 118,
+    "pathChanges": 3,
+    "finalSlipDays": 192.88,
+    "slipByPeriod": [
+     17.63,
+     17.63,
+     17.63,
+     17.63,
+     17.63,
+     17.63,
+     17.63,
+     17.63,
+     17.63,
+     17.63,
+     17.63,
+     17.63,
+     17.63,
+     17.63,
+     17.63,
+     17.63,
+     17.63,
+     17.63,
+     17.63,
+     60.63,
+     60.63,
+     60.63,
+     60.63,
+     60.63,
+     60.63,
+     60.63,
+     60.63,
+     60.63,
+     60.63,
+     60.63,
+     60.63,
+     60.63,
+     60.63,
+     60.63,
+     60.63,
+     60.63,
+     60.63,
+     60.63,
+     60.63,
+     60.63,
+     76.38,
+     76.38,
+     76.38,
+     76.38,
+     76.38,
+     76.38,
+     76.38,
+     76.38,
+     76.38,
+     76.38,
+     76.38,
+     76.38,
+     76.38,
+     76.38,
+     76.38,
+     122.75,
+     122.75,
+     122.75,
+     122.75,
+     122.75,
+     122.75,
+     122.75,
+     122.75,
+     122.75,
+     122.75,
+     122.75,
+     122.75,
+     122.75,
+     122.75,
+     122.75,
+     122.75,
+     122.75,
+     122.75,
+     122.75,
+     122.75,
+     122.75,
+     122.75,
+     122.75,
+     122.75,
+     122.75,
+     122.75,
+     122.75,
+     122.75,
+     122.75,
+     122.75,
+     122.75,
+     122.75,
+     122.75,
+     130.13,
+     130.13,
+     132,
+     137,
+     159.5,
+     159.5,
+     159.5,
+     192.88,
+     192.88,
+     192.88,
+     192.88,
+     192.88,
+     192.88,
+     192.88,
+     192.88,
+     192.88,
+     192.88,
+     192.88,
+     192.88,
+     192.88,
+     192.88,
+     192.88,
+     192.88,
+     192.88,
+     192.88,
+     192.88,
+     192.88,
+     192.88,
+     192.88,
+     192.88
+    ],
+    "asBuiltLength": 8,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 514,
+      "caught": 514,
+      "truth": 631
+     },
+     "currentCritical": {
+      "flagged": 532,
+      "caught": 532,
+      "truth": 631
+     },
+     "lowFloat": {
+      "flagged": 628,
+      "caught": 628,
+      "truth": 631
+     }
+    }
+   },
+   {
+    "code": "C2018-10",
+    "name": "Fontein",
+    "activities": 42,
+    "periods": 24,
+    "pathChanges": 0,
+    "finalSlipDays": 20,
+    "slipByPeriod": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     20,
+     20,
+     20,
+     20,
+     20,
+     20,
+     20,
+     20,
+     20,
+     20,
+     20,
+     20,
+     20,
+     20,
+     20,
+     20,
+     20,
+     20
+    ],
+    "asBuiltLength": 18,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 325,
+      "caught": 325,
+      "truth": 325
+     },
+     "currentCritical": {
+      "flagged": 325,
+      "caught": 325,
+      "truth": 325
+     },
+     "lowFloat": {
+      "flagged": 348,
+      "caught": 325,
+      "truth": 325
+     }
+    }
+   },
+   {
+    "code": "C2018-13",
+    "name": "Christmas market (2┬░",
+    "activities": 33,
+    "periods": 37,
+    "pathChanges": 0,
+    "finalSlipDays": 52.88,
+    "slipByPeriod": [
+     2.38,
+     14.75,
+     14.75,
+     14.75,
+     14.75,
+     14.75,
+     14.75,
+     14.75,
+     14.75,
+     15,
+     15.25,
+     15.25,
+     15.25,
+     15.25,
+     15.25,
+     15.25,
+     38.5,
+     38.5,
+     38.5,
+     38.5,
+     38.5,
+     38.5,
+     38.5,
+     38.5,
+     38.5,
+     38.5,
+     51.5,
+     51.5,
+     51.5,
+     51.5,
+     51.5,
+     51.5,
+     51.5,
+     51.5,
+     51.5,
+     52.63,
+     52.88
+    ],
+    "asBuiltLength": 11,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 277,
+      "caught": 205,
+      "truth": 241
+     },
+     "currentCritical": {
+      "flagged": 277,
+      "caught": 205,
+      "truth": 241
+     },
+     "lowFloat": {
+      "flagged": 313,
+      "caught": 241,
+      "truth": 241
+     }
+    }
+   },
+   {
+    "code": "C2019-01",
+    "name": "Lepelstraat",
+    "activities": 86,
+    "periods": 10,
+    "pathChanges": 4,
+    "finalSlipDays": 132,
+    "slipByPeriod": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     145,
+     15,
+     749,
+     98,
+     132
+    ],
+    "asBuiltLength": 26,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 45,
+      "caught": 18,
+      "truth": 80
+     },
+     "currentCritical": {
+      "flagged": 46,
+      "caught": 18,
+      "truth": 80
+     },
+     "lowFloat": {
+      "flagged": 50,
+      "caught": 18,
+      "truth": 80
+     }
+    }
+   },
+   {
+    "code": "C2019-02",
+    "name": "Social Housing",
+    "activities": 18,
+    "periods": 10,
+    "pathChanges": 1,
+    "finalSlipDays": 1,
+    "slipByPeriod": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     -2,
+     -2,
+     1
+    ],
+    "asBuiltLength": 8,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 24,
+      "caught": 24,
+      "truth": 45
+     },
+     "currentCritical": {
+      "flagged": 25,
+      "caught": 24,
+      "truth": 45
+     },
+     "lowFloat": {
+      "flagged": 25,
+      "caught": 24,
+      "truth": 45
+     }
+    }
+   },
+   {
+    "code": "C2019-03",
+    "name": "Emergency Department",
+    "activities": 17,
+    "periods": 22,
+    "pathChanges": 0,
+    "finalSlipDays": 108,
+    "slipByPeriod": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     10,
+     30,
+     53,
+     308.38,
+     156.63,
+     128,
+     118.38,
+     111.25,
+     108
+    ],
+    "asBuiltLength": 1,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 21,
+      "caught": 21,
+      "truth": 21
+     },
+     "currentCritical": {
+      "flagged": 21,
+      "caught": 21,
+      "truth": 21
+     },
+     "lowFloat": {
+      "flagged": 21,
+      "caught": 21,
+      "truth": 21
+     }
+    }
+   },
+   {
+    "code": "C2019-04",
+    "name": "Nuclear Healthcare",
+    "activities": 33,
+    "periods": 24,
+    "pathChanges": 10,
+    "finalSlipDays": 107,
+    "slipByPeriod": [
+     0,
+     -35,
+     -35,
+     -35,
+     -35,
+     -35,
+     -35,
+     -35,
+     -36,
+     -36,
+     -36,
+     -36,
+     -29,
+     -9,
+     13,
+     34,
+     83,
+     125,
+     169,
+     215,
+     143,
+     108,
+     142,
+     107
+    ],
+    "asBuiltLength": 25,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 263,
+      "caught": 187,
+      "truth": 199
+     },
+     "currentCritical": {
+      "flagged": 193,
+      "caught": 118,
+      "truth": 199
+     },
+     "lowFloat": {
+      "flagged": 244,
+      "caught": 137,
+      "truth": 199
+     }
+    }
+   },
+   {
+    "code": "C2019-05",
+    "name": "Fuel Tank Filter",
+    "activities": 15,
+    "periods": 10,
+    "pathChanges": 7,
+    "finalSlipDays": 4,
+    "slipByPeriod": [
+     51,
+     15.38,
+     485,
+     94.25,
+     72,
+     148,
+     243,
+     101.75,
+     44,
+     4
+    ],
+    "asBuiltLength": 4,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 58,
+      "caught": 26,
+      "truth": 32
+     },
+     "currentCritical": {
+      "flagged": 29,
+      "caught": 14,
+      "truth": 32
+     },
+     "lowFloat": {
+      "flagged": 35,
+      "caught": 14,
+      "truth": 32
+     }
+    }
+   },
+   {
+    "code": "C2019-06",
+    "name": "Production Line Change",
+    "activities": 23,
+    "periods": 11,
+    "pathChanges": 4,
+    "finalSlipDays": -135,
+    "slipByPeriod": [
+     0,
+     0,
+     0,
+     6,
+     -38.12,
+     94.5,
+     43,
+     -79,
+     -47,
+     -102.75,
+     -135
+    ],
+    "asBuiltLength": 5,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 24,
+      "caught": 0,
+      "truth": 21
+     },
+     "currentCritical": {
+      "flagged": 25,
+      "caught": 2,
+      "truth": 21
+     },
+     "lowFloat": {
+      "flagged": 30,
+      "caught": 3,
+      "truth": 21
+     }
+    }
+   },
+   {
+    "code": "C2019-07",
+    "name": "Gluing Machine",
+    "activities": 8,
+    "periods": 10,
+    "pathChanges": 4,
+    "finalSlipDays": 31,
+    "slipByPeriod": [
+     0,
+     -8,
+     -8,
+     -8,
+     46,
+     74,
+     48.25,
+     94,
+     74,
+     31
+    ],
+    "asBuiltLength": 2,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 18,
+      "caught": 9,
+      "truth": 13
+     },
+     "currentCritical": {
+      "flagged": 15,
+      "caught": 5,
+      "truth": 13
+     },
+     "lowFloat": {
+      "flagged": 16,
+      "caught": 6,
+      "truth": 13
+     }
+    }
+   },
+   {
+    "code": "C2019-08",
+    "name": "Labeling Machine",
+    "activities": 7,
+    "periods": 9,
+    "pathChanges": 1,
+    "finalSlipDays": 67,
+    "slipByPeriod": [
+     0,
+     0,
+     0,
+     8,
+     66,
+     94,
+     90,
+     64,
+     67
+    ],
+    "asBuiltLength": 5,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 8,
+      "caught": 8,
+      "truth": 29
+     },
+     "currentCritical": {
+      "flagged": 16,
+      "caught": 16,
+      "truth": 29
+     },
+     "lowFloat": {
+      "flagged": 22,
+      "caught": 22,
+      "truth": 29
+     }
+    }
+   },
+   {
+    "code": "C2019-11",
+    "name": "Tournament infrastructure",
+    "activities": 30,
+    "periods": 23,
+    "pathChanges": 2,
+    "finalSlipDays": -4.86,
+    "slipByPeriod": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     -4.86
+    ],
+    "asBuiltLength": 6,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 65,
+      "caught": 43,
+      "truth": 49
+     },
+     "currentCritical": {
+      "flagged": 62,
+      "caught": 40,
+      "truth": 49
+     },
+     "lowFloat": {
+      "flagged": 133,
+      "caught": 43,
+      "truth": 49
+     }
+    }
+   }
+  ]
+ },
+ "logic": {
+  "scheduled": 189,
+  "networkFailures": [],
+  "notStudied": {
+   "no tracking periods": 72,
+   "last tracking period still has unfinished activities": 5
+  },
+  "studied": 112,
+  "activitiesStudied": 6107,
+  "periodsCompared": 1262,
+  "pathChangePeriods": 210,
+  "finalSlipDays": {
+   "median": 51,
+   "min": -48,
+   "max": 545,
+   "late": 92,
+   "early": 7
+  },
+  "pooled": {
+   "baselineCritical": {
+    "flagged": 11132,
+    "caught": 7365,
+    "truth": 9580,
+    "catchRate": 0.769,
+    "falseAlarmRate": 0.338
+   },
+   "currentCritical": {
+    "flagged": 11646,
+    "caught": 7635,
+    "truth": 9580,
+    "catchRate": 0.797,
+    "falseAlarmRate": 0.344
+   },
+   "lowFloat": {
+    "flagged": 14126,
+    "caught": 8029,
+    "truth": 9580,
+    "catchRate": 0.838,
+    "falseAlarmRate": 0.432
+   }
+  },
+  "bestOrTiedBestCatchRate": {
+   "baselineCritical": 60,
+   "currentCritical": 66,
+   "lowFloat": 104
+  },
+  "lowFloatThresholdSensitivity": [
+   {
+    "days": 0,
+    "flagged": 11646,
+    "caught": 7635,
+    "truth": 9580,
+    "catchRate": 0.797,
+    "falseAlarmRate": 0.344
+   },
+   {
+    "days": 2,
+    "flagged": 12938,
+    "caught": 7808,
+    "truth": 9580,
+    "catchRate": 0.815,
+    "falseAlarmRate": 0.397
+   },
+   {
+    "days": 5,
+    "flagged": 14126,
+    "caught": 8029,
+    "truth": 9580,
+    "catchRate": 0.838,
+    "falseAlarmRate": 0.432
+   },
+   {
+    "days": 10,
+    "flagged": 16120,
+    "caught": 8320,
+    "truth": 9580,
+    "catchRate": 0.868,
+    "falseAlarmRate": 0.484
+   },
+   {
+    "days": 20,
+    "flagged": 18310,
+    "caught": 8459,
+    "truth": 9580,
+    "catchRate": 0.883,
+    "falseAlarmRate": 0.538
+   }
+  ],
+  "perProject": [
+   {
+    "code": "C2011-05",
+    "name": "Telecom System Agnes",
+    "activities": 21,
+    "periods": 5,
+    "pathChanges": 1,
+    "finalSlipDays": 10,
+    "slipByPeriod": [
+     0,
+     0,
+     2,
+     7,
+     10
+    ],
+    "asBuiltLength": 12,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 30,
+      "caught": 19,
+      "truth": 26
+     },
+     "currentCritical": {
+      "flagged": 31,
+      "caught": 22,
+      "truth": 26
+     },
+     "lowFloat": {
+      "flagged": 36,
+      "caught": 24,
+      "truth": 26
+     }
+    }
+   },
+   {
+    "code": "C2011-07",
+    "name": "Patient Transport System",
+    "activities": 49,
+    "periods": 23,
+    "pathChanges": 3,
+    "finalSlipDays": 56,
+    "slipByPeriod": [
+     0,
+     0,
+     1,
+     0,
+     0,
+     1,
+     0,
+     1,
+     1,
+     0,
+     6.5,
+     17,
+     37,
+     11,
+     29,
+     46,
+     47,
+     51,
+     54,
+     54,
+     54,
+     55.38,
+     56
+    ],
+    "asBuiltLength": 27,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 412,
+      "caught": 227,
+      "truth": 293
+     },
+     "currentCritical": {
+      "flagged": 414,
+      "caught": 234,
+      "truth": 293
+     },
+     "lowFloat": {
+      "flagged": 454,
+      "caught": 235,
+      "truth": 293
+     }
+    }
+   },
+   {
+    "code": "C2011-10",
+    "name": "Building a House",
+    "activities": 34,
+    "periods": 41,
+    "pathChanges": 0,
+    "finalSlipDays": 22.63,
+    "slipByPeriod": [
+     5.75,
+     5.75,
+     5.75,
+     5.75,
+     5.75,
+     6.75,
+     26,
+     26,
+     26,
+     26,
+     26,
+     26,
+     26,
+     26,
+     26,
+     26,
+     26,
+     26,
+     26,
+     26,
+     25.25,
+     25.25,
+     23.38,
+     23.38,
+     23.38,
+     20.38,
+     21,
+     21,
+     23.75,
+     23.75,
+     23.75,
+     23.75,
+     24,
+     23.63,
+     24,
+     27.13,
+     27.13,
+     27.13,
+     27.13,
+     22.63,
+     22.63
+    ],
+    "asBuiltLength": 16,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 449,
+      "caught": 409,
+      "truth": 409
+     },
+     "currentCritical": {
+      "flagged": 449,
+      "caught": 409,
+      "truth": 409
+     },
+     "lowFloat": {
+      "flagged": 505,
+      "caught": 409,
+      "truth": 409
+     }
+    }
+   },
+   {
+    "code": "C2011-12",
+    "name": "Claeys-Verhelst Premises",
+    "activities": 49,
+    "periods": 8,
+    "pathChanges": 1,
+    "finalSlipDays": 64,
+    "slipByPeriod": [
+     0,
+     44,
+     43,
+     26,
+     25.88,
+     63,
+     64,
+     64
+    ],
+    "asBuiltLength": 8,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 88,
+      "caught": 24,
+      "truth": 45
+     },
+     "currentCritical": {
+      "flagged": 88,
+      "caught": 25,
+      "truth": 45
+     },
+     "lowFloat": {
+      "flagged": 99,
+      "caught": 31,
+      "truth": 45
+     }
+    }
+   },
+   {
+    "code": "C2012-13",
+    "name": "Pumping Station Jabbeke",
+    "activities": 74,
+    "periods": 28,
+    "pathChanges": 7,
+    "finalSlipDays": 55,
+    "slipByPeriod": [
+     0,
+     -5,
+     -5,
+     -5,
+     -5,
+     -2,
+     3,
+     3,
+     5,
+     10,
+     10,
+     15,
+     15,
+     16.5,
+     21.5,
+     26,
+     31,
+     36,
+     41,
+     43,
+     43,
+     48,
+     47,
+     49,
+     54,
+     57,
+     62,
+     55
+    ],
+    "asBuiltLength": 21,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 559,
+      "caught": 4,
+      "truth": 212
+     },
+     "currentCritical": {
+      "flagged": 450,
+      "caught": 96,
+      "truth": 212
+     },
+     "lowFloat": {
+      "flagged": 759,
+      "caught": 155,
+      "truth": 212
+     }
+    }
+   },
+   {
+    "code": "C2012-15",
+    "name": "The Master Project",
+    "activities": 134,
+    "periods": 7,
+    "pathChanges": 1,
+    "finalSlipDays": 27.55,
+    "slipByPeriod": [
+     2.36,
+     7,
+     11.55,
+     16.36,
+     21,
+     25.91,
+     27.55
+    ],
+    "asBuiltLength": 26,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 5,
+      "caught": 0,
+      "truth": 82
+     },
+     "currentCritical": {
+      "flagged": 82,
+      "caught": 79,
+      "truth": 82
+     },
+     "lowFloat": {
+      "flagged": 219,
+      "caught": 82,
+      "truth": 82
+     }
+    }
+   },
+   {
+    "code": "C2012-17",
+    "name": "Building a Dream",
+    "activities": 33,
+    "periods": 41,
+    "pathChanges": 0,
+    "finalSlipDays": 64.63,
+    "slipByPeriod": [
+     0.25,
+     3.88,
+     9.75,
+     9.75,
+     9.75,
+     11.13,
+     11.13,
+     15.88,
+     15.88,
+     20,
+     20,
+     20,
+     29,
+     29,
+     29,
+     29,
+     32.88,
+     32.88,
+     35.75,
+     38.63,
+     38.63,
+     38.63,
+     38.63,
+     38.63,
+     38.63,
+     41.38,
+     41.38,
+     41.38,
+     48.5,
+     48.5,
+     48.5,
+     51.88,
+     51.88,
+     59.25,
+     59.25,
+     59.25,
+     59.63,
+     61.25,
+     62.63,
+     64.38,
+     64.63
+    ],
+    "asBuiltLength": 20,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 468,
+      "caught": 431,
+      "truth": 468
+     },
+     "currentCritical": {
+      "flagged": 468,
+      "caught": 431,
+      "truth": 468
+     },
+     "lowFloat": {
+      "flagged": 612,
+      "caught": 468,
+      "truth": 468
+     }
+    }
+   },
+   {
+    "code": "C2013-01",
+    "name": "Wiedauwkaai Fenders",
+    "activities": 42,
+    "periods": 6,
+    "pathChanges": 0,
+    "finalSlipDays": 0,
+    "slipByPeriod": [
+     0,
+     22,
+     1,
+     -2,
+     3,
+     0
+    ],
+    "asBuiltLength": 16,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 5,
+      "caught": 0,
+      "truth": 40
+     },
+     "currentCritical": {
+      "flagged": 5,
+      "caught": 0,
+      "truth": 40
+     },
+     "lowFloat": {
+      "flagged": 5,
+      "caught": 0,
+      "truth": 40
+     }
+    }
+   },
+   {
+    "code": "C2013-02",
+    "name": "Sewage Plant Hove",
+    "activities": 181,
+    "periods": 17,
+    "pathChanges": 2,
+    "finalSlipDays": 8,
+    "slipByPeriod": [
+     3,
+     2,
+     2,
+     2,
+     1,
+     0,
+     3,
+     1,
+     1,
+     2,
+     1,
+     0,
+     0,
+     8,
+     8,
+     8,
+     8
+    ],
+    "asBuiltLength": 1,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 16,
+      "caught": 0,
+      "truth": 16
+     },
+     "currentCritical": {
+      "flagged": 21,
+      "caught": 3,
+      "truth": 16
+     },
+     "lowFloat": {
+      "flagged": 22,
+      "caught": 3,
+      "truth": 16
+     }
+    }
+   },
+   {
+    "code": "C2013-03",
+    "name": "Brussels Finance Tower",
+    "activities": 55,
+    "periods": 18,
+    "pathChanges": 9,
+    "finalSlipDays": 1,
+    "slipByPeriod": [
+     -64,
+     -72,
+     -91,
+     -47,
+     -26,
+     -4,
+     15,
+     30,
+     50,
+     67,
+     80,
+     101,
+     108,
+     128,
+     150,
+     151,
+     145,
+     1
+    ],
+    "asBuiltLength": 1,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 17,
+      "caught": 0,
+      "truth": 17
+     },
+     "currentCritical": {
+      "flagged": 17,
+      "caught": 0,
+      "truth": 17
+     },
+     "lowFloat": {
+      "flagged": 30,
+      "caught": 0,
+      "truth": 17
+     }
+    }
+   },
+   {
+    "code": "C2013-04",
+    "name": "Kitchen Tower Anderlecht",
+    "activities": 252,
+    "periods": 11,
+    "pathChanges": 1,
+    "finalSlipDays": 120,
+    "slipByPeriod": [
+     22,
+     164,
+     166,
+     166,
+     106,
+     104,
+     105,
+     102,
+     123,
+     121,
+     120
+    ],
+    "asBuiltLength": 114,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 10,
+      "caught": 0,
+      "truth": 520
+     },
+     "currentCritical": {
+      "flagged": 19,
+      "caught": 0,
+      "truth": 520
+     },
+     "lowFloat": {
+      "flagged": 20,
+      "caught": 0,
+      "truth": 520
+     }
+    }
+   },
+   {
+    "code": "C2013-05",
+    "name": "PET Packaging",
+    "activities": 28,
+    "periods": 31,
+    "pathChanges": 4,
+    "finalSlipDays": 193,
+    "slipByPeriod": [
+     21,
+     41,
+     84,
+     84,
+     84,
+     84,
+     84,
+     84,
+     84,
+     84,
+     84,
+     84,
+     108,
+     108,
+     108,
+     108,
+     108,
+     128,
+     150,
+     173,
+     193,
+     193,
+     195,
+     193,
+     193,
+     193,
+     193,
+     193,
+     193,
+     193,
+     193
+    ],
+    "asBuiltLength": 1,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 50,
+      "caught": 0,
+      "truth": 30
+     },
+     "currentCritical": {
+      "flagged": 74,
+      "caught": 12,
+      "truth": 30
+     },
+     "lowFloat": {
+      "flagged": 77,
+      "caught": 14,
+      "truth": 30
+     }
+    }
+   },
+   {
+    "code": "C2013-06",
+    "name": "Government Office Building",
+    "activities": 276,
+    "periods": 18,
+    "pathChanges": 6,
+    "finalSlipDays": 29,
+    "slipByPeriod": [
+     6,
+     14,
+     41,
+     41,
+     33,
+     28,
+     22,
+     1.13,
+     3.5,
+     3.63,
+     4,
+     23,
+     37,
+     11,
+     15,
+     18,
+     29,
+     29
+    ],
+    "asBuiltLength": 1,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 153,
+      "caught": 0,
+      "truth": 17
+     },
+     "currentCritical": {
+      "flagged": 180,
+      "caught": 1,
+      "truth": 17
+     },
+     "lowFloat": {
+      "flagged": 246,
+      "caught": 2,
+      "truth": 17
+     }
+    }
+   },
+   {
+    "code": "C2013-07",
+    "name": "Family Residence",
+    "activities": 46,
+    "periods": 11,
+    "pathChanges": 2,
+    "finalSlipDays": 84,
+    "slipByPeriod": [
+     9,
+     19,
+     19,
+     22,
+     30,
+     44,
+     46,
+     56,
+     69,
+     84,
+     84
+    ],
+    "asBuiltLength": 19,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 97,
+      "caught": 87,
+      "truth": 97
+     },
+     "currentCritical": {
+      "flagged": 98,
+      "caught": 85,
+      "truth": 97
+     },
+     "lowFloat": {
+      "flagged": 184,
+      "caught": 97,
+      "truth": 97
+     }
+    }
+   },
+   {
+    "code": "C2013-08",
+    "name": "Timber House",
+    "activities": 42,
+    "periods": 13,
+    "pathChanges": 0,
+    "finalSlipDays": 169,
+    "slipByPeriod": [
+     40,
+     120,
+     132,
+     132,
+     139.5,
+     144,
+     145,
+     157,
+     157,
+     166,
+     166,
+     168,
+     169
+    ],
+    "asBuiltLength": 1,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 104,
+      "caught": 0,
+      "truth": 12
+     },
+     "currentCritical": {
+      "flagged": 104,
+      "caught": 0,
+      "truth": 12
+     },
+     "lowFloat": {
+      "flagged": 144,
+      "caught": 1,
+      "truth": 12
+     }
+    }
+   },
+   {
+    "code": "C2013-09",
+    "name": "Urban Development Project",
+    "activities": 71,
+    "periods": 10,
+    "pathChanges": 0,
+    "finalSlipDays": 89,
+    "slipByPeriod": [
+     10,
+     10,
+     15,
+     20,
+     30,
+     38,
+     38,
+     87,
+     87,
+     89
+    ],
+    "asBuiltLength": 23,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 118,
+      "caught": 73,
+      "truth": 106
+     },
+     "currentCritical": {
+      "flagged": 118,
+      "caught": 73,
+      "truth": 106
+     },
+     "lowFloat": {
+      "flagged": 154,
+      "caught": 80,
+      "truth": 106
+     }
+    }
+   },
+   {
+    "code": "C2013-10",
+    "name": "Town Square",
+    "activities": 197,
+    "periods": 30,
+    "pathChanges": 4,
+    "finalSlipDays": 545,
+    "slipByPeriod": [
+     541,
+     541,
+     541,
+     541,
+     541,
+     541,
+     545,
+     546,
+     546,
+     546,
+     546,
+     553,
+     554,
+     554,
+     554,
+     554,
+     554,
+     554,
+     554,
+     554,
+     546,
+     546,
+     553,
+     561,
+     561,
+     561,
+     561,
+     560,
+     560,
+     545
+    ],
+    "asBuiltLength": 1,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 111,
+      "caught": 0,
+      "truth": 29
+     },
+     "currentCritical": {
+      "flagged": 111,
+      "caught": 0,
+      "truth": 29
+     },
+     "lowFloat": {
+      "flagged": 125,
+      "caught": 3,
+      "truth": 29
+     }
+    }
+   },
+   {
+    "code": "C2013-11",
+    "name": "Recreation Complex",
+    "activities": 167,
+    "periods": 20,
+    "pathChanges": 6,
+    "finalSlipDays": 80,
+    "slipByPeriod": [
+     29,
+     27,
+     27,
+     32,
+     41,
+     55,
+     61,
+     62,
+     67,
+     64,
+     59,
+     80,
+     80,
+     80,
+     87,
+     93,
+     98,
+     102,
+     80,
+     80
+    ],
+    "asBuiltLength": 40,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 321,
+      "caught": 130,
+      "truth": 235
+     },
+     "currentCritical": {
+      "flagged": 303,
+      "caught": 124,
+      "truth": 235
+     },
+     "lowFloat": {
+      "flagged": 372,
+      "caught": 128,
+      "truth": 235
+     }
+    }
+   },
+   {
+    "code": "C2013-12",
+    "name": "Young Cattle Barn",
+    "activities": 29,
+    "periods": 5,
+    "pathChanges": 1,
+    "finalSlipDays": 73,
+    "slipByPeriod": [
+     8,
+     15,
+     56,
+     76,
+     73
+    ],
+    "asBuiltLength": 18,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 43,
+      "caught": 42,
+      "truth": 42
+     },
+     "currentCritical": {
+      "flagged": 41,
+      "caught": 40,
+      "truth": 42
+     },
+     "lowFloat": {
+      "flagged": 44,
+      "caught": 42,
+      "truth": 42
+     }
+    }
+   },
+   {
+    "code": "C2013-13",
+    "name": "Office Finishing Works (1)",
+    "activities": 11,
+    "periods": 9,
+    "pathChanges": 3,
+    "finalSlipDays": 41,
+    "slipByPeriod": [
+     -0.87,
+     1.88,
+     3,
+     4.88,
+     21,
+     62,
+     85,
+     99,
+     41
+    ],
+    "asBuiltLength": 2,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 49,
+      "caught": 7,
+      "truth": 15
+     },
+     "currentCritical": {
+      "flagged": 41,
+      "caught": 8,
+      "truth": 15
+     },
+     "lowFloat": {
+      "flagged": 41,
+      "caught": 8,
+      "truth": 15
+     }
+    }
+   },
+   {
+    "code": "C2013-14",
+    "name": "Office Finishing Works (2)",
+    "activities": 9,
+    "periods": 2,
+    "pathChanges": 0,
+    "finalSlipDays": 19,
+    "slipByPeriod": [
+     34,
+     19
+    ],
+    "asBuiltLength": 1,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 2,
+      "caught": 1,
+      "truth": 1
+     },
+     "currentCritical": {
+      "flagged": 2,
+      "caught": 1,
+      "truth": 1
+     },
+     "lowFloat": {
+      "flagged": 2,
+      "caught": 1,
+      "truth": 1
+     }
+    }
+   },
+   {
+    "code": "C2013-15",
+    "name": "Office Finishing Works (3)",
+    "activities": 17,
+    "periods": 6,
+    "pathChanges": 1,
+    "finalSlipDays": -48,
+    "slipByPeriod": [
+     10,
+     32,
+     -11,
+     -88,
+     -88,
+     -48
+    ],
+    "asBuiltLength": 1,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 6,
+      "caught": 0,
+      "truth": 0
+     },
+     "currentCritical": {
+      "flagged": 5,
+      "caught": 0,
+      "truth": 0
+     },
+     "lowFloat": {
+      "flagged": 5,
+      "caught": 0,
+      "truth": 0
+     }
+    }
+   },
+   {
+    "code": "C2013-16",
+    "name": "Office Finishing Works (4)",
+    "activities": 7,
+    "periods": 5,
+    "pathChanges": 1,
+    "finalSlipDays": -21,
+    "slipByPeriod": [
+     -38,
+     -37,
+     -34,
+     -40.87,
+     -21
+    ],
+    "asBuiltLength": 1,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 9,
+      "caught": 0,
+      "truth": 4
+     },
+     "currentCritical": {
+      "flagged": 13,
+      "caught": 1,
+      "truth": 4
+     },
+     "lowFloat": {
+      "flagged": 16,
+      "caught": 1,
+      "truth": 4
+     }
+    }
+   },
+   {
+    "code": "C2013-17",
+    "name": "Office Finishing Works (5)",
+    "activities": 23,
+    "periods": 5,
+    "pathChanges": 1,
+    "finalSlipDays": -21,
+    "slipByPeriod": [
+     44,
+     -21,
+     -1,
+     19,
+     -21
+    ],
+    "asBuiltLength": 8,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 5,
+      "caught": 3,
+      "truth": 16
+     },
+     "currentCritical": {
+      "flagged": 15,
+      "caught": 8,
+      "truth": 16
+     },
+     "lowFloat": {
+      "flagged": 15,
+      "caught": 8,
+      "truth": 16
+     }
+    }
+   },
+   {
+    "code": "C2014-01",
+    "name": "Mixed-use Building",
+    "activities": 53,
+    "periods": 24,
+    "pathChanges": 5,
+    "finalSlipDays": -12,
+    "slipByPeriod": [
+     5,
+     5,
+     5,
+     5,
+     10,
+     20,
+     20,
+     20,
+     5,
+     -3,
+     11,
+     11,
+     6,
+     6,
+     6,
+     6,
+     6,
+     8,
+     29,
+     34,
+     54,
+     -15,
+     -12,
+     -12
+    ],
+    "asBuiltLength": 18,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 363,
+      "caught": 187,
+      "truth": 208
+     },
+     "currentCritical": {
+      "flagged": 351,
+      "caught": 184,
+      "truth": 208
+     },
+     "lowFloat": {
+      "flagged": 406,
+      "caught": 199,
+      "truth": 208
+     }
+    }
+   },
+   {
+    "code": "C2014-02",
+    "name": "Playing Cards",
+    "activities": 23,
+    "periods": 29,
+    "pathChanges": 2,
+    "finalSlipDays": 22,
+    "slipByPeriod": [
+     0,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     15,
+     15,
+     15,
+     15,
+     15,
+     15,
+     15,
+     15,
+     15,
+     20,
+     22,
+     22,
+     22,
+     22,
+     22,
+     22,
+     22,
+     22,
+     22,
+     22
+    ],
+    "asBuiltLength": 18,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 339,
+      "caught": 311,
+      "truth": 311
+     },
+     "currentCritical": {
+      "flagged": 324,
+      "caught": 288,
+      "truth": 311
+     },
+     "lowFloat": {
+      "flagged": 357,
+      "caught": 311,
+      "truth": 311
+     }
+    }
+   },
+   {
+    "code": "C2014-03",
+    "name": "Organizational Development",
+    "activities": 112,
+    "periods": 13,
+    "pathChanges": 7,
+    "finalSlipDays": 179.13,
+    "slipByPeriod": [
+     20,
+     40,
+     84.5,
+     94.5,
+     99.63,
+     139.38,
+     139.38,
+     159.38,
+     194.25,
+     224.25,
+     224.25,
+     224.25,
+     179.13
+    ],
+    "asBuiltLength": 2,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 87,
+      "caught": 0,
+      "truth": 20
+     },
+     "currentCritical": {
+      "flagged": 128,
+      "caught": 8,
+      "truth": 20
+     },
+     "lowFloat": {
+      "flagged": 292,
+      "caught": 14,
+      "truth": 20
+     }
+    }
+   },
+   {
+    "code": "C2014-04",
+    "name": "Compressor Station Zelzate",
+    "activities": 24,
+    "periods": 36,
+    "pathChanges": 0,
+    "finalSlipDays": 323,
+    "slipByPeriod": [
+     0,
+     212.38,
+     26.25,
+     135,
+     46.63,
+     54.25,
+     77.38,
+     244,
+     109.63,
+     90.25,
+     88,
+     76.5,
+     104.38,
+     94.63,
+     54.75,
+     90,
+     75,
+     41,
+     53,
+     73,
+     59,
+     32,
+     59,
+     132,
+     133,
+     134,
+     135,
+     137,
+     158,
+     158,
+     181.63,
+     206.25,
+     218,
+     323,
+     373.63,
+     323
+    ],
+    "asBuiltLength": 24,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 374,
+      "caught": 374,
+      "truth": 374
+     },
+     "currentCritical": {
+      "flagged": 374,
+      "caught": 374,
+      "truth": 374
+     },
+     "lowFloat": {
+      "flagged": 374,
+      "caught": 374,
+      "truth": 374
+     }
+    }
+   },
+   {
+    "code": "C2014-05",
+    "name": "Apartment Building (1)",
+    "activities": 25,
+    "periods": 13,
+    "pathChanges": 1,
+    "finalSlipDays": 46,
+    "slipByPeriod": [
+     15,
+     20,
+     40,
+     40,
+     40,
+     40,
+     40,
+     35,
+     40,
+     40,
+     40,
+     45,
+     46
+    ],
+    "asBuiltLength": 15,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 120,
+      "caught": 100,
+      "truth": 100
+     },
+     "currentCritical": {
+      "flagged": 119,
+      "caught": 100,
+      "truth": 100
+     },
+     "lowFloat": {
+      "flagged": 152,
+      "caught": 100,
+      "truth": 100
+     }
+    }
+   },
+   {
+    "code": "C2014-06",
+    "name": "Apartment Building (2)",
+    "activities": 29,
+    "periods": 19,
+    "pathChanges": 1,
+    "finalSlipDays": 64,
+    "slipByPeriod": [
+     0,
+     5,
+     45,
+     45,
+     60,
+     60,
+     60,
+     55,
+     50,
+     58,
+     58,
+     57,
+     60,
+     60,
+     60,
+     63,
+     63,
+     63,
+     64
+    ],
+    "asBuiltLength": 17,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 184,
+      "caught": 155,
+      "truth": 155
+     },
+     "currentCritical": {
+      "flagged": 182,
+      "caught": 155,
+      "truth": 155
+     },
+     "lowFloat": {
+      "flagged": 219,
+      "caught": 155,
+      "truth": 155
+     }
+    }
+   },
+   {
+    "code": "C2014-07",
+    "name": "Apartment Building (3)",
+    "activities": 25,
+    "periods": 14,
+    "pathChanges": 2,
+    "finalSlipDays": 51,
+    "slipByPeriod": [
+     15,
+     25,
+     35,
+     35,
+     45,
+     30,
+     30,
+     35,
+     35,
+     35,
+     35,
+     45,
+     45,
+     51
+    ],
+    "asBuiltLength": 15,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 129,
+      "caught": 98,
+      "truth": 98
+     },
+     "currentCritical": {
+      "flagged": 127,
+      "caught": 98,
+      "truth": 98
+     },
+     "lowFloat": {
+      "flagged": 140,
+      "caught": 98,
+      "truth": 98
+     }
+    }
+   },
+   {
+    "code": "C2014-08",
+    "name": "Apartment Building (4)",
+    "activities": 39,
+    "periods": 13,
+    "pathChanges": 0,
+    "finalSlipDays": 70,
+    "slipByPeriod": [
+     11,
+     11,
+     33,
+     38,
+     33,
+     38,
+     43,
+     48,
+     53,
+     53,
+     63,
+     63,
+     70
+    ],
+    "asBuiltLength": 18,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 142,
+      "caught": 119,
+      "truth": 119
+     },
+     "currentCritical": {
+      "flagged": 142,
+      "caught": 119,
+      "truth": 119
+     },
+     "lowFloat": {
+      "flagged": 142,
+      "caught": 119,
+      "truth": 119
+     }
+    }
+   },
+   {
+    "code": "C2015-01",
+    "name": "Young Cattle Barn (2)",
+    "activities": 27,
+    "periods": 9,
+    "pathChanges": 0,
+    "finalSlipDays": 91.88,
+    "slipByPeriod": [
+     20,
+     13.88,
+     35.88,
+     50.88,
+     61,
+     80.88,
+     88,
+     109.88,
+     91.88
+    ],
+    "asBuiltLength": 16,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 65,
+      "caught": 65,
+      "truth": 65
+     },
+     "currentCritical": {
+      "flagged": 65,
+      "caught": 65,
+      "truth": 65
+     },
+     "lowFloat": {
+      "flagged": 95,
+      "caught": 65,
+      "truth": 65
+     }
+    }
+   },
+   {
+    "code": "C2015-02",
+    "name": "Railway Station (1)",
+    "activities": 216,
+    "periods": 9,
+    "pathChanges": 5,
+    "finalSlipDays": 92,
+    "slipByPeriod": [
+     41,
+     96,
+     151,
+     138,
+     172,
+     189,
+     244,
+     272,
+     92
+    ],
+    "asBuiltLength": 1,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 83,
+      "caught": 0,
+      "truth": 8
+     },
+     "currentCritical": {
+      "flagged": 68,
+      "caught": 1,
+      "truth": 8
+     },
+     "lowFloat": {
+      "flagged": 150,
+      "caught": 1,
+      "truth": 8
+     }
+    }
+   },
+   {
+    "code": "C2015-04",
+    "name": "Apartment Building (5)",
+    "activities": 56,
+    "periods": 8,
+    "pathChanges": 1,
+    "finalSlipDays": 75,
+    "slipByPeriod": [
+     5,
+     25,
+     30,
+     35,
+     65,
+     64.13,
+     90,
+     75
+    ],
+    "asBuiltLength": 14,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 69,
+      "caught": 55,
+      "truth": 55
+     },
+     "currentCritical": {
+      "flagged": 73,
+      "caught": 55,
+      "truth": 55
+     },
+     "lowFloat": {
+      "flagged": 89,
+      "caught": 55,
+      "truth": 55
+     }
+    }
+   },
+   {
+    "code": "C2015-05",
+    "name": "Apartment Building (6)",
+    "activities": 64,
+    "periods": 5,
+    "pathChanges": 2,
+    "finalSlipDays": 45,
+    "slipByPeriod": [
+     35,
+     35,
+     40,
+     65.13,
+     45
+    ],
+    "asBuiltLength": 14,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 30,
+      "caught": 18,
+      "truth": 28
+     },
+     "currentCritical": {
+      "flagged": 36,
+      "caught": 18,
+      "truth": 28
+     },
+     "lowFloat": {
+      "flagged": 47,
+      "caught": 27,
+      "truth": 28
+     }
+    }
+   },
+   {
+    "code": "C2015-06",
+    "name": "Family Residence (2)",
+    "activities": 184,
+    "periods": 10,
+    "pathChanges": 6,
+    "finalSlipDays": 30,
+    "slipByPeriod": [
+     15,
+     25,
+     35,
+     50,
+     30,
+     20,
+     25,
+     20,
+     35,
+     30
+    ],
+    "asBuiltLength": 33,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 259,
+      "caught": 168,
+      "truth": 168
+     },
+     "currentCritical": {
+      "flagged": 218,
+      "caught": 146,
+      "truth": 168
+     },
+     "lowFloat": {
+      "flagged": 228,
+      "caught": 146,
+      "truth": 168
+     }
+    }
+   },
+   {
+    "code": "C2015-07",
+    "name": "Industrial Complex (2)",
+    "activities": 138,
+    "periods": 9,
+    "pathChanges": 4,
+    "finalSlipDays": 60,
+    "slipByPeriod": [
+     -12,
+     0,
+     -1,
+     37,
+     76,
+     115,
+     69,
+     71,
+     60
+    ],
+    "asBuiltLength": 26,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 135,
+      "caught": 83,
+      "truth": 83
+     },
+     "currentCritical": {
+      "flagged": 154,
+      "caught": 80,
+      "truth": 83
+     },
+     "lowFloat": {
+      "flagged": 173,
+      "caught": 80,
+      "truth": 83
+     }
+    }
+   },
+   {
+    "code": "C2015-08",
+    "name": "Garden Center",
+    "activities": 186,
+    "periods": 8,
+    "pathChanges": 0,
+    "finalSlipDays": 61,
+    "slipByPeriod": [
+     24,
+     49,
+     54,
+     55,
+     59,
+     63,
+     75,
+     61
+    ],
+    "asBuiltLength": 28,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 120,
+      "caught": 113,
+      "truth": 113
+     },
+     "currentCritical": {
+      "flagged": 120,
+      "caught": 113,
+      "truth": 113
+     },
+     "lowFloat": {
+      "flagged": 120,
+      "caught": 113,
+      "truth": 113
+     }
+    }
+   },
+   {
+    "code": "C2015-09",
+    "name": "Railway Station (2)",
+    "activities": 348,
+    "periods": 9,
+    "pathChanges": 3,
+    "finalSlipDays": 260.13,
+    "slipByPeriod": [
+     55,
+     79,
+     133,
+     171,
+     210,
+     220,
+     258,
+     318.13,
+     260.13
+    ],
+    "asBuiltLength": 1,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 45,
+      "caught": 0,
+      "truth": 8
+     },
+     "currentCritical": {
+      "flagged": 62,
+      "caught": 0,
+      "truth": 8
+     },
+     "lowFloat": {
+      "flagged": 63,
+      "caught": 0,
+      "truth": 8
+     }
+    }
+   },
+   {
+    "code": "C2015-10",
+    "name": "Tax Return System (1)",
+    "activities": 20,
+    "periods": 3,
+    "pathChanges": 1,
+    "finalSlipDays": 81.88,
+    "slipByPeriod": [
+     15,
+     34.75,
+     81.88
+    ],
+    "asBuiltLength": 1,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 5,
+      "caught": 0,
+      "truth": 2
+     },
+     "currentCritical": {
+      "flagged": 7,
+      "caught": 0,
+      "truth": 2
+     },
+     "lowFloat": {
+      "flagged": 31,
+      "caught": 2,
+      "truth": 2
+     }
+    }
+   },
+   {
+    "code": "C2015-11",
+    "name": "Staff Authorization System",
+    "activities": 13,
+    "periods": 3,
+    "pathChanges": 1,
+    "finalSlipDays": 46.38,
+    "slipByPeriod": [
+     12.25,
+     27.63,
+     46.38
+    ],
+    "asBuiltLength": 2,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 4,
+      "caught": 2,
+      "truth": 4
+     },
+     "currentCritical": {
+      "flagged": 7,
+      "caught": 2,
+      "truth": 4
+     },
+     "lowFloat": {
+      "flagged": 15,
+      "caught": 4,
+      "truth": 4
+     }
+    }
+   },
+   {
+    "code": "C2015-12",
+    "name": "Premium Payment System",
+    "activities": 42,
+    "periods": 3,
+    "pathChanges": 1,
+    "finalSlipDays": 148.63,
+    "slipByPeriod": [
+     10.5,
+     28.5,
+     148.63
+    ],
+    "asBuiltLength": 2,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 7,
+      "caught": 0,
+      "truth": 4
+     },
+     "currentCritical": {
+      "flagged": 13,
+      "caught": 1,
+      "truth": 4
+     },
+     "lowFloat": {
+      "flagged": 23,
+      "caught": 1,
+      "truth": 4
+     }
+    }
+   },
+   {
+    "code": "C2015-13",
+    "name": "Broker Account Conversion System",
+    "activities": 22,
+    "periods": 4,
+    "pathChanges": 1,
+    "finalSlipDays": 112.63,
+    "slipByPeriod": [
+     37.75,
+     57.38,
+     84.75,
+     112.63
+    ],
+    "asBuiltLength": 2,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 6,
+      "caught": 3,
+      "truth": 6
+     },
+     "currentCritical": {
+      "flagged": 13,
+      "caught": 4,
+      "truth": 6
+     },
+     "lowFloat": {
+      "flagged": 47,
+      "caught": 6,
+      "truth": 6
+     }
+    }
+   },
+   {
+    "code": "C2015-14",
+    "name": "Supplementary Pensions Database",
+    "activities": 24,
+    "periods": 4,
+    "pathChanges": 2,
+    "finalSlipDays": 109.38,
+    "slipByPeriod": [
+     45,
+     70,
+     87.13,
+     109.38
+    ],
+    "asBuiltLength": 3,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 11,
+      "caught": 3,
+      "truth": 9
+     },
+     "currentCritical": {
+      "flagged": 13,
+      "caught": 3,
+      "truth": 9
+     },
+     "lowFloat": {
+      "flagged": 25,
+      "caught": 4,
+      "truth": 9
+     }
+    }
+   },
+   {
+    "code": "C2015-15",
+    "name": "FACTA System",
+    "activities": 19,
+    "periods": 3,
+    "pathChanges": 1,
+    "finalSlipDays": 51.25,
+    "slipByPeriod": [
+     12,
+     27.25,
+     51.25
+    ],
+    "asBuiltLength": 4,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 9,
+      "caught": 7,
+      "truth": 7
+     },
+     "currentCritical": {
+      "flagged": 10,
+      "caught": 7,
+      "truth": 7
+     },
+     "lowFloat": {
+      "flagged": 18,
+      "caught": 7,
+      "truth": 7
+     }
+    }
+   },
+   {
+    "code": "C2015-16",
+    "name": "Generic Document Output System",
+    "activities": 30,
+    "periods": 6,
+    "pathChanges": 4,
+    "finalSlipDays": 231.13,
+    "slipByPeriod": [
+     71,
+     171,
+     176,
+     193.88,
+     211,
+     231.13
+    ],
+    "asBuiltLength": 2,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 18,
+      "caught": 5,
+      "truth": 10
+     },
+     "currentCritical": {
+      "flagged": 36,
+      "caught": 5,
+      "truth": 10
+     },
+     "lowFloat": {
+      "flagged": 46,
+      "caught": 6,
+      "truth": 10
+     }
+    }
+   },
+   {
+    "code": "C2015-17",
+    "name": "Insurance Bundling System",
+    "activities": 91,
+    "periods": 5,
+    "pathChanges": 3,
+    "finalSlipDays": 175.13,
+    "slipByPeriod": [
+     32.88,
+     77.88,
+     119.38,
+     144.88,
+     175.13
+    ],
+    "asBuiltLength": 1,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 21,
+      "caught": 0,
+      "truth": 4
+     },
+     "currentCritical": {
+      "flagged": 24,
+      "caught": 0,
+      "truth": 4
+     },
+     "lowFloat": {
+      "flagged": 37,
+      "caught": 0,
+      "truth": 4
+     }
+    }
+   },
+   {
+    "code": "C2015-18",
+    "name": "Tax Return System (2)",
+    "activities": 21,
+    "periods": 3,
+    "pathChanges": 1,
+    "finalSlipDays": 117.5,
+    "slipByPeriod": [
+     23,
+     49.88,
+     117.5
+    ],
+    "asBuiltLength": 2,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 6,
+      "caught": 0,
+      "truth": 4
+     },
+     "currentCritical": {
+      "flagged": 6,
+      "caught": 0,
+      "truth": 4
+     },
+     "lowFloat": {
+      "flagged": 20,
+      "caught": 1,
+      "truth": 4
+     }
+    }
+   },
+   {
+    "code": "C2015-21",
+    "name": "Investment Product (1)",
+    "activities": 17,
+    "periods": 2,
+    "pathChanges": 0,
+    "finalSlipDays": 34.88,
+    "slipByPeriod": [
+     4.5,
+     34.88
+    ],
+    "asBuiltLength": 4,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 1,
+      "caught": 0,
+      "truth": 2
+     },
+     "currentCritical": {
+      "flagged": 3,
+      "caught": 1,
+      "truth": 2
+     },
+     "lowFloat": {
+      "flagged": 8,
+      "caught": 2,
+      "truth": 2
+     }
+    }
+   },
+   {
+    "code": "C2015-22",
+    "name": "Risk Profile Questionnaire",
+    "activities": 31,
+    "periods": 4,
+    "pathChanges": 2,
+    "finalSlipDays": 140.75,
+    "slipByPeriod": [
+     76,
+     99.25,
+     124.25,
+     140.75
+    ],
+    "asBuiltLength": 3,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 6,
+      "caught": 0,
+      "truth": 9
+     },
+     "currentCritical": {
+      "flagged": 15,
+      "caught": 4,
+      "truth": 9
+     },
+     "lowFloat": {
+      "flagged": 37,
+      "caught": 6,
+      "truth": 9
+     }
+    }
+   },
+   {
+    "code": "C2015-23",
+    "name": "Investment Product (2)",
+    "activities": 40,
+    "periods": 4,
+    "pathChanges": 1,
+    "finalSlipDays": 102.13,
+    "slipByPeriod": [
+     49,
+     78.63,
+     88.38,
+     102.13
+    ],
+    "asBuiltLength": 6,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 15,
+      "caught": 3,
+      "truth": 15
+     },
+     "currentCritical": {
+      "flagged": 16,
+      "caught": 13,
+      "truth": 15
+     },
+     "lowFloat": {
+      "flagged": 25,
+      "caught": 13,
+      "truth": 15
+     }
+    }
+   },
+   {
+    "code": "C2015-24",
+    "name": "CRM System",
+    "activities": 29,
+    "periods": 6,
+    "pathChanges": 3,
+    "finalSlipDays": 208.38,
+    "slipByPeriod": [
+     18.13,
+     63.13,
+     108.13,
+     154,
+     175.25,
+     208.38
+    ],
+    "asBuiltLength": 1,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 10,
+      "caught": 0,
+      "truth": 5
+     },
+     "currentCritical": {
+      "flagged": 15,
+      "caught": 0,
+      "truth": 5
+     },
+     "lowFloat": {
+      "flagged": 43,
+      "caught": 1,
+      "truth": 5
+     }
+    }
+   },
+   {
+    "code": "C2015-25",
+    "name": "Beer Tasting",
+    "activities": 26,
+    "periods": 3,
+    "pathChanges": 1,
+    "finalSlipDays": 12.46,
+    "slipByPeriod": [
+     4.92,
+     10.77,
+     12.46
+    ],
+    "asBuiltLength": 4,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 4,
+      "caught": 0,
+      "truth": 8
+     },
+     "currentCritical": {
+      "flagged": 13,
+      "caught": 7,
+      "truth": 8
+     },
+     "lowFloat": {
+      "flagged": 22,
+      "caught": 8,
+      "truth": 8
+     }
+    }
+   },
+   {
+    "code": "C2015-26",
+    "name": "Debt Collection System",
+    "activities": 220,
+    "periods": 5,
+    "pathChanges": 3,
+    "finalSlipDays": 88.75,
+    "slipByPeriod": [
+     72,
+     85.38,
+     90.63,
+     97.63,
+     88.75
+    ],
+    "asBuiltLength": 2,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 7,
+      "caught": 0,
+      "truth": 8
+     },
+     "currentCritical": {
+      "flagged": 123,
+      "caught": 0,
+      "truth": 8
+     },
+     "lowFloat": {
+      "flagged": 146,
+      "caught": 0,
+      "truth": 8
+     }
+    }
+   },
+   {
+    "code": "C2015-27",
+    "name": "Railway Station Antwerp",
+    "activities": 18,
+    "periods": 6,
+    "pathChanges": 2,
+    "finalSlipDays": 49,
+    "slipByPeriod": [
+     6,
+     11,
+     14,
+     27,
+     52,
+     49
+    ],
+    "asBuiltLength": 3,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 10,
+      "caught": 0,
+      "truth": 11
+     },
+     "currentCritical": {
+      "flagged": 16,
+      "caught": 3,
+      "truth": 11
+     },
+     "lowFloat": {
+      "flagged": 24,
+      "caught": 3,
+      "truth": 11
+     }
+    }
+   },
+   {
+    "code": "C2015-28",
+    "name": "Website Tennis Vlaanderen",
+    "activities": 27,
+    "periods": 4,
+    "pathChanges": 2,
+    "finalSlipDays": 135.5,
+    "slipByPeriod": [
+     30,
+     60.5,
+     122.5,
+     135.5
+    ],
+    "asBuiltLength": 5,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 9,
+      "caught": 0,
+      "truth": 12
+     },
+     "currentCritical": {
+      "flagged": 8,
+      "caught": 0,
+      "truth": 12
+     },
+     "lowFloat": {
+      "flagged": 8,
+      "caught": 0,
+      "truth": 12
+     }
+    }
+   },
+   {
+    "code": "C2015-29",
+    "name": "Fire Station",
+    "activities": 204,
+    "periods": 8,
+    "pathChanges": 0,
+    "finalSlipDays": 14.75,
+    "slipByPeriod": [
+     0.88,
+     0.88,
+     0.88,
+     7.38,
+     6.5,
+     11.13,
+     13.13,
+     14.75
+    ],
+    "asBuiltLength": 99,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 389,
+      "caught": 389,
+      "truth": 389
+     },
+     "currentCritical": {
+      "flagged": 389,
+      "caught": 389,
+      "truth": 389
+     },
+     "lowFloat": {
+      "flagged": 426,
+      "caught": 389,
+      "truth": 389
+     }
+    }
+   },
+   {
+    "code": "C2015-30",
+    "name": "Social Apartments Ypres (1)",
+    "activities": 40,
+    "periods": 14,
+    "pathChanges": 2,
+    "finalSlipDays": 134,
+    "slipByPeriod": [
+     11,
+     32,
+     42,
+     60.88,
+     81,
+     98.88,
+     104,
+     104,
+     104.88,
+     106.88,
+     128,
+     148.88,
+     133.88,
+     134
+    ],
+    "asBuiltLength": 7,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 78,
+      "caught": 66,
+      "truth": 66
+     },
+     "currentCritical": {
+      "flagged": 73,
+      "caught": 60,
+      "truth": 66
+     },
+     "lowFloat": {
+      "flagged": 77,
+      "caught": 63,
+      "truth": 66
+     }
+    }
+   },
+   {
+    "code": "C2015-31",
+    "name": "Social Apartments Ypres (2)",
+    "activities": 29,
+    "periods": 21,
+    "pathChanges": 9,
+    "finalSlipDays": 109,
+    "slipByPeriod": [
+     -16,
+     -12.12,
+     -11,
+     -9,
+     -10.87,
+     -12,
+     -2,
+     13.88,
+     29,
+     47.88,
+     67.88,
+     76,
+     92.88,
+     110.88,
+     60.88,
+     61,
+     75,
+     90.88,
+     108,
+     120,
+     109
+    ],
+    "asBuiltLength": 7,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 197,
+      "caught": 75,
+      "truth": 99
+     },
+     "currentCritical": {
+      "flagged": 192,
+      "caught": 76,
+      "truth": 99
+     },
+     "lowFloat": {
+      "flagged": 235,
+      "caught": 95,
+      "truth": 99
+     }
+    }
+   },
+   {
+    "code": "C2015-32",
+    "name": "Social Apartments Ypres (3)",
+    "activities": 53,
+    "periods": 14,
+    "pathChanges": 2,
+    "finalSlipDays": 8,
+    "slipByPeriod": [
+     14,
+     29,
+     33,
+     36.88,
+     23,
+     19.88,
+     14.88,
+     18,
+     -7,
+     -19,
+     1.88,
+     21,
+     8,
+     8
+    ],
+    "asBuiltLength": 1,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 152,
+      "caught": 0,
+      "truth": 13
+     },
+     "currentCritical": {
+      "flagged": 145,
+      "caught": 1,
+      "truth": 13
+     },
+     "lowFloat": {
+      "flagged": 185,
+      "caught": 1,
+      "truth": 13
+     }
+    }
+   },
+   {
+    "code": "C2015-33",
+    "name": "IJzertoren Memorial Square",
+    "activities": 12,
+    "periods": 5,
+    "pathChanges": 3,
+    "finalSlipDays": 49,
+    "slipByPeriod": [
+     3,
+     22,
+     16.88,
+     35.88,
+     49
+    ],
+    "asBuiltLength": 8,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 38,
+      "caught": 29,
+      "truth": 29
+     },
+     "currentCritical": {
+      "flagged": 33,
+      "caught": 27,
+      "truth": 29
+     },
+     "lowFloat": {
+      "flagged": 35,
+      "caught": 29,
+      "truth": 29
+     }
+    }
+   },
+   {
+    "code": "C2015-34",
+    "name": "Roadworks Poperinge",
+    "activities": 13,
+    "periods": 7,
+    "pathChanges": 4,
+    "finalSlipDays": 118,
+    "slipByPeriod": [
+     50,
+     34,
+     60.88,
+     43,
+     38,
+     46,
+     118
+    ],
+    "asBuiltLength": 12,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 37,
+      "caught": 37,
+      "truth": 59
+     },
+     "currentCritical": {
+      "flagged": 35,
+      "caught": 35,
+      "truth": 59
+     },
+     "lowFloat": {
+      "flagged": 36,
+      "caught": 36,
+      "truth": 59
+     }
+    }
+   },
+   {
+    "code": "C2015-35",
+    "name": "Retirement Apartments",
+    "activities": 10,
+    "periods": 41,
+    "pathChanges": 5,
+    "finalSlipDays": 188,
+    "slipByPeriod": [
+     13,
+     32.88,
+     28,
+     36.88,
+     50,
+     114.88,
+     121,
+     123.88,
+     123.88,
+     123.88,
+     123.88,
+     144,
+     143.88,
+     152.88,
+     153,
+     158,
+     157.88,
+     157.88,
+     157.88,
+     155.88,
+     169,
+     105,
+     105.88,
+     105,
+     105.88,
+     104.88,
+     115.88,
+     135.88,
+     158.88,
+     180,
+     201.88,
+     223.88,
+     245,
+     267.88,
+     289.88,
+     156.88,
+     157.88,
+     171,
+     170.88,
+     197.13,
+     188
+    ],
+    "asBuiltLength": 5,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 73,
+      "caught": 73,
+      "truth": 151
+     },
+     "currentCritical": {
+      "flagged": 86,
+      "caught": 75,
+      "truth": 151
+     },
+     "lowFloat": {
+      "flagged": 88,
+      "caught": 77,
+      "truth": 151
+     }
+    }
+   },
+   {
+    "code": "C2016-01",
+    "name": "Railway Bridge (1)",
+    "activities": 28,
+    "periods": 14,
+    "pathChanges": 0,
+    "finalSlipDays": 142,
+    "slipByPeriod": [
+     7,
+     27,
+     52,
+     72,
+     92,
+     112,
+     130,
+     127,
+     122,
+     132,
+     141,
+     142,
+     142,
+     142
+    ],
+    "asBuiltLength": 15,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 117,
+      "caught": 117,
+      "truth": 123
+     },
+     "currentCritical": {
+      "flagged": 117,
+      "caught": 117,
+      "truth": 123
+     },
+     "lowFloat": {
+      "flagged": 123,
+      "caught": 123,
+      "truth": 123
+     }
+    }
+   },
+   {
+    "code": "C2016-02",
+    "name": "Railway Bridge (2)",
+    "activities": 23,
+    "periods": 13,
+    "pathChanges": 1,
+    "finalSlipDays": 157,
+    "slipByPeriod": [
+     6,
+     26,
+     48,
+     73,
+     93,
+     113,
+     128,
+     135,
+     133,
+     146,
+     157,
+     157,
+     157
+    ],
+    "asBuiltLength": 1,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 131,
+      "caught": 0,
+      "truth": 12
+     },
+     "currentCritical": {
+      "flagged": 130,
+      "caught": 3,
+      "truth": 12
+     },
+     "lowFloat": {
+      "flagged": 130,
+      "caught": 3,
+      "truth": 12
+     }
+    }
+   },
+   {
+    "code": "C2016-03",
+    "name": "Railway Bridge (3)",
+    "activities": 25,
+    "periods": 11,
+    "pathChanges": 0,
+    "finalSlipDays": 128,
+    "slipByPeriod": [
+     10,
+     35,
+     55,
+     75,
+     100,
+     120,
+     124,
+     133,
+     128,
+     128,
+     128
+    ],
+    "asBuiltLength": 5,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 37,
+      "caught": 37,
+      "truth": 37
+     },
+     "currentCritical": {
+      "flagged": 37,
+      "caught": 37,
+      "truth": 37
+     },
+     "lowFloat": {
+      "flagged": 37,
+      "caught": 37,
+      "truth": 37
+     }
+    }
+   },
+   {
+    "code": "C2016-04",
+    "name": "Railway Bridge (4)",
+    "activities": 26,
+    "periods": 12,
+    "pathChanges": 0,
+    "finalSlipDays": 117,
+    "slipByPeriod": [
+     6,
+     26,
+     53,
+     73,
+     93,
+     98,
+     107,
+     112,
+     117,
+     117,
+     117,
+     117
+    ],
+    "asBuiltLength": 17,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 119,
+      "caught": 119,
+      "truth": 119
+     },
+     "currentCritical": {
+      "flagged": 119,
+      "caught": 119,
+      "truth": 119
+     },
+     "lowFloat": {
+      "flagged": 119,
+      "caught": 119,
+      "truth": 119
+     }
+    }
+   },
+   {
+    "code": "C2016-05",
+    "name": "Railway Bridge (5)",
+    "activities": 32,
+    "periods": 10,
+    "pathChanges": 0,
+    "finalSlipDays": 6,
+    "slipByPeriod": [
+     0,
+     0,
+     2,
+     5,
+     6,
+     6,
+     6,
+     3,
+     6,
+     6
+    ],
+    "asBuiltLength": 25,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 76,
+      "caught": 76,
+      "truth": 76
+     },
+     "currentCritical": {
+      "flagged": 76,
+      "caught": 76,
+      "truth": 76
+     },
+     "lowFloat": {
+      "flagged": 76,
+      "caught": 76,
+      "truth": 76
+     }
+    }
+   },
+   {
+    "code": "C2016-06",
+    "name": "Defense Building",
+    "activities": 98,
+    "periods": 14,
+    "pathChanges": 1,
+    "finalSlipDays": 150,
+    "slipByPeriod": [
+     20,
+     40,
+     64,
+     84,
+     104,
+     128,
+     133,
+     148,
+     148,
+     156,
+     158,
+     145,
+     150,
+     150
+    ],
+    "asBuiltLength": 12,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 157,
+      "caught": 121,
+      "truth": 131
+     },
+     "currentCritical": {
+      "flagged": 157,
+      "caught": 122,
+      "truth": 131
+     },
+     "lowFloat": {
+      "flagged": 166,
+      "caught": 122,
+      "truth": 131
+     }
+    }
+   },
+   {
+    "code": "C2016-07",
+    "name": "Shopping Village Walkways",
+    "activities": 111,
+    "periods": 11,
+    "pathChanges": 6,
+    "finalSlipDays": 160,
+    "slipByPeriod": [
+     0,
+     10,
+     30,
+     30,
+     36,
+     44,
+     70,
+     116,
+     144,
+     152,
+     160
+    ],
+    "asBuiltLength": 3,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 20,
+      "caught": 20,
+      "truth": 20
+     },
+     "currentCritical": {
+      "flagged": 200,
+      "caught": 14,
+      "truth": 20
+     },
+     "lowFloat": {
+      "flagged": 263,
+      "caught": 18,
+      "truth": 20
+     }
+    }
+   },
+   {
+    "code": "C2016-08",
+    "name": "SCM System",
+    "activities": 126,
+    "periods": 34,
+    "pathChanges": 5,
+    "finalSlipDays": 85,
+    "slipByPeriod": [
+     15,
+     35,
+     46,
+     50,
+     70,
+     65,
+     66,
+     76,
+     81,
+     101,
+     126,
+     146,
+     175,
+     176,
+     196,
+     221.13,
+     241,
+     203,
+     205,
+     224,
+     224,
+     168,
+     166,
+     166,
+     145,
+     146,
+     84,
+     84,
+     84,
+     84,
+     84,
+     84,
+     84,
+     85
+    ],
+    "asBuiltLength": 45,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 728,
+      "caught": 587,
+      "truth": 831
+     },
+     "currentCritical": {
+      "flagged": 805,
+      "caught": 627,
+      "truth": 831
+     },
+     "lowFloat": {
+      "flagged": 853,
+      "caught": 627,
+      "truth": 831
+     }
+    }
+   },
+   {
+    "code": "C2016-09",
+    "name": "Data Loss Prevention System",
+    "activities": 119,
+    "periods": 9,
+    "pathChanges": 5,
+    "finalSlipDays": 146,
+    "slipByPeriod": [
+     14,
+     53,
+     54,
+     79,
+     95,
+     109,
+     123,
+     125,
+     146
+    ],
+    "asBuiltLength": 1,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 19,
+      "caught": 0,
+      "truth": 8
+     },
+     "currentCritical": {
+      "flagged": 51,
+      "caught": 1,
+      "truth": 8
+     },
+     "lowFloat": {
+      "flagged": 101,
+      "caught": 1,
+      "truth": 8
+     }
+    }
+   },
+   {
+    "code": "C2016-10",
+    "name": "Biofuel Refinery",
+    "activities": 23,
+    "periods": 21,
+    "pathChanges": 5,
+    "finalSlipDays": 14.89,
+    "slipByPeriod": [
+     4.56,
+     4.56,
+     4.56,
+     118.78,
+     118.78,
+     118.78,
+     118.78,
+     118.78,
+     118.78,
+     118.78,
+     118.78,
+     118.78,
+     118.78,
+     54,
+     19.44,
+     26.78,
+     26.78,
+     14.89,
+     14.89,
+     14.89,
+     14.89
+    ],
+    "asBuiltLength": 5,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 65,
+      "caught": 20,
+      "truth": 64
+     },
+     "currentCritical": {
+      "flagged": 66,
+      "caught": 23,
+      "truth": 64
+     },
+     "lowFloat": {
+      "flagged": 66,
+      "caught": 23,
+      "truth": 64
+     }
+    }
+   },
+   {
+    "code": "C2016-11",
+    "name": "Residential House (1)",
+    "activities": 55,
+    "periods": 5,
+    "pathChanges": 0,
+    "finalSlipDays": 13,
+    "slipByPeriod": [
+     4,
+     4,
+     5,
+     6,
+     13
+    ],
+    "asBuiltLength": 32,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 86,
+      "caught": 83,
+      "truth": 83
+     },
+     "currentCritical": {
+      "flagged": 86,
+      "caught": 83,
+      "truth": 83
+     },
+     "lowFloat": {
+      "flagged": 89,
+      "caught": 83,
+      "truth": 83
+     }
+    }
+   },
+   {
+    "code": "C2016-12",
+    "name": "Residential House (2)",
+    "activities": 59,
+    "periods": 5,
+    "pathChanges": 0,
+    "finalSlipDays": 0,
+    "slipByPeriod": [
+     -4,
+     -1,
+     -8,
+     -3,
+     0
+    ],
+    "asBuiltLength": 33,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 97,
+      "caught": 82,
+      "truth": 82
+     },
+     "currentCritical": {
+      "flagged": 97,
+      "caught": 82,
+      "truth": 82
+     },
+     "lowFloat": {
+      "flagged": 110,
+      "caught": 82,
+      "truth": 82
+     }
+    }
+   },
+   {
+    "code": "C2016-13",
+    "name": "Residential House (3)",
+    "activities": 51,
+    "periods": 5,
+    "pathChanges": 0,
+    "finalSlipDays": 24,
+    "slipByPeriod": [
+     9,
+     9,
+     15,
+     24,
+     24
+    ],
+    "asBuiltLength": 33,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 79,
+      "caught": 76,
+      "truth": 76
+     },
+     "currentCritical": {
+      "flagged": 79,
+      "caught": 76,
+      "truth": 76
+     },
+     "lowFloat": {
+      "flagged": 85,
+      "caught": 76,
+      "truth": 76
+     }
+    }
+   },
+   {
+    "code": "C2016-14",
+    "name": "Residential House (4)",
+    "activities": 48,
+    "periods": 5,
+    "pathChanges": 0,
+    "finalSlipDays": -1,
+    "slipByPeriod": [
+     -1,
+     7,
+     0,
+     -1,
+     -1
+    ],
+    "asBuiltLength": 33,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 72,
+      "caught": 72,
+      "truth": 72
+     },
+     "currentCritical": {
+      "flagged": 72,
+      "caught": 72,
+      "truth": 72
+     },
+     "lowFloat": {
+      "flagged": 76,
+      "caught": 72,
+      "truth": 72
+     }
+    }
+   },
+   {
+    "code": "C2016-15",
+    "name": "Residential House Structural Work",
+    "activities": 13,
+    "periods": 4,
+    "pathChanges": 0,
+    "finalSlipDays": 4,
+    "slipByPeriod": [
+     -5,
+     -7,
+     1,
+     4
+    ],
+    "asBuiltLength": 9,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 13,
+      "caught": 13,
+      "truth": 13
+     },
+     "currentCritical": {
+      "flagged": 13,
+      "caught": 13,
+      "truth": 13
+     },
+     "lowFloat": {
+      "flagged": 16,
+      "caught": 13,
+      "truth": 13
+     }
+    }
+   },
+   {
+    "code": "C2016-16",
+    "name": "Residential House Finishing Works (1)",
+    "activities": 24,
+    "periods": 4,
+    "pathChanges": 0,
+    "finalSlipDays": 0,
+    "slipByPeriod": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "asBuiltLength": 17,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 31,
+      "caught": 21,
+      "truth": 21
+     },
+     "currentCritical": {
+      "flagged": 31,
+      "caught": 21,
+      "truth": 21
+     },
+     "lowFloat": {
+      "flagged": 31,
+      "caught": 21,
+      "truth": 21
+     }
+    }
+   },
+   {
+    "code": "C2016-17",
+    "name": "Residential House Finishing Works (2)",
+    "activities": 24,
+    "periods": 4,
+    "pathChanges": 0,
+    "finalSlipDays": 0,
+    "slipByPeriod": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "asBuiltLength": 17,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 31,
+      "caught": 21,
+      "truth": 21
+     },
+     "currentCritical": {
+      "flagged": 31,
+      "caught": 21,
+      "truth": 21
+     },
+     "lowFloat": {
+      "flagged": 31,
+      "caught": 21,
+      "truth": 21
+     }
+    }
+   },
+   {
+    "code": "C2016-18",
+    "name": "Residential House Finishing Works (3)",
+    "activities": 25,
+    "periods": 4,
+    "pathChanges": 0,
+    "finalSlipDays": 0,
+    "slipByPeriod": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "asBuiltLength": 18,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 32,
+      "caught": 22,
+      "truth": 22
+     },
+     "currentCritical": {
+      "flagged": 32,
+      "caught": 22,
+      "truth": 22
+     },
+     "lowFloat": {
+      "flagged": 32,
+      "caught": 22,
+      "truth": 22
+     }
+    }
+   },
+   {
+    "code": "C2016-19",
+    "name": "Residential House Finishing Works (4)",
+    "activities": 25,
+    "periods": 4,
+    "pathChanges": 0,
+    "finalSlipDays": 0,
+    "slipByPeriod": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "asBuiltLength": 18,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 32,
+      "caught": 22,
+      "truth": 22
+     },
+     "currentCritical": {
+      "flagged": 32,
+      "caught": 22,
+      "truth": 22
+     },
+     "lowFloat": {
+      "flagged": 32,
+      "caught": 22,
+      "truth": 22
+     }
+    }
+   },
+   {
+    "code": "C2016-20",
+    "name": "Residential House Finishing Works (5)",
+    "activities": 25,
+    "periods": 4,
+    "pathChanges": 0,
+    "finalSlipDays": 0,
+    "slipByPeriod": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "asBuiltLength": 18,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 32,
+      "caught": 22,
+      "truth": 22
+     },
+     "currentCritical": {
+      "flagged": 32,
+      "caught": 22,
+      "truth": 22
+     },
+     "lowFloat": {
+      "flagged": 32,
+      "caught": 22,
+      "truth": 22
+     }
+    }
+   },
+   {
+    "code": "C2016-21",
+    "name": "Residential House Finishing Works (6)",
+    "activities": 24,
+    "periods": 4,
+    "pathChanges": 0,
+    "finalSlipDays": 0,
+    "slipByPeriod": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "asBuiltLength": 17,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 31,
+      "caught": 21,
+      "truth": 21
+     },
+     "currentCritical": {
+      "flagged": 31,
+      "caught": 21,
+      "truth": 21
+     },
+     "lowFloat": {
+      "flagged": 31,
+      "caught": 21,
+      "truth": 21
+     }
+    }
+   },
+   {
+    "code": "C2016-22",
+    "name": "Residential House Finishing Works (7)",
+    "activities": 24,
+    "periods": 4,
+    "pathChanges": 0,
+    "finalSlipDays": 0,
+    "slipByPeriod": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "asBuiltLength": 17,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 31,
+      "caught": 21,
+      "truth": 21
+     },
+     "currentCritical": {
+      "flagged": 31,
+      "caught": 21,
+      "truth": 21
+     },
+     "lowFloat": {
+      "flagged": 31,
+      "caught": 21,
+      "truth": 21
+     }
+    }
+   },
+   {
+    "code": "C2016-23",
+    "name": "Residential House Finishing Works (8)",
+    "activities": 24,
+    "periods": 4,
+    "pathChanges": 0,
+    "finalSlipDays": 0,
+    "slipByPeriod": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "asBuiltLength": 17,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 31,
+      "caught": 21,
+      "truth": 21
+     },
+     "currentCritical": {
+      "flagged": 31,
+      "caught": 21,
+      "truth": 21
+     },
+     "lowFloat": {
+      "flagged": 31,
+      "caught": 21,
+      "truth": 21
+     }
+    }
+   },
+   {
+    "code": "C2016-24",
+    "name": "Residential House Finishing Works (9)",
+    "activities": 24,
+    "periods": 4,
+    "pathChanges": 0,
+    "finalSlipDays": 0,
+    "slipByPeriod": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "asBuiltLength": 17,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 31,
+      "caught": 21,
+      "truth": 21
+     },
+     "currentCritical": {
+      "flagged": 31,
+      "caught": 21,
+      "truth": 21
+     },
+     "lowFloat": {
+      "flagged": 31,
+      "caught": 21,
+      "truth": 21
+     }
+    }
+   },
+   {
+    "code": "C2016-25",
+    "name": "Residential House Finishing Works (10)",
+    "activities": 24,
+    "periods": 4,
+    "pathChanges": 0,
+    "finalSlipDays": 0,
+    "slipByPeriod": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "asBuiltLength": 17,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 31,
+      "caught": 21,
+      "truth": 21
+     },
+     "currentCritical": {
+      "flagged": 31,
+      "caught": 21,
+      "truth": 21
+     },
+     "lowFloat": {
+      "flagged": 31,
+      "caught": 21,
+      "truth": 21
+     }
+    }
+   },
+   {
+    "code": "C2016-26",
+    "name": "Residential House Finishing Works (11)",
+    "activities": 24,
+    "periods": 4,
+    "pathChanges": 0,
+    "finalSlipDays": 0,
+    "slipByPeriod": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "asBuiltLength": 17,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 31,
+      "caught": 21,
+      "truth": 21
+     },
+     "currentCritical": {
+      "flagged": 31,
+      "caught": 21,
+      "truth": 21
+     },
+     "lowFloat": {
+      "flagged": 31,
+      "caught": 21,
+      "truth": 21
+     }
+    }
+   },
+   {
+    "code": "C2016-27",
+    "name": "Apartment Building Foundations",
+    "activities": 16,
+    "periods": 4,
+    "pathChanges": 0,
+    "finalSlipDays": 10,
+    "slipByPeriod": [
+     1,
+     4,
+     7,
+     10
+    ],
+    "asBuiltLength": 11,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 17,
+      "caught": 17,
+      "truth": 17
+     },
+     "currentCritical": {
+      "flagged": 17,
+      "caught": 17,
+      "truth": 17
+     },
+     "lowFloat": {
+      "flagged": 17,
+      "caught": 17,
+      "truth": 17
+     }
+    }
+   },
+   {
+    "code": "C2016-28",
+    "name": "Apartment Building Structural Work (1)",
+    "activities": 19,
+    "periods": 4,
+    "pathChanges": 0,
+    "finalSlipDays": 8,
+    "slipByPeriod": [
+     3,
+     7,
+     6,
+     8
+    ],
+    "asBuiltLength": 11,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 14,
+      "caught": 14,
+      "truth": 14
+     },
+     "currentCritical": {
+      "flagged": 14,
+      "caught": 14,
+      "truth": 14
+     },
+     "lowFloat": {
+      "flagged": 14,
+      "caught": 14,
+      "truth": 14
+     }
+    }
+   },
+   {
+    "code": "C2016-29",
+    "name": "Apartment Building Structural Work (2)",
+    "activities": 19,
+    "periods": 4,
+    "pathChanges": 0,
+    "finalSlipDays": 19,
+    "slipByPeriod": [
+     4,
+     9,
+     14,
+     19
+    ],
+    "asBuiltLength": 14,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 20,
+      "caught": 20,
+      "truth": 20
+     },
+     "currentCritical": {
+      "flagged": 20,
+      "caught": 20,
+      "truth": 20
+     },
+     "lowFloat": {
+      "flagged": 20,
+      "caught": 20,
+      "truth": 20
+     }
+    }
+   },
+   {
+    "code": "C2016-30",
+    "name": "Apartment Building Structural Work (3)",
+    "activities": 23,
+    "periods": 4,
+    "pathChanges": 0,
+    "finalSlipDays": 11,
+    "slipByPeriod": [
+     3,
+     6,
+     9,
+     11
+    ],
+    "asBuiltLength": 18,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 28,
+      "caught": 25,
+      "truth": 25
+     },
+     "currentCritical": {
+      "flagged": 28,
+      "caught": 25,
+      "truth": 25
+     },
+     "lowFloat": {
+      "flagged": 31,
+      "caught": 25,
+      "truth": 25
+     }
+    }
+   },
+   {
+    "code": "C2016-31",
+    "name": "Apartment Building Finishing Works (1)",
+    "activities": 23,
+    "periods": 4,
+    "pathChanges": 0,
+    "finalSlipDays": 12,
+    "slipByPeriod": [
+     2,
+     4,
+     7,
+     12
+    ],
+    "asBuiltLength": 8,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 10,
+      "caught": 10,
+      "truth": 10
+     },
+     "currentCritical": {
+      "flagged": 10,
+      "caught": 10,
+      "truth": 10
+     },
+     "lowFloat": {
+      "flagged": 10,
+      "caught": 10,
+      "truth": 10
+     }
+    }
+   },
+   {
+    "code": "C2016-32",
+    "name": "Apartment Building Finishing Works (2)",
+    "activities": 22,
+    "periods": 4,
+    "pathChanges": 0,
+    "finalSlipDays": 8,
+    "slipByPeriod": [
+     4,
+     8,
+     8,
+     8
+    ],
+    "asBuiltLength": 7,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 11,
+      "caught": 0,
+      "truth": 5
+     },
+     "currentCritical": {
+      "flagged": 11,
+      "caught": 0,
+      "truth": 5
+     },
+     "lowFloat": {
+      "flagged": 20,
+      "caught": 3,
+      "truth": 5
+     }
+    }
+   },
+   {
+    "code": "C2016-33",
+    "name": "Apartment Building Finishing Works (3)",
+    "activities": 23,
+    "periods": 4,
+    "pathChanges": 0,
+    "finalSlipDays": 13,
+    "slipByPeriod": [
+     4,
+     8,
+     8,
+     13
+    ],
+    "asBuiltLength": 12,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 10,
+      "caught": 10,
+      "truth": 10
+     },
+     "currentCritical": {
+      "flagged": 10,
+      "caught": 10,
+      "truth": 10
+     },
+     "lowFloat": {
+      "flagged": 10,
+      "caught": 10,
+      "truth": 10
+     }
+    }
+   },
+   {
+    "code": "C2016-34",
+    "name": "Apartment Building Finishing Works (4)",
+    "activities": 23,
+    "periods": 3,
+    "pathChanges": 0,
+    "finalSlipDays": 9,
+    "slipByPeriod": [
+     4,
+     4,
+     9
+    ],
+    "asBuiltLength": 7,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 4,
+      "caught": 4,
+      "truth": 4
+     },
+     "currentCritical": {
+      "flagged": 4,
+      "caught": 4,
+      "truth": 4
+     },
+     "lowFloat": {
+      "flagged": 10,
+      "caught": 4,
+      "truth": 4
+     }
+    }
+   },
+   {
+    "code": "C2016-42",
+    "name": "Shared bike app development",
+    "activities": 32,
+    "periods": 23,
+    "pathChanges": 0,
+    "finalSlipDays": -11.37,
+    "slipByPeriod": [
+     5.38,
+     -2,
+     -3.12,
+     5.13,
+     5.13,
+     -5.62,
+     -5.62,
+     -10.75,
+     -10.75,
+     -7.62,
+     -7.62,
+     -7.62,
+     -24.87,
+     -29,
+     -31.5,
+     -11.37,
+     -11.37,
+     -11.37,
+     -11.37,
+     -11.37,
+     -11.37,
+     -11.37,
+     -11.37
+    ],
+    "asBuiltLength": 13,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 106,
+      "caught": 106,
+      "truth": 106
+     },
+     "currentCritical": {
+      "flagged": 106,
+      "caught": 106,
+      "truth": 106
+     },
+     "lowFloat": {
+      "flagged": 106,
+      "caught": 106,
+      "truth": 106
+     }
+    }
+   },
+   {
+    "code": "C2017-06",
+    "name": "Landing gear development",
+    "activities": 21,
+    "periods": 19,
+    "pathChanges": 2,
+    "finalSlipDays": -46,
+    "slipByPeriod": [
+     -8.25,
+     -8.25,
+     -3.62,
+     -8.37,
+     -6.12,
+     -6.12,
+     -3.62,
+     -3.62,
+     -23,
+     -24.12,
+     -24.12,
+     -36.62,
+     -31.75,
+     -31.75,
+     -31.75,
+     -52.5,
+     -46,
+     -46,
+     -46
+    ],
+    "asBuiltLength": 14,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 155,
+      "caught": 123,
+      "truth": 131
+     },
+     "currentCritical": {
+      "flagged": 155,
+      "caught": 125,
+      "truth": 131
+     },
+     "lowFloat": {
+      "flagged": 171,
+      "caught": 131,
+      "truth": 131
+     }
+    }
+   },
+   {
+    "code": "C2018-08",
+    "name": "Bikesharing platform",
+    "activities": 23,
+    "periods": 118,
+    "pathChanges": 3,
+    "finalSlipDays": 192.88,
+    "slipByPeriod": [
+     17.63,
+     17.63,
+     17.63,
+     17.63,
+     17.63,
+     17.63,
+     17.63,
+     17.63,
+     17.63,
+     17.63,
+     17.63,
+     17.63,
+     17.63,
+     17.63,
+     17.63,
+     17.63,
+     17.63,
+     17.63,
+     17.63,
+     60.63,
+     60.63,
+     60.63,
+     60.63,
+     60.63,
+     60.63,
+     60.63,
+     60.63,
+     60.63,
+     60.63,
+     60.63,
+     60.63,
+     60.63,
+     60.63,
+     60.63,
+     60.63,
+     60.63,
+     60.63,
+     60.63,
+     60.63,
+     60.63,
+     76.38,
+     76.38,
+     76.38,
+     76.38,
+     76.38,
+     76.38,
+     76.38,
+     76.38,
+     76.38,
+     76.38,
+     76.38,
+     76.38,
+     76.38,
+     76.38,
+     76.38,
+     122.75,
+     122.75,
+     122.75,
+     122.75,
+     122.75,
+     122.75,
+     122.75,
+     122.75,
+     122.75,
+     122.75,
+     122.75,
+     122.75,
+     122.75,
+     122.75,
+     122.75,
+     122.75,
+     122.75,
+     122.75,
+     122.75,
+     122.75,
+     122.75,
+     122.75,
+     122.75,
+     122.75,
+     122.75,
+     122.75,
+     122.75,
+     122.75,
+     122.75,
+     122.75,
+     122.75,
+     122.75,
+     122.75,
+     130.13,
+     130.13,
+     132,
+     137,
+     159.5,
+     159.5,
+     159.5,
+     192.88,
+     192.88,
+     192.88,
+     192.88,
+     192.88,
+     192.88,
+     192.88,
+     192.88,
+     192.88,
+     192.88,
+     192.88,
+     192.88,
+     192.88,
+     192.88,
+     192.88,
+     192.88,
+     192.88,
+     192.88,
+     192.88,
+     192.88,
+     192.88,
+     192.88,
+     192.88
+    ],
+    "asBuiltLength": 8,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 514,
+      "caught": 514,
+      "truth": 631
+     },
+     "currentCritical": {
+      "flagged": 532,
+      "caught": 532,
+      "truth": 631
+     },
+     "lowFloat": {
+      "flagged": 628,
+      "caught": 628,
+      "truth": 631
+     }
+    }
+   },
+   {
+    "code": "C2018-10",
+    "name": "Fontein",
+    "activities": 42,
+    "periods": 24,
+    "pathChanges": 0,
+    "finalSlipDays": 20,
+    "slipByPeriod": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     20,
+     20,
+     20,
+     20,
+     20,
+     20,
+     20,
+     20,
+     20,
+     20,
+     20,
+     20,
+     20,
+     20,
+     20,
+     20,
+     20,
+     20
+    ],
+    "asBuiltLength": 18,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 325,
+      "caught": 325,
+      "truth": 325
+     },
+     "currentCritical": {
+      "flagged": 325,
+      "caught": 325,
+      "truth": 325
+     },
+     "lowFloat": {
+      "flagged": 348,
+      "caught": 325,
+      "truth": 325
+     }
+    }
+   },
+   {
+    "code": "C2018-13",
+    "name": "Christmas market (2┬░",
+    "activities": 33,
+    "periods": 37,
+    "pathChanges": 0,
+    "finalSlipDays": 52.88,
+    "slipByPeriod": [
+     2.38,
+     14.75,
+     14.75,
+     14.75,
+     14.75,
+     14.75,
+     14.75,
+     14.75,
+     14.75,
+     15,
+     15.25,
+     15.25,
+     15.25,
+     15.25,
+     15.25,
+     15.25,
+     38.5,
+     38.5,
+     38.5,
+     38.5,
+     38.5,
+     38.5,
+     38.5,
+     38.5,
+     38.5,
+     38.5,
+     51.5,
+     51.5,
+     51.5,
+     51.5,
+     51.5,
+     51.5,
+     51.5,
+     51.5,
+     51.5,
+     52.63,
+     52.88
+    ],
+    "asBuiltLength": 11,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 277,
+      "caught": 205,
+      "truth": 241
+     },
+     "currentCritical": {
+      "flagged": 277,
+      "caught": 205,
+      "truth": 241
+     },
+     "lowFloat": {
+      "flagged": 313,
+      "caught": 241,
+      "truth": 241
+     }
+    }
+   },
+   {
+    "code": "C2019-01",
+    "name": "Lepelstraat",
+    "activities": 86,
+    "periods": 10,
+    "pathChanges": 4,
+    "finalSlipDays": 391,
+    "slipByPeriod": [
+     20,
+     67,
+     190.38,
+     137,
+     229,
+     404,
+     274,
+     1008,
+     357,
+     391
+    ],
+    "asBuiltLength": 26,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 172,
+      "caught": 57,
+      "truth": 80
+     },
+     "currentCritical": {
+      "flagged": 173,
+      "caught": 60,
+      "truth": 80
+     },
+     "lowFloat": {
+      "flagged": 199,
+      "caught": 60,
+      "truth": 80
+     }
+    }
+   },
+   {
+    "code": "C2019-02",
+    "name": "Social Housing",
+    "activities": 18,
+    "periods": 10,
+    "pathChanges": 5,
+    "finalSlipDays": 67,
+    "slipByPeriod": [
+     34,
+     34,
+     39,
+     42,
+     21,
+     34,
+     34,
+     59,
+     47,
+     67
+    ],
+    "asBuiltLength": 8,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 49,
+      "caught": 29,
+      "truth": 45
+     },
+     "currentCritical": {
+      "flagged": 51,
+      "caught": 35,
+      "truth": 45
+     },
+     "lowFloat": {
+      "flagged": 55,
+      "caught": 37,
+      "truth": 45
+     }
+    }
+   },
+   {
+    "code": "C2019-03",
+    "name": "Emergency Department",
+    "activities": 17,
+    "periods": 22,
+    "pathChanges": 0,
+    "finalSlipDays": 379,
+    "slipByPeriod": [
+     -3,
+     20,
+     41,
+     63,
+     85,
+     106,
+     129,
+     149,
+     171,
+     192,
+     215,
+     236,
+     258,
+     281,
+     301,
+     324,
+     579.38,
+     427.63,
+     399,
+     389.38,
+     382.25,
+     379
+    ],
+    "asBuiltLength": 1,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 6,
+      "caught": 0,
+      "truth": 21
+     },
+     "currentCritical": {
+      "flagged": 21,
+      "caught": 21,
+      "truth": 21
+     },
+     "lowFloat": {
+      "flagged": 21,
+      "caught": 21,
+      "truth": 21
+     }
+    }
+   },
+   {
+    "code": "C2019-04",
+    "name": "Nuclear Healthcare",
+    "activities": 33,
+    "periods": 24,
+    "pathChanges": 7,
+    "finalSlipDays": 117,
+    "slipByPeriod": [
+     -1,
+     -53,
+     -37,
+     -51,
+     -42,
+     -42,
+     -64,
+     -84,
+     -103,
+     -81,
+     -61,
+     -42,
+     -19,
+     1,
+     23,
+     44,
+     93,
+     135,
+     179,
+     225,
+     153,
+     118,
+     152,
+     117
+    ],
+    "asBuiltLength": 25,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 264,
+      "caught": 188,
+      "truth": 199
+     },
+     "currentCritical": {
+      "flagged": 258,
+      "caught": 186,
+      "truth": 199
+     },
+     "lowFloat": {
+      "flagged": 275,
+      "caught": 186,
+      "truth": 199
+     }
+    }
+   },
+   {
+    "code": "C2019-05",
+    "name": "Fuel Tank Filter",
+    "activities": 15,
+    "periods": 10,
+    "pathChanges": 7,
+    "finalSlipDays": 4,
+    "slipByPeriod": [
+     51,
+     15.38,
+     485,
+     94.25,
+     72,
+     148,
+     243,
+     101.75,
+     44,
+     4
+    ],
+    "asBuiltLength": 4,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 38,
+      "caught": 26,
+      "truth": 32
+     },
+     "currentCritical": {
+      "flagged": 29,
+      "caught": 14,
+      "truth": 32
+     },
+     "lowFloat": {
+      "flagged": 35,
+      "caught": 14,
+      "truth": 32
+     }
+    }
+   },
+   {
+    "code": "C2019-06",
+    "name": "Production Line Change",
+    "activities": 23,
+    "periods": 11,
+    "pathChanges": 6,
+    "finalSlipDays": 36,
+    "slipByPeriod": [
+     15,
+     65,
+     104.13,
+     177,
+     132.88,
+     265.5,
+     214,
+     92,
+     124,
+     68.25,
+     36
+    ],
+    "asBuiltLength": 5,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 31,
+      "caught": 7,
+      "truth": 21
+     },
+     "currentCritical": {
+      "flagged": 26,
+      "caught": 5,
+      "truth": 21
+     },
+     "lowFloat": {
+      "flagged": 32,
+      "caught": 7,
+      "truth": 21
+     }
+    }
+   },
+   {
+    "code": "C2019-07",
+    "name": "Gluing Machine",
+    "activities": 8,
+    "periods": 10,
+    "pathChanges": 3,
+    "finalSlipDays": 79,
+    "slipByPeriod": [
+     10,
+     20,
+     30.63,
+     36,
+     94,
+     122,
+     96.25,
+     142,
+     122,
+     79
+    ],
+    "asBuiltLength": 2,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 32,
+      "caught": 4,
+      "truth": 13
+     },
+     "currentCritical": {
+      "flagged": 24,
+      "caught": 5,
+      "truth": 13
+     },
+     "lowFloat": {
+      "flagged": 24,
+      "caught": 5,
+      "truth": 13
+     }
+    }
+   },
+   {
+    "code": "C2019-08",
+    "name": "Labeling Machine",
+    "activities": 7,
+    "periods": 9,
+    "pathChanges": 1,
+    "finalSlipDays": 126,
+    "slipByPeriod": [
+     15,
+     7,
+     35,
+     67,
+     125,
+     153,
+     149,
+     123,
+     126
+    ],
+    "asBuiltLength": 5,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 7,
+      "caught": 7,
+      "truth": 29
+     },
+     "currentCritical": {
+      "flagged": 20,
+      "caught": 20,
+      "truth": 29
+     },
+     "lowFloat": {
+      "flagged": 22,
+      "caught": 20,
+      "truth": 29
+     }
+    }
+   },
+   {
+    "code": "C2019-11",
+    "name": "Tournament infrastructure",
+    "activities": 30,
+    "periods": 23,
+    "pathChanges": 2,
+    "finalSlipDays": 0.71,
+    "slipByPeriod": [
+     -1.43,
+     -1.43,
+     -1.43,
+     -1.43,
+     -2.29,
+     -3.14,
+     -3.14,
+     -3.14,
+     -3.14,
+     -3.14,
+     -3.14,
+     -3.14,
+     -3.14,
+     -3.14,
+     -3.14,
+     -3,
+     -2,
+     -1,
+     0,
+     0.57,
+     0.57,
+     0.71,
+     0.71
+    ],
+    "asBuiltLength": 6,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 98,
+      "caught": 22,
+      "truth": 49
+     },
+     "currentCritical": {
+      "flagged": 103,
+      "caught": 28,
+      "truth": 49
+     },
+     "lowFloat": {
+      "flagged": 221,
+      "caught": 33,
+      "truth": 49
+     }
+    }
+   }
+  ]
+ },
+ "seconds": {
+  "readWorkbooks": 7.8,
+  "total": 8.2
+ }
+}
