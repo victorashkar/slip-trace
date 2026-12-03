@@ -4,3 +4,4 @@ data/raw/
 .scratch/
 *.log
 .DS_Store
+web/public/data/

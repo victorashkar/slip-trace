@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>slip-trace: critical path and slippage on real projects</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header>
+      <div>
+        <h1>slip-trace</h1>
+        <p class="sub">Critical path, status-period replay and SQL KPIs on real projects from the DSLIB database</p>
+      </div>
+      <div class="controls">
+        <label>Project <select id="project"></select></label>
+        <label class="slider">Status period <input id="period" type="range" min="0" max="0" value="0" /></label>
+        <div id="period-label" class="period-label"></div>
+      </div>
+    </header>
+    <main>
+      <section class="kpis" id="kpis" aria-label="KPI tiles"></section>
+      <section class="gantt-wrap">
+        <div class="legend" id="legend"></div>
+        <div id="gantt" class="gantt"></div>
+      </section>
+      <section class="side">
+        <div id="sql-panel" class="sql-panel">
+          <h2 id="sql-title">SQL</h2>
+          <p class="hint">Every number above is one of these queries on the SQLite file, run in your browser with sql.js. Edit and run.</p>
+          <textarea id="sql" spellcheck="false"></textarea>
+          <div class="sql-actions"><button id="run">Run</button><span id="sql-msg"></span></div>
+          <div id="sql-result" class="table-scroll"></div>
+        </div>
+      </section>
+      <section class="slip">
+        <h2>Slippage at this status date</h2>
+        <p class="hint">Unfinished work that moved since the previous status date, is critical, or changed role on the path. Working days. <a href="#" id="slip-sql">Show SQL</a></p>
+        <div id="slip-table" class="table-scroll"></div>
+      </section>
+      <section class="study">
+        <h2>Which watch list catches the activities that end up driving the finish?</h2>
+        <div id="study"></div>
+      </section>
+    </main>
+    <footer>
+      Data: DSLIB empirical project database, Operations Research &amp; Scheduling group, Ghent University.
+      Batselier &amp; Vanhoucke (2015), <i>International Journal of Project Management</i> 33(3), 697-710.
+      Used for study and demonstration; see docs/DATA.md. No employer data is shown.
+    </footer>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,55 @@
+// Builds the data the static page loads: a SQLite file with the extract
+// projects replayed (levelled mode) and a JSON summary of the full study.
+//   npm run build:data
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { insertProject } from '../src/db.js';
+import type { ExtractFile } from '../src/extract.js';
+import { analyze } from '../src/pipeline.js';
+import { openDatabase } from '../src/sqlfiles.js';
+
+const OUT = 'web/public/data';
+const extract = JSON.parse(readFileSync('data/extract/projects.json', 'utf8')) as ExtractFile;
+const study = JSON.parse(readFileSync('data/derived/study.json', 'utf8'));
+
+const db = await openDatabase();
+const projects = [];
+for (const p of extract.projects) {
+  const o = analyze(p, 'levelled', study.thresholdDays);
+  if (!o.ok) throw new Error(`${p.code}: ${o.reason}`);
+  const a = o.analysis;
+  insertProject(db, a.model, a.states, a.reports);
+  projects.push({
+    code: p.code,
+    name: p.name,
+    activities: p.activities.length,
+    periods: a.reports.map((r) => ({ no: r.index, name: r.name, statusDate: r.statusDate, slipDays: r.slipDays, changed: r.criticalChanged })),
+    firstChange: a.reports.find((r, i) => i > 0 && r.criticalChanged && r.entered.some((id) => !a.model.baselineCritical.has(id)))?.index ?? null,
+  });
+}
+mkdirSync(OUT, { recursive: true });
+writeFileSync(`${OUT}/slip.sqlite`, db.export());
+
+const pick = (m: typeof study.levelled) => ({
+  studied: m.studied,
+  activitiesStudied: m.activitiesStudied,
+  periodsCompared: m.periodsCompared,
+  pathChangePeriods: m.pathChangePeriods,
+  pooled: m.pooled,
+  bestOrTiedBestCatchRate: m.bestOrTiedBestCatchRate,
+  lowFloatThresholdSensitivity: m.lowFloatThresholdSensitivity,
+  finalSlipDays: m.finalSlipDays,
+});
+writeFileSync(
+  `${OUT}/site.json`,
+  JSON.stringify({
+    source: extract.source,
+    retrieved: extract.retrieved,
+    thresholdDays: study.thresholdDays,
+    inventory: { files: study.inventory.files, read: study.inventory.read, activitiesRead: study.inventory.activitiesRead },
+    agreement: study.agreement,
+    levelled: pick(study.levelled),
+    logic: pick(study.logic),
+    projects,
+  }),
+);
+console.log(`wrote ${OUT}/slip.sqlite and ${OUT}/site.json for ${projects.length} projects`);
