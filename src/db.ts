@@ -1,0 +1,73 @@
+// Loads replayed projects into a SQLite database (sql.js, the same engine the
+// browser uses), so every KPI is a plain SQL query over these tables.
+import type { Database } from 'sql.js';
+import type { PeriodState, ProjectModel } from './replay.js';
+import type { PeriodReport } from './slippage.js';
+
+export function insertProject(db: Database, model: ProjectModel, states: PeriodState[], reports: PeriodReport[]): void {
+  const { project: p, cal, baseline } = model;
+  const run = (sql: string, rows: unknown[][]) => {
+    const st = db.prepare(sql);
+    for (const r of rows) st.run(r as (string | number | null)[]);
+    st.free();
+  };
+  db.run('BEGIN');
+  run('INSERT INTO project VALUES (?,?,?,?,?,?,?,?)', [
+    [p.code, p.name, model.mode, model.hoursPerDay, p.start, model.startH, p.baselineFinish, baseline.finish],
+  ]);
+  run(
+    'INSERT INTO activity VALUES (?,?,?,?,?,?,?,?,?,?,?,?)',
+    p.activities.map((a) => {
+      const b = baseline.byId.get(a.id)!;
+      return [p.code, a.id, a.name, a.wbs, a.durationH, a.cost, cal.toOffset(a.baselineStart), cal.toOffset(a.baselineFinish), b.es, b.ef, b.totalFloat, b.critical ? 1 : 0];
+    }),
+  );
+  run('INSERT INTO link VALUES (?,?,?,?,?)', p.links.map((l) => [p.code, l.pred, l.succ, l.type, l.lagH]));
+  states.forEach((st, i) => {
+    const rep = reports[i];
+    run('INSERT INTO period VALUES (?,?,?,?,?,?,?,?,?)', [
+      [p.code, st.period.index, st.period.name, st.period.statusDate, st.statusH, st.schedule.finish, rep.finishDate, rep.slipDays, rep.criticalChanged ? 1 : 0],
+    ]);
+    run(
+      'INSERT INTO activity_period VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
+      p.activities.map((a) => {
+        const s = st.status.get(a.id);
+        const x = st.schedule.byId.get(a.id)!;
+        const unfinished = st.unfinished.has(a.id);
+        const started = s && s.status !== 'Not Started';
+        return [
+          p.code,
+          st.period.index,
+          a.id,
+          s?.status ?? 'Not Started',
+          started ? x.es : null,
+          s?.status === 'Finished' ? x.ef : null,
+          s ? s.remainingH : a.durationH,
+          s?.pctComplete ?? 0,
+          s?.pv ?? 0,
+          s?.ev ?? 0,
+          s?.ac ?? 0,
+          x.es,
+          x.ef,
+          unfinished ? x.totalFloat : 0,
+          st.critical.has(a.id) ? 1 : 0,
+        ];
+      }),
+    );
+  });
+  db.run('COMMIT');
+}
+
+export type Row = Record<string, string | number | null>;
+
+/** Run one query with named parameters and return plain row objects. */
+export function query(db: Database, sql: string, params: Record<string, string | number> = {}): Row[] {
+  const st = db.prepare(sql);
+  const bound: Record<string, string | number> = {};
+  for (const [k, v] of Object.entries(params)) if (sql.includes(`:${k}`)) bound[`:${k}`] = v;
+  st.bind(bound);
+  const out: Row[] = [];
+  while (st.step()) out.push(st.getAsObject() as Row);
+  st.free();
+  return out;
+}

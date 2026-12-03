@@ -28,9 +28,10 @@ const L = (pred: string, succ: string): Link => ({ pred, succ, type: 'FS', lagH:
 
 type S = [id: string, status: ActivityStatus['status'], startDay: number | null, actualDays: number, remainingDays: number];
 
-function rows(list: S[]): ActivityStatus[] {
+/** Status rows; planned value = cost x share of the baseline span elapsed after `statusDay` days. */
+function rows(statusDay: number, list: S[]): ActivityStatus[] {
   const given = new Map(list.map((s) => [s[0], s]));
-  return plan.map(([id, dur]) => {
+  return plan.map(([id, dur, es]) => {
     const s = given.get(id) ?? [id, 'Not Started', null, 0, dur];
     const cost = dur * 100;
     const pct = s[1] === 'Finished' ? 1 : s[3] / (s[3] + s[4]);
@@ -42,7 +43,7 @@ function rows(list: S[]): ActivityStatus[] {
       remainingH: s[4] * 8,
       pctComplete: pct,
       ev: cost * pct,
-      pv: 0,
+      pv: cost * Math.min(1, Math.max(0, (statusDay - es) / dur)),
       ac: cost * pct,
     };
   });
@@ -66,24 +67,24 @@ export function handProject(): Project {
     })),
     links: [L('A', 'B'), L('A', 'C'), L('B', 'D'), L('C', 'E'), L('C', 'F'), L('D', 'G'), L('E', 'G'), L('F', 'H'), L('G', 'H')],
     periods: [
-      { index: 1, name: 'end of day 5', statusDate: dayEnd(4), rows: rows([['A', 'Finished', 0, 3, 0], ['C', 'Finished', 3, 2, 0], ['B', 'Started', 3, 2, 2]]) },
+      { index: 1, name: 'end of day 5', statusDate: dayEnd(4), rows: rows(5, [['A', 'Finished', 0, 3, 0], ['C', 'Finished', 3, 2, 0], ['B', 'Started', 3, 2, 2]]) },
       {
         index: 2,
         name: 'end of day 9',
         statusDate: dayEnd(8),
-        rows: rows([['A', 'Finished', 0, 3, 0], ['C', 'Finished', 3, 2, 0], ['B', 'Finished', 3, 4, 0], ['D', 'Started', 7, 2, 3], ['E', 'Started', 5, 4, 1]]),
+        rows: rows(9, [['A', 'Finished', 0, 3, 0], ['C', 'Finished', 3, 2, 0], ['B', 'Finished', 3, 4, 0], ['D', 'Started', 7, 2, 3], ['E', 'Started', 5, 4, 1]]),
       },
       {
         index: 3,
         name: 'end of day 12',
         statusDate: dayEnd(11),
-        rows: rows([['A', 'Finished', 0, 3, 0], ['C', 'Finished', 3, 2, 0], ['B', 'Finished', 3, 4, 0], ['D', 'Finished', 7, 5, 0], ['E', 'Finished', 5, 5, 0]]),
+        rows: rows(12, [['A', 'Finished', 0, 3, 0], ['C', 'Finished', 3, 2, 0], ['B', 'Finished', 3, 4, 0], ['D', 'Finished', 7, 5, 0], ['E', 'Finished', 5, 5, 0]]),
       },
       {
         index: 4,
         name: 'end of day 20',
         statusDate: dayEnd(19),
-        rows: rows([
+        rows: rows(20, [
           ['A', 'Finished', 0, 3, 0],
           ['C', 'Finished', 3, 2, 0],
           ['B', 'Finished', 3, 4, 0],
