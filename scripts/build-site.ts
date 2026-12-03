@@ -33,6 +33,7 @@ const pick = (m: typeof study.levelled) => ({
   studied: m.studied,
   activitiesStudied: m.activitiesStudied,
   periodsCompared: m.periodsCompared,
+  snapshotsScored: m.snapshotsScored,
   pathChangePeriods: m.pathChangePeriods,
   pooled: m.pooled,
   bestOrTiedBestCatchRate: m.bestOrTiedBestCatchRate,

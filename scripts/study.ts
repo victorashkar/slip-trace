@@ -103,6 +103,7 @@ function runMode(mode: Mode) {
       studied: studied.length,
       activitiesStudied: studied.reduce((n, a) => n + a.model.project.activities.length, 0),
       periodsCompared,
+      snapshotsScored: studied.reduce((n, a) => n + a.study!.periods.length, 0),
       pathChangePeriods: pathChanges,
       finalSlipDays: { median: finals[Math.floor(finals.length / 2)], min: finals[0], max: finals[finals.length - 1], late: finals.filter((x) => x > 0).length, early: finals.filter((x) => x < 0).length },
       pooled: Object.fromEntries(RULES.map((r) => [r, { ...pooled[r], catchRate: round(catchRate(pooled[r]) ?? NaN), falseAlarmRate: round(falseAlarmRate(pooled[r]) ?? NaN) }])),

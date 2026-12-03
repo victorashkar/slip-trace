@@ -202,6 +202,7 @@
   "studied": 112,
   "activitiesStudied": 6107,
   "periodsCompared": 1262,
+  "snapshotsScored": 1259,
   "pathChangePeriods": 212,
   "finalSlipDays": {
    "median": 10,
@@ -4803,6 +4804,7 @@
   "studied": 112,
   "activitiesStudied": 6107,
   "periodsCompared": 1262,
+  "snapshotsScored": 1259,
   "pathChangePeriods": 210,
   "finalSlipDays": {
    "median": 51,
@@ -9395,7 +9397,7 @@
   ]
  },
  "seconds": {
-  "readWorkbooks": 7.8,
-  "total": 8.2
+  "readWorkbooks": 7.7,
+  "total": 8.1
  }
 }

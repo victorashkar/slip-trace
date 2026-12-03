@@ -11,7 +11,7 @@ const sqlText = (file: string) => SQL_FILES[`../sql/${file}`];
 interface SitePeriod { no: number; name: string; statusDate: number; slipDays: number; changed: boolean }
 interface SiteProject { code: string; name: string; activities: number; periods: SitePeriod[]; firstChange: number | null }
 interface Counts { flagged: number; caught: number; truth: number; catchRate: number; falseAlarmRate: number }
-interface ModeSummary { studied: number; activitiesStudied: number; periodsCompared: number; pathChangePeriods: number; pooled: Record<string, Counts>; bestOrTiedBestCatchRate: Record<string, number> }
+interface ModeSummary { studied: number; activitiesStudied: number; periodsCompared: number; snapshotsScored: number; pathChangePeriods: number; pooled: Record<string, Counts>; bestOrTiedBestCatchRate: Record<string, number> }
 interface Site { thresholdDays: number; retrieved: string; inventory: { files: number; read: number; activitiesRead: number }; agreement: { activities: number; durationMatches: number; logic: Record<string, number> }; levelled: ModeSummary; logic: ModeSummary; projects: SiteProject[] }
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -131,7 +131,7 @@ async function main() {
     const b = G.pooled[r];
     return `<tr><td>${RULE_LABELS[r]}${r === 'lowFloat' ? ` (${site.thresholdDays} working days)` : ''}</td><td class="num">${a.caught} / ${a.truth} (${pct(a.catchRate)})</td><td class="num">${a.flagged - a.caught} / ${a.flagged} (${pct(a.falseAlarmRate)})</td><td class="num">${pct(b.catchRate)}</td><td class="num">${pct(b.falseAlarmRate)}</td></tr>`;
   }).join('');
-  $('study').innerHTML = `<p class="hint">At every status date, each rule gives a watch list of unfinished activities. It is scored against the as-built driving path traced from the actual dates once the project was finished. Pooled over ${L.periodsCompared + L.studied} status snapshots of ${L.studied} real projects (${L.activitiesStudied} activities). The critical path changed from one status date to the next in ${L.pathChangePeriods} of ${L.periodsCompared} cases.</p>
+  $('study').innerHTML = `<p class="hint">At every status date, each rule gives a watch list of unfinished activities. It is scored against the as-built driving path traced from the actual dates once the project was finished. Pooled over ${L.snapshotsScored} status snapshots of ${L.studied} real projects (${L.activitiesStudied} activities). The critical path changed from one status date to the next in ${L.pathChangePeriods} of ${L.periodsCompared} cases.</p>
   <table><thead><tr><th>Watch list</th><th class="num">Driving activities caught (levelled baseline)</th><th class="num">Not driving, on the list</th><th class="num">Caught (logic-only CPM)</th><th class="num">Not driving (logic-only)</th></tr></thead><tbody>${studyRows}</tbody></table>
   <p class="hint">Computed by <code>npm run study</code> on DSLIB release data retrieved ${site.retrieved}; ${site.inventory.read} of ${site.inventory.files} workbooks readable. "Levelled" keeps unstarted work no earlier than its stored baseline start; "logic-only" uses classic CPM early dates.</p>`;
 
