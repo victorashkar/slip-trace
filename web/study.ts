@@ -7,7 +7,7 @@ import { esc, pct, table } from './html.js';
 
 type Rated = RuleCounts & { catchRate: number; falseAlarmRate: number };
 interface Group { projects: number; pooled: Record<RuleName, Rated> }
-export interface StudyProject { code: string; name: string; activities: number; periods: number; pathChanges: number; finalSlipDays: number; rules: Record<RuleName, RuleCounts> }
+export interface StudyProject { code: string; name: string; sector: string; sp: number | null; activities: number; periods: number; pathChanges: number; finalSlipDays: number; rules: Record<RuleName, RuleCounts> }
 export interface WarningSummary {
   signal: Signal;
   k: number;
@@ -20,6 +20,7 @@ export interface WarningSummary {
   newCritical: number;
   listedAhead: { atLeast1: number; atLeast2: number; atLeast3: number };
 }
+interface GroupRow { group: string; projects: number; projectsPathMoved: number; periodsCompared: number; pathChanges: number; rules: Record<RuleName, Rated> }
 export interface ModeSummary {
   studied: number;
   activitiesStudied: number;
@@ -30,6 +31,8 @@ export interface ModeSummary {
   byPathMovement: { moved: Group; neverMoved: Group };
   asBuiltGapSensitivity: { maxGapDays: number | null; meanPathLength: number; pooled: Record<RuleName, Rated> }[];
   earlyWarning: { projects: number; signals: WarningSummary[] };
+  bySector: GroupRow[];
+  byNetworkShape: GroupRow[];
   perProject?: StudyProject[];
 }
 export interface StudySite { thresholdDays: number; retrieved: string; inventory: { files: number; read: number }; levelled: ModeSummary; logic: ModeSummary }
@@ -44,6 +47,8 @@ export function projectRows(list: StudyProject[], onlyMoved: boolean): Row[] {
     .map((p) => ({
       code: p.code,
       name: p.name,
+      sector: p.sector,
+      sp: p.sp,
       activities: p.activities,
       periods: p.periods,
       path_changes: p.pathChanges,
@@ -78,8 +83,22 @@ export function studyHtml(site: StudySite): string {
   <table><thead><tr><th>Trace stops at gaps over</th><th class="num">Mean path length</th>${RULES.map((r) => `<th class="num">${RULE_LABELS[r]}: caught / not driving</th>`).join('')}</tr></thead><tbody>${L.asBuiltGapSensitivity
     .map((g) => `<tr><td>${g.maxGapDays === null ? 'never (default)' : `${g.maxGapDays} working days`}</td><td class="num">${g.meanPathLength}</td>${RULES.map((r) => `<td class="num">${pct(g.pooled[r].catchRate)} / ${pct(g.pooled[r].falseAlarmRate)}</td>`).join('')}</tr>`)
     .join('')}</tbody></table>
+  <h3>Does it depend on the sector or the shape of the network?</h3>
+  <p class="hint">The same counts by sector and by the serial/parallel indicator (SP) from the DSLIB analysis sheet: SP is 1 for a single chain of activities and near 0 when most work runs in parallel. Sectors with fewer than 5 projects are pooled as "Other". Small groups are shown with their size; read them with care. Levelled mode.</p>
+  ${groupTable('Sector', L.bySector)}
+  ${groupTable('Network shape', L.byNetworkShape)}
   ${earlyWarningHtml(L.earlyWarning)}
   <p class="hint">Computed by <code>npm run study</code> on DSLIB release data retrieved ${esc(site.retrieved)}; ${site.inventory.read} of ${site.inventory.files} workbooks readable. "Levelled" keeps unstarted work no earlier than its stored baseline start; "logic-only" uses classic CPM early dates.</p>`;
+}
+
+function groupTable(label: string, groups: GroupRow[]): string {
+  const rows = groups
+    .map(
+      (g) =>
+        `<tr><td>${esc(g.group)}</td><td class="num">${g.projects}</td><td class="num">${g.projectsPathMoved}</td><td class="num">${g.pathChanges} / ${g.periodsCompared} (${pct(g.pathChanges / g.periodsCompared)})</td>${RULES.map((r) => `<td class="num">${pct(g.rules[r].catchRate)}</td>`).join('')}</tr>`,
+    )
+    .join('');
+  return `<table><thead><tr><th>${esc(label)}</th><th class="num">Projects</th><th class="num">Path moved in</th><th class="num">Path changes / steps</th>${RULES.map((r) => `<th class="num">${esc(RULE_LABELS[r])}: caught</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table>`;
 }
 
 function earlyWarningHtml(w: ModeSummary['earlyWarning']): string {
@@ -100,6 +119,8 @@ export function projectTableHtml(rows: Row[]): string {
     cols: [
       ['code', 'Project'],
       ['name', 'Name'],
+      ['sector', 'Sector'],
+      ['sp', 'SP'],
       ['activities', 'Activities'],
       ['periods', 'Status periods'],
       ['path_changes', 'Path changes'],

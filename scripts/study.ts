@@ -9,6 +9,8 @@ import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { IngestError, readProject } from '../src/ingest.js';
 import { analyze, type Analysis } from '../src/pipeline.js';
 import { compactProject, type ExtractFile } from '../src/extract.js';
+import { readAnalysisSheet } from '../src/analysissheet.js';
+import { SP_BANDS, sectorGroup, spBand, summarizeGroups } from '../src/projectgroups.js';
 import { SIGNALS, SIGNAL_LABELS, hitRate, namedRate, poolWarnings, scoreWarnings } from '../src/leadindicator.js';
 import { RULES, RULE_LABELS, catchRate, falseAlarmRate, poolRules, studyProject, type RuleCounts, type RuleName } from '../src/rulestudy.js';
 import type { Mode } from '../src/replay.js';
@@ -22,7 +24,9 @@ const EXTRACT_SIZE = 6;
 // early warning of a path move: float thresholds k in working days
 const WARNING_DAYS = [2, 5, 10];
 
-const manifest = JSON.parse(readFileSync('data/raw/MANIFEST.json', 'utf8')) as { source: string; sha256: string; retrieved: string; excelDir: string };
+const manifest = JSON.parse(readFileSync('data/raw/MANIFEST.json', 'utf8')) as { source: string; sha256: string; retrieved: string; excelDir: string; analysisSheet?: string };
+if (!manifest.analysisSheet) throw new Error('data/raw/MANIFEST.json does not name the analysis sheet: run "npm run fetch" again');
+const facts = readAnalysisSheet(readFileSync(manifest.analysisSheet));
 const dir = manifest.excelDir;
 const files = readdirSync(dir).filter((f) => f.endsWith('.xlsx')).sort();
 
@@ -72,9 +76,12 @@ function runMode(mode: Mode) {
     const changes = a.reports.slice(1).filter((r) => r.criticalChanged).length;
     periodsCompared += a.reports.length - 1;
     pathChanges += changes;
+    const f = facts.get(a.model.project.code);
     return {
       code: a.model.project.code,
       name: a.model.project.name,
+      sector: f ? sectorGroup(f.sector) : 'Unknown',
+      sp: f?.sp ?? null,
       activities: a.model.project.activities.length,
       periods: a.reports.length,
       pathChanges: changes,
@@ -110,6 +117,15 @@ function runMode(mode: Mode) {
     const best = Math.max(...RULES.map((r) => catchRate(p.rules[r]) ?? -1));
     for (const r of RULES) if ((catchRate(p.rules[r]) ?? -1) === best) wins[r]++;
   }
+  // the same counts by sector and by network shape (serial/parallel indicator)
+  const grouped = (key: (p: (typeof perProject)[number]) => string, order?: string[]) =>
+    summarizeGroups(
+      perProject.map((p) => ({ group: key(p), periodsCompared: p.periods - 1, pathChanges: p.pathChanges, rules: p.rules })),
+      undefined,
+      order,
+    ).map((g) => ({ ...g, rules: rated(g.rules) }));
+  const bySector = grouped((p) => p.sector);
+  const byNetworkShape = grouped((p) => spBand(p.sp), SP_BANDS);
   // early warning: every project with two or more status periods, finished or not
   const tracked = analyses.filter((a) => a.reports.length >= 2);
   const earlyWarning = {
@@ -152,6 +168,8 @@ function runMode(mode: Mode) {
       lowFloatThresholdSensitivity: sensitivity,
       asBuiltGapSensitivity: asBuiltGap,
       earlyWarning,
+      bySector,
+      byNetworkShape,
       perProject,
     },
   };
@@ -237,6 +255,11 @@ for (const [mode, R] of [['levelled', levelled.out], ['logic', logic.out]] as co
   console.log('\nAs-built trace stops at gaps over | mean path length | ' + RULES.map((r) => `${RULE_LABELS[r]} caught / not driving`).join(' | '));
   for (const g of R.asBuiltGapSensitivity)
     console.log(`${g.maxGapDays === null ? 'never' : `${g.maxGapDays} d`} | ${g.meanPathLength} | ${RULES.map((r) => `${pct(g.pooled[r].catchRate)} / ${pct(g.pooled[r].falseAlarmRate)}`).join(' | ')}`);
+  for (const [title, groups] of [['sector', R.bySector], ['network shape', R.byNetworkShape]] as const) {
+    console.log(`\nBy ${title} | projects | path moved in | path changes / steps | ${RULES.map((r) => `${RULE_LABELS[r]} caught`).join(' | ')}`);
+    for (const g of groups)
+      console.log(`${g.group} | ${g.projects} | ${g.projectsPathMoved} | ${g.pathChanges} / ${g.periodsCompared} (${pct(g.pathChanges / g.periodsCompared)}) | ${RULES.map((r) => `${g.rules[r].caught} / ${g.rules[r].truth} (${pct(g.rules[r].catchRate)})`).join(' | ')}`);
+  }
   const W = R.earlyWarning;
   const first = W.signals[0];
   console.log(`\nEarly warning of a path move (${W.projects} projects, ${first.pairs} pairs of status dates, ${first.moves} moves to new work = ${pct(first.moves / first.pairs)} of pairs)`);

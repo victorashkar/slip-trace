@@ -573,10 +573,256 @@
     }
    ]
   },
+  "bySector": [
+   {
+    "group": "Construction",
+    "projects": 78,
+    "projectsPathMoved": 42,
+    "periodsCompared": 802,
+    "pathChanges": 134,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 5049,
+      "caught": 3666,
+      "truth": 6553,
+      "catchRate": 0.559,
+      "falseAlarmRate": 0.274
+     },
+     "currentCritical": {
+      "flagged": 5813,
+      "caught": 4288,
+      "truth": 6553,
+      "catchRate": 0.654,
+      "falseAlarmRate": 0.262
+     },
+     "lowFloat": {
+      "flagged": 7162,
+      "caught": 4700,
+      "truth": 6553,
+      "catchRate": 0.717,
+      "falseAlarmRate": 0.344
+     }
+    }
+   },
+   {
+    "group": "IT",
+    "projects": 19,
+    "projectsPathMoved": 8,
+    "periodsCompared": 111,
+    "pathChanges": 23,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 430,
+      "caught": 208,
+      "truth": 1259,
+      "catchRate": 0.165,
+      "falseAlarmRate": 0.516
+     },
+     "currentCritical": {
+      "flagged": 1077,
+      "caught": 609,
+      "truth": 1259,
+      "catchRate": 0.484,
+      "falseAlarmRate": 0.435
+     },
+     "lowFloat": {
+      "flagged": 1593,
+      "caught": 895,
+      "truth": 1259,
+      "catchRate": 0.711,
+      "falseAlarmRate": 0.438
+     }
+    }
+   },
+   {
+    "group": "Engineering",
+    "projects": 8,
+    "projectsPathMoved": 8,
+    "periodsCompared": 132,
+    "pathChanges": 38,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 980,
+      "caught": 553,
+      "truth": 631,
+      "catchRate": 0.876,
+      "falseAlarmRate": 0.436
+     },
+     "currentCritical": {
+      "flagged": 732,
+      "caught": 475,
+      "truth": 631,
+      "catchRate": 0.753,
+      "falseAlarmRate": 0.351
+     },
+     "lowFloat": {
+      "flagged": 801,
+      "caught": 514,
+      "truth": 631,
+      "catchRate": 0.815,
+      "falseAlarmRate": 0.358
+     }
+    }
+   },
+   {
+    "group": "Other",
+    "projects": 7,
+    "projectsPathMoved": 4,
+    "periodsCompared": 217,
+    "pathChanges": 17,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 1004,
+      "caught": 876,
+      "truth": 1137,
+      "catchRate": 0.77,
+      "falseAlarmRate": 0.127
+     },
+     "currentCritical": {
+      "flagged": 1047,
+      "caught": 885,
+      "truth": 1137,
+      "catchRate": 0.778,
+      "falseAlarmRate": 0.155
+     },
+     "lowFloat": {
+      "flagged": 1386,
+      "caught": 1070,
+      "truth": 1137,
+      "catchRate": 0.941,
+      "falseAlarmRate": 0.228
+     }
+    }
+   }
+  ],
+  "byNetworkShape": [
+   {
+    "group": "SP below 0.25 (mostly parallel)",
+    "projects": 32,
+    "projectsPathMoved": 18,
+    "periodsCompared": 263,
+    "pathChanges": 61,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 1340,
+      "caught": 433,
+      "truth": 892,
+      "catchRate": 0.485,
+      "falseAlarmRate": 0.677
+     },
+     "currentCritical": {
+      "flagged": 1291,
+      "caught": 405,
+      "truth": 892,
+      "catchRate": 0.454,
+      "falseAlarmRate": 0.686
+     },
+     "lowFloat": {
+      "flagged": 1760,
+      "caught": 485,
+      "truth": 892,
+      "catchRate": 0.544,
+      "falseAlarmRate": 0.724
+     }
+    }
+   },
+   {
+    "group": "SP 0.25 to 0.5",
+    "projects": 31,
+    "projectsPathMoved": 22,
+    "periodsCompared": 472,
+    "pathChanges": 79,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 1914,
+      "caught": 1543,
+      "truth": 3832,
+      "catchRate": 0.403,
+      "falseAlarmRate": 0.194
+     },
+     "currentCritical": {
+      "flagged": 2573,
+      "caught": 1948,
+      "truth": 3832,
+      "catchRate": 0.508,
+      "falseAlarmRate": 0.243
+     },
+     "lowFloat": {
+      "flagged": 3333,
+      "caught": 2343,
+      "truth": 3832,
+      "catchRate": 0.611,
+      "falseAlarmRate": 0.297
+     }
+    }
+   },
+   {
+    "group": "SP 0.5 to 0.75",
+    "projects": 42,
+    "projectsPathMoved": 16,
+    "periodsCompared": 413,
+    "pathChanges": 51,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 3378,
+      "caught": 2613,
+      "truth": 3792,
+      "catchRate": 0.689,
+      "falseAlarmRate": 0.226
+     },
+     "currentCritical": {
+      "flagged": 3792,
+      "caught": 3026,
+      "truth": 3792,
+      "catchRate": 0.798,
+      "falseAlarmRate": 0.202
+     },
+     "lowFloat": {
+      "flagged": 4693,
+      "caught": 3384,
+      "truth": 3792,
+      "catchRate": 0.892,
+      "falseAlarmRate": 0.279
+     }
+    }
+   },
+   {
+    "group": "SP 0.75 or more (mostly serial)",
+    "projects": 7,
+    "projectsPathMoved": 6,
+    "periodsCompared": 114,
+    "pathChanges": 21,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 831,
+      "caught": 714,
+      "truth": 1064,
+      "catchRate": 0.671,
+      "falseAlarmRate": 0.141
+     },
+     "currentCritical": {
+      "flagged": 1013,
+      "caught": 878,
+      "truth": 1064,
+      "catchRate": 0.825,
+      "falseAlarmRate": 0.133
+     },
+     "lowFloat": {
+      "flagged": 1156,
+      "caught": 967,
+      "truth": 1064,
+      "catchRate": 0.909,
+      "falseAlarmRate": 0.163
+     }
+    }
+   }
+  ],
   "perProject": [
    {
     "code": "C2011-05",
     "name": "Telecom System Agnes",
+    "sector": "IT",
+    "sp": 0.6,
     "activities": 21,
     "periods": 5,
     "pathChanges": 1,
@@ -610,6 +856,8 @@
    {
     "code": "C2011-07",
     "name": "Patient Transport System",
+    "sector": "IT",
+    "sp": 0.7,
     "activities": 49,
     "periods": 23,
     "pathChanges": 9,
@@ -661,6 +909,8 @@
    {
     "code": "C2011-10",
     "name": "Building a House",
+    "sector": "Construction",
+    "sp": 0.51,
     "activities": 34,
     "periods": 41,
     "pathChanges": 1,
@@ -730,6 +980,8 @@
    {
     "code": "C2011-12",
     "name": "Claeys-Verhelst Premises",
+    "sector": "Construction",
+    "sp": 0.41,
     "activities": 49,
     "periods": 8,
     "pathChanges": 2,
@@ -766,6 +1018,8 @@
    {
     "code": "C2012-13",
     "name": "Pumping Station Jabbeke",
+    "sector": "Construction",
+    "sp": 0.64,
     "activities": 74,
     "periods": 28,
     "pathChanges": 4,
@@ -822,6 +1076,8 @@
    {
     "code": "C2012-15",
     "name": "The Master Project",
+    "sector": "Education",
+    "sp": 0.17,
     "activities": 134,
     "periods": 7,
     "pathChanges": 0,
@@ -857,6 +1113,8 @@
    {
     "code": "C2012-17",
     "name": "Building a Dream",
+    "sector": "Construction",
+    "sp": 0.65,
     "activities": 33,
     "periods": 41,
     "pathChanges": 1,
@@ -926,6 +1184,8 @@
    {
     "code": "C2013-01",
     "name": "Wiedauwkaai Fenders",
+    "sector": "Construction",
+    "sp": 0.48,
     "activities": 42,
     "periods": 6,
     "pathChanges": 3,
@@ -960,6 +1220,8 @@
    {
     "code": "C2013-02",
     "name": "Sewage Plant Hove",
+    "sector": "Construction",
+    "sp": 0.12,
     "activities": 181,
     "periods": 17,
     "pathChanges": 4,
@@ -1005,6 +1267,8 @@
    {
     "code": "C2013-03",
     "name": "Brussels Finance Tower",
+    "sector": "Construction",
+    "sp": 0.03,
     "activities": 55,
     "periods": 18,
     "pathChanges": 8,
@@ -1051,6 +1315,8 @@
    {
     "code": "C2013-04",
     "name": "Kitchen Tower Anderlecht",
+    "sector": "Construction",
+    "sp": 0.47,
     "activities": 252,
     "periods": 11,
     "pathChanges": 1,
@@ -1090,6 +1356,8 @@
    {
     "code": "C2013-05",
     "name": "PET Packaging",
+    "sector": "Engineering",
+    "sp": 0.14,
     "activities": 28,
     "periods": 31,
     "pathChanges": 5,
@@ -1149,6 +1417,8 @@
    {
     "code": "C2013-06",
     "name": "Government Office Building",
+    "sector": "Construction",
+    "sp": 0.1,
     "activities": 276,
     "periods": 18,
     "pathChanges": 6,
@@ -1195,6 +1465,8 @@
    {
     "code": "C2013-07",
     "name": "Family Residence",
+    "sector": "Construction",
+    "sp": 0.4,
     "activities": 46,
     "periods": 11,
     "pathChanges": 0,
@@ -1234,6 +1506,8 @@
    {
     "code": "C2013-08",
     "name": "Timber House",
+    "sector": "Construction",
+    "sp": 0.29,
     "activities": 42,
     "periods": 13,
     "pathChanges": 1,
@@ -1275,6 +1549,8 @@
    {
     "code": "C2013-09",
     "name": "Urban Development Project",
+    "sector": "Construction",
+    "sp": 0.35,
     "activities": 71,
     "periods": 10,
     "pathChanges": 0,
@@ -1313,6 +1589,8 @@
    {
     "code": "C2013-10",
     "name": "Town Square",
+    "sector": "Construction",
+    "sp": 0.18,
     "activities": 197,
     "periods": 30,
     "pathChanges": 3,
@@ -1371,6 +1649,8 @@
    {
     "code": "C2013-11",
     "name": "Recreation Complex",
+    "sector": "Construction",
+    "sp": 0.27,
     "activities": 167,
     "periods": 20,
     "pathChanges": 6,
@@ -1419,6 +1699,8 @@
    {
     "code": "C2013-12",
     "name": "Young Cattle Barn",
+    "sector": "Construction",
+    "sp": 0.64,
     "activities": 29,
     "periods": 5,
     "pathChanges": 1,
@@ -1452,6 +1734,8 @@
    {
     "code": "C2013-13",
     "name": "Office Finishing Works (1)",
+    "sector": "Construction",
+    "sp": 0.3,
     "activities": 11,
     "periods": 9,
     "pathChanges": 3,
@@ -1489,6 +1773,8 @@
    {
     "code": "C2013-14",
     "name": "Office Finishing Works (2)",
+    "sector": "Construction",
+    "sp": 0.62,
     "activities": 9,
     "periods": 2,
     "pathChanges": 0,
@@ -1519,6 +1805,8 @@
    {
     "code": "C2013-15",
     "name": "Office Finishing Works (3)",
+    "sector": "Construction",
+    "sp": 0.25,
     "activities": 17,
     "periods": 6,
     "pathChanges": 1,
@@ -1553,6 +1841,8 @@
    {
     "code": "C2013-16",
     "name": "Office Finishing Works (4)",
+    "sector": "Construction",
+    "sp": 0.33,
     "activities": 7,
     "periods": 5,
     "pathChanges": 1,
@@ -1586,6 +1876,8 @@
    {
     "code": "C2013-17",
     "name": "Office Finishing Works (5)",
+    "sector": "Construction",
+    "sp": 0.36,
     "activities": 23,
     "periods": 5,
     "pathChanges": 2,
@@ -1619,6 +1911,8 @@
    {
     "code": "C2014-01",
     "name": "Mixed-use Building",
+    "sector": "Construction",
+    "sp": 0.51,
     "activities": 53,
     "periods": 24,
     "pathChanges": 10,
@@ -1671,6 +1965,8 @@
    {
     "code": "C2014-02",
     "name": "Playing Cards",
+    "sector": "Engineering",
+    "sp": 0.81,
     "activities": 23,
     "periods": 29,
     "pathChanges": 2,
@@ -1728,6 +2024,8 @@
    {
     "code": "C2014-03",
     "name": "Organizational Development",
+    "sector": "Education",
+    "sp": 0.09,
     "activities": 112,
     "periods": 13,
     "pathChanges": 4,
@@ -1769,6 +2067,8 @@
    {
     "code": "C2014-04",
     "name": "Compressor Station Zelzate",
+    "sector": "Construction",
+    "sp": 1,
     "activities": 24,
     "periods": 36,
     "pathChanges": 1,
@@ -1833,6 +2133,8 @@
    {
     "code": "C2014-05",
     "name": "Apartment Building (1)",
+    "sector": "Construction",
+    "sp": 0.58,
     "activities": 25,
     "periods": 13,
     "pathChanges": 1,
@@ -1874,6 +2176,8 @@
    {
     "code": "C2014-06",
     "name": "Apartment Building (2)",
+    "sector": "Construction",
+    "sp": 0.57,
     "activities": 29,
     "periods": 19,
     "pathChanges": 1,
@@ -1921,6 +2225,8 @@
    {
     "code": "C2014-07",
     "name": "Apartment Building (3)",
+    "sector": "Construction",
+    "sp": 0.58,
     "activities": 25,
     "periods": 14,
     "pathChanges": 2,
@@ -1963,6 +2269,8 @@
    {
     "code": "C2014-08",
     "name": "Apartment Building (4)",
+    "sector": "Construction",
+    "sp": 0.44,
     "activities": 39,
     "periods": 13,
     "pathChanges": 0,
@@ -2004,6 +2312,8 @@
    {
     "code": "C2015-01",
     "name": "Young Cattle Barn (2)",
+    "sector": "Construction",
+    "sp": 0.57,
     "activities": 27,
     "periods": 9,
     "pathChanges": 0,
@@ -2041,6 +2351,8 @@
    {
     "code": "C2015-02",
     "name": "Railway Station (1)",
+    "sector": "Construction",
+    "sp": 0.08,
     "activities": 216,
     "periods": 9,
     "pathChanges": 5,
@@ -2078,6 +2390,8 @@
    {
     "code": "C2015-04",
     "name": "Apartment Building (5)",
+    "sector": "Construction",
+    "sp": 0.27,
     "activities": 56,
     "periods": 8,
     "pathChanges": 1,
@@ -2114,6 +2428,8 @@
    {
     "code": "C2015-05",
     "name": "Apartment Building (6)",
+    "sector": "Construction",
+    "sp": 0.22,
     "activities": 64,
     "periods": 5,
     "pathChanges": 1,
@@ -2147,6 +2463,8 @@
    {
     "code": "C2015-06",
     "name": "Family Residence (2)",
+    "sector": "Construction",
+    "sp": 0.18,
     "activities": 184,
     "periods": 10,
     "pathChanges": 6,
@@ -2185,6 +2503,8 @@
    {
     "code": "C2015-07",
     "name": "Industrial Complex (2)",
+    "sector": "Construction",
+    "sp": 0.27,
     "activities": 138,
     "periods": 9,
     "pathChanges": 3,
@@ -2222,6 +2542,8 @@
    {
     "code": "C2015-08",
     "name": "Garden Center",
+    "sector": "Construction",
+    "sp": 0.14,
     "activities": 186,
     "periods": 8,
     "pathChanges": 0,
@@ -2258,6 +2580,8 @@
    {
     "code": "C2015-09",
     "name": "Railway Station (2)",
+    "sector": "Construction",
+    "sp": 0.04,
     "activities": 348,
     "periods": 9,
     "pathChanges": 3,
@@ -2295,6 +2619,8 @@
    {
     "code": "C2015-10",
     "name": "Tax Return System (1)",
+    "sector": "IT",
+    "sp": 0.1,
     "activities": 20,
     "periods": 3,
     "pathChanges": 0,
@@ -2326,6 +2652,8 @@
    {
     "code": "C2015-11",
     "name": "Staff Authorization System",
+    "sector": "IT",
+    "sp": 0.25,
     "activities": 13,
     "periods": 3,
     "pathChanges": 0,
@@ -2357,6 +2685,8 @@
    {
     "code": "C2015-12",
     "name": "Premium Payment System",
+    "sector": "IT",
+    "sp": 0.19,
     "activities": 42,
     "periods": 3,
     "pathChanges": 0,
@@ -2388,6 +2718,8 @@
    {
     "code": "C2015-13",
     "name": "Broker Account Conversion System",
+    "sector": "IT",
+    "sp": 0.19,
     "activities": 22,
     "periods": 4,
     "pathChanges": 0,
@@ -2420,6 +2752,8 @@
    {
     "code": "C2015-14",
     "name": "Supplementary Pensions Database",
+    "sector": "IT",
+    "sp": 0.17,
     "activities": 24,
     "periods": 4,
     "pathChanges": 0,
@@ -2452,6 +2786,8 @@
    {
     "code": "C2015-15",
     "name": "FACTA System",
+    "sector": "IT",
+    "sp": 0.22,
     "activities": 19,
     "periods": 3,
     "pathChanges": 0,
@@ -2483,6 +2819,8 @@
    {
     "code": "C2015-16",
     "name": "Generic Document Output System",
+    "sector": "IT",
+    "sp": 0.1,
     "activities": 30,
     "periods": 6,
     "pathChanges": 2,
@@ -2517,6 +2855,8 @@
    {
     "code": "C2015-17",
     "name": "Insurance Bundling System",
+    "sector": "IT",
+    "sp": 0.06,
     "activities": 91,
     "periods": 5,
     "pathChanges": 1,
@@ -2550,6 +2890,8 @@
    {
     "code": "C2015-18",
     "name": "Tax Return System (2)",
+    "sector": "IT",
+    "sp": 0.1,
     "activities": 21,
     "periods": 3,
     "pathChanges": 0,
@@ -2581,6 +2923,8 @@
    {
     "code": "C2015-21",
     "name": "Investment Product (1)",
+    "sector": "IT",
+    "sp": 0.18,
     "activities": 17,
     "periods": 2,
     "pathChanges": 0,
@@ -2611,6 +2955,8 @@
    {
     "code": "C2015-22",
     "name": "Risk Profile Questionnaire",
+    "sector": "IT",
+    "sp": 0.16,
     "activities": 31,
     "periods": 4,
     "pathChanges": 1,
@@ -2643,6 +2989,8 @@
    {
     "code": "C2015-23",
     "name": "Investment Product (2)",
+    "sector": "IT",
+    "sp": 0.17,
     "activities": 40,
     "periods": 4,
     "pathChanges": 0,
@@ -2675,6 +3023,8 @@
    {
     "code": "C2015-24",
     "name": "CRM System",
+    "sector": "IT",
+    "sp": 0.07,
     "activities": 29,
     "periods": 6,
     "pathChanges": 0,
@@ -2709,6 +3059,8 @@
    {
     "code": "C2015-25",
     "name": "Beer Tasting",
+    "sector": "Event Management",
+    "sp": 0.16,
     "activities": 26,
     "periods": 3,
     "pathChanges": 0,
@@ -2740,6 +3092,8 @@
    {
     "code": "C2015-26",
     "name": "Debt Collection System",
+    "sector": "IT",
+    "sp": 0.09,
     "activities": 220,
     "periods": 5,
     "pathChanges": 3,
@@ -2773,6 +3127,8 @@
    {
     "code": "C2015-27",
     "name": "Railway Station Antwerp",
+    "sector": "Construction",
+    "sp": 0.23,
     "activities": 18,
     "periods": 6,
     "pathChanges": 0,
@@ -2807,6 +3163,8 @@
    {
     "code": "C2015-28",
     "name": "Website Tennis Vlaanderen",
+    "sector": "IT",
+    "sp": 0.15,
     "activities": 27,
     "periods": 4,
     "pathChanges": 0,
@@ -2839,6 +3197,8 @@
    {
     "code": "C2015-29",
     "name": "Fire Station",
+    "sector": "Construction",
+    "sp": 0.48,
     "activities": 204,
     "periods": 8,
     "pathChanges": 0,
@@ -2875,6 +3235,8 @@
    {
     "code": "C2015-30",
     "name": "Social Apartments Ypres (1)",
+    "sector": "Construction",
+    "sp": 0.25,
     "activities": 40,
     "periods": 14,
     "pathChanges": 3,
@@ -2917,6 +3279,8 @@
    {
     "code": "C2015-31",
     "name": "Social Apartments Ypres (2)",
+    "sector": "Construction",
+    "sp": 0.32,
     "activities": 29,
     "periods": 21,
     "pathChanges": 12,
@@ -2966,6 +3330,8 @@
    {
     "code": "C2015-32",
     "name": "Social Apartments Ypres (3)",
+    "sector": "Construction",
+    "sp": 0.38,
     "activities": 53,
     "periods": 14,
     "pathChanges": 0,
@@ -3008,6 +3374,8 @@
    {
     "code": "C2015-33",
     "name": "IJzertoren Memorial Square",
+    "sector": "Construction",
+    "sp": 0.63,
     "activities": 12,
     "periods": 5,
     "pathChanges": 3,
@@ -3041,6 +3409,8 @@
    {
     "code": "C2015-34",
     "name": "Roadworks Poperinge",
+    "sector": "Construction",
+    "sp": 0.91,
     "activities": 13,
     "periods": 7,
     "pathChanges": 4,
@@ -3076,6 +3446,8 @@
    {
     "code": "C2015-35",
     "name": "Retirement Apartments",
+    "sector": "Construction",
+    "sp": 0.44,
     "activities": 10,
     "periods": 41,
     "pathChanges": 6,
@@ -3145,6 +3517,8 @@
    {
     "code": "C2016-01",
     "name": "Railway Bridge (1)",
+    "sector": "Construction",
+    "sp": 0.51,
     "activities": 28,
     "periods": 14,
     "pathChanges": 1,
@@ -3187,6 +3561,8 @@
    {
     "code": "C2016-02",
     "name": "Railway Bridge (2)",
+    "sector": "Construction",
+    "sp": 0.63,
     "activities": 23,
     "periods": 13,
     "pathChanges": 0,
@@ -3228,6 +3604,8 @@
    {
     "code": "C2016-03",
     "name": "Railway Bridge (3)",
+    "sector": "Construction",
+    "sp": 0.16,
     "activities": 25,
     "periods": 11,
     "pathChanges": 1,
@@ -3267,6 +3645,8 @@
    {
     "code": "C2016-04",
     "name": "Railway Bridge (4)",
+    "sector": "Construction",
+    "sp": 0.64,
     "activities": 26,
     "periods": 12,
     "pathChanges": 1,
@@ -3307,6 +3687,8 @@
    {
     "code": "C2016-05",
     "name": "Railway Bridge (5)",
+    "sector": "Construction",
+    "sp": 0.77,
     "activities": 32,
     "periods": 10,
     "pathChanges": 1,
@@ -3345,6 +3727,8 @@
    {
     "code": "C2016-06",
     "name": "Defense Building",
+    "sector": "Construction",
+    "sp": 0.14,
     "activities": 98,
     "periods": 14,
     "pathChanges": 2,
@@ -3387,6 +3771,8 @@
    {
     "code": "C2016-07",
     "name": "Shopping Village Walkways",
+    "sector": "Construction",
+    "sp": 0.95,
     "activities": 111,
     "periods": 11,
     "pathChanges": 3,
@@ -3426,6 +3812,8 @@
    {
     "code": "C2016-08",
     "name": "SCM System",
+    "sector": "IT",
+    "sp": 0.49,
     "activities": 126,
     "periods": 34,
     "pathChanges": 5,
@@ -3488,6 +3876,8 @@
    {
     "code": "C2016-09",
     "name": "Data Loss Prevention System",
+    "sector": "IT",
+    "sp": 0.1,
     "activities": 119,
     "periods": 9,
     "pathChanges": 1,
@@ -3525,6 +3915,8 @@
    {
     "code": "C2016-10",
     "name": "Biofuel Refinery",
+    "sector": "Engineering",
+    "sp": 0.18,
     "activities": 23,
     "periods": 21,
     "pathChanges": 5,
@@ -3574,6 +3966,8 @@
    {
     "code": "C2016-11",
     "name": "Residential House (1)",
+    "sector": "Construction",
+    "sp": 0.57,
     "activities": 55,
     "periods": 5,
     "pathChanges": 0,
@@ -3607,6 +4001,8 @@
    {
     "code": "C2016-12",
     "name": "Residential House (2)",
+    "sector": "Construction",
+    "sp": 0.57,
     "activities": 59,
     "periods": 5,
     "pathChanges": 0,
@@ -3640,6 +4036,8 @@
    {
     "code": "C2016-13",
     "name": "Residential House (3)",
+    "sector": "Construction",
+    "sp": 0.64,
     "activities": 51,
     "periods": 5,
     "pathChanges": 0,
@@ -3673,6 +4071,8 @@
    {
     "code": "C2016-14",
     "name": "Residential House (4)",
+    "sector": "Construction",
+    "sp": 0.68,
     "activities": 48,
     "periods": 5,
     "pathChanges": 0,
@@ -3706,6 +4106,8 @@
    {
     "code": "C2016-15",
     "name": "Residential House Structural Work",
+    "sector": "Construction",
+    "sp": 0.66,
     "activities": 13,
     "periods": 4,
     "pathChanges": 0,
@@ -3738,6 +4140,8 @@
    {
     "code": "C2016-16",
     "name": "Residential House Finishing Works (1)",
+    "sector": "Construction",
+    "sp": 0.69,
     "activities": 24,
     "periods": 4,
     "pathChanges": 0,
@@ -3770,6 +4174,8 @@
    {
     "code": "C2016-17",
     "name": "Residential House Finishing Works (2)",
+    "sector": "Construction",
+    "sp": 0.69,
     "activities": 24,
     "periods": 4,
     "pathChanges": 0,
@@ -3802,6 +4208,8 @@
    {
     "code": "C2016-18",
     "name": "Residential House Finishing Works (3)",
+    "sector": "Construction",
+    "sp": 0.7,
     "activities": 25,
     "periods": 4,
     "pathChanges": 0,
@@ -3834,6 +4242,8 @@
    {
     "code": "C2016-19",
     "name": "Residential House Finishing Works (4)",
+    "sector": "Construction",
+    "sp": 0.7,
     "activities": 25,
     "periods": 4,
     "pathChanges": 0,
@@ -3866,6 +4276,8 @@
    {
     "code": "C2016-20",
     "name": "Residential House Finishing Works (5)",
+    "sector": "Construction",
+    "sp": 0.7,
     "activities": 25,
     "periods": 4,
     "pathChanges": 0,
@@ -3898,6 +4310,8 @@
    {
     "code": "C2016-21",
     "name": "Residential House Finishing Works (6)",
+    "sector": "Construction",
+    "sp": 0.69,
     "activities": 24,
     "periods": 4,
     "pathChanges": 0,
@@ -3930,6 +4344,8 @@
    {
     "code": "C2016-22",
     "name": "Residential House Finishing Works (7)",
+    "sector": "Construction",
+    "sp": 0.69,
     "activities": 24,
     "periods": 4,
     "pathChanges": 0,
@@ -3962,6 +4378,8 @@
    {
     "code": "C2016-23",
     "name": "Residential House Finishing Works (8)",
+    "sector": "Construction",
+    "sp": 0.69,
     "activities": 24,
     "periods": 4,
     "pathChanges": 0,
@@ -3994,6 +4412,8 @@
    {
     "code": "C2016-24",
     "name": "Residential House Finishing Works (9)",
+    "sector": "Construction",
+    "sp": 0.69,
     "activities": 24,
     "periods": 4,
     "pathChanges": 0,
@@ -4026,6 +4446,8 @@
    {
     "code": "C2016-25",
     "name": "Residential House Finishing Works (10)",
+    "sector": "Construction",
+    "sp": 0.69,
     "activities": 24,
     "periods": 4,
     "pathChanges": 0,
@@ -4058,6 +4480,8 @@
    {
     "code": "C2016-26",
     "name": "Residential House Finishing Works (11)",
+    "sector": "Construction",
+    "sp": 0.69,
     "activities": 24,
     "periods": 4,
     "pathChanges": 0,
@@ -4090,6 +4514,8 @@
    {
     "code": "C2016-27",
     "name": "Apartment Building Foundations",
+    "sector": "Construction",
+    "sp": 0.66,
     "activities": 16,
     "periods": 4,
     "pathChanges": 0,
@@ -4122,6 +4548,8 @@
    {
     "code": "C2016-28",
     "name": "Apartment Building Structural Work (1)",
+    "sector": "Construction",
+    "sp": 0.55,
     "activities": 19,
     "periods": 4,
     "pathChanges": 0,
@@ -4154,6 +4582,8 @@
    {
     "code": "C2016-29",
     "name": "Apartment Building Structural Work (2)",
+    "sector": "Construction",
+    "sp": 0.72,
     "activities": 19,
     "periods": 4,
     "pathChanges": 0,
@@ -4186,6 +4616,8 @@
    {
     "code": "C2016-30",
     "name": "Apartment Building Structural Work (3)",
+    "sector": "Construction",
+    "sp": 0.81,
     "activities": 23,
     "periods": 4,
     "pathChanges": 0,
@@ -4218,6 +4650,8 @@
    {
     "code": "C2016-31",
     "name": "Apartment Building Finishing Works (1)",
+    "sector": "Construction",
+    "sp": 0.31,
     "activities": 23,
     "periods": 4,
     "pathChanges": 0,
@@ -4250,6 +4684,8 @@
    {
     "code": "C2016-32",
     "name": "Apartment Building Finishing Works (2)",
+    "sector": "Construction",
+    "sp": 0.52,
     "activities": 22,
     "periods": 4,
     "pathChanges": 0,
@@ -4282,6 +4718,8 @@
    {
     "code": "C2016-33",
     "name": "Apartment Building Finishing Works (3)",
+    "sector": "Construction",
+    "sp": 0.5,
     "activities": 23,
     "periods": 4,
     "pathChanges": 0,
@@ -4314,6 +4752,8 @@
    {
     "code": "C2016-34",
     "name": "Apartment Building Finishing Works (4)",
+    "sector": "Construction",
+    "sp": 0.4,
     "activities": 23,
     "periods": 3,
     "pathChanges": 0,
@@ -4345,6 +4785,8 @@
    {
     "code": "C2016-42",
     "name": "Shared bike app development",
+    "sector": "Mobility",
+    "sp": 0.38,
     "activities": 32,
     "periods": 23,
     "pathChanges": 8,
@@ -4396,6 +4838,8 @@
    {
     "code": "C2017-06",
     "name": "Landing gear development",
+    "sector": "Engineering",
+    "sp": 0.7,
     "activities": 21,
     "periods": 19,
     "pathChanges": 10,
@@ -4443,6 +4887,8 @@
    {
     "code": "C2018-08",
     "name": "Bikesharing platform",
+    "sector": "Mobility",
+    "sp": 0.36,
     "activities": 23,
     "periods": 118,
     "pathChanges": 3,
@@ -4589,6 +5035,8 @@
    {
     "code": "C2018-10",
     "name": "Fontein",
+    "sector": "Construction",
+    "sp": 0.58,
     "activities": 42,
     "periods": 24,
     "pathChanges": 0,
@@ -4641,6 +5089,8 @@
    {
     "code": "C2018-13",
     "name": "Christmas market (2┬░",
+    "sector": "Event Management",
+    "sp": 0.56,
     "activities": 33,
     "periods": 37,
     "pathChanges": 0,
@@ -4706,6 +5156,8 @@
    {
     "code": "C2019-01",
     "name": "Lepelstraat",
+    "sector": "Construction",
+    "sp": 0.55,
     "activities": 86,
     "periods": 10,
     "pathChanges": 4,
@@ -4744,6 +5196,8 @@
    {
     "code": "C2019-02",
     "name": "Social Housing",
+    "sector": "Construction",
+    "sp": 0.41,
     "activities": 18,
     "periods": 10,
     "pathChanges": 1,
@@ -4782,6 +5236,8 @@
    {
     "code": "C2019-03",
     "name": "Emergency Department",
+    "sector": "Construction",
+    "sp": 0.37,
     "activities": 17,
     "periods": 22,
     "pathChanges": 0,
@@ -4832,6 +5288,8 @@
    {
     "code": "C2019-04",
     "name": "Nuclear Healthcare",
+    "sector": "Construction",
+    "sp": 0.84,
     "activities": 33,
     "periods": 24,
     "pathChanges": 10,
@@ -4884,6 +5342,8 @@
    {
     "code": "C2019-05",
     "name": "Fuel Tank Filter",
+    "sector": "Engineering",
+    "sp": 0.28,
     "activities": 15,
     "periods": 10,
     "pathChanges": 7,
@@ -4922,6 +5382,8 @@
    {
     "code": "C2019-06",
     "name": "Production Line Change",
+    "sector": "Engineering",
+    "sp": 0.27,
     "activities": 23,
     "periods": 11,
     "pathChanges": 4,
@@ -4961,6 +5423,8 @@
    {
     "code": "C2019-07",
     "name": "Gluing Machine",
+    "sector": "Engineering",
+    "sp": 0.42,
     "activities": 8,
     "periods": 10,
     "pathChanges": 4,
@@ -4999,6 +5463,8 @@
    {
     "code": "C2019-08",
     "name": "Labeling Machine",
+    "sector": "Engineering",
+    "sp": 0.66,
     "activities": 7,
     "periods": 9,
     "pathChanges": 1,
@@ -5036,6 +5502,8 @@
    {
     "code": "C2019-11",
     "name": "Tournament infrastructure",
+    "sector": "Event Management",
+    "sp": 0.27,
     "activities": 30,
     "periods": 23,
     "pathChanges": 2,
@@ -5467,10 +5935,256 @@
     }
    ]
   },
+  "bySector": [
+   {
+    "group": "Construction",
+    "projects": 78,
+    "projectsPathMoved": 37,
+    "periodsCompared": 802,
+    "pathChanges": 126,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 8000,
+      "caught": 5164,
+      "truth": 6553,
+      "catchRate": 0.788,
+      "falseAlarmRate": 0.355
+     },
+     "currentCritical": {
+      "flagged": 8077,
+      "caught": 5254,
+      "truth": 6553,
+      "catchRate": 0.802,
+      "falseAlarmRate": 0.35
+     },
+     "lowFloat": {
+      "flagged": 9568,
+      "caught": 5452,
+      "truth": 6553,
+      "catchRate": 0.832,
+      "falseAlarmRate": 0.43
+     }
+    }
+   },
+   {
+    "group": "IT",
+    "projects": 19,
+    "projectsPathMoved": 18,
+    "periodsCompared": 111,
+    "pathChanges": 40,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 1324,
+      "caught": 856,
+      "truth": 1259,
+      "catchRate": 0.68,
+      "falseAlarmRate": 0.353
+     },
+     "currentCritical": {
+      "flagged": 1610,
+      "caught": 924,
+      "truth": 1259,
+      "catchRate": 0.734,
+      "falseAlarmRate": 0.426
+     },
+     "lowFloat": {
+      "flagged": 1973,
+      "caught": 940,
+      "truth": 1259,
+      "catchRate": 0.747,
+      "falseAlarmRate": 0.524
+     }
+    }
+   },
+   {
+    "group": "Engineering",
+    "projects": 8,
+    "projectsPathMoved": 8,
+    "periodsCompared": 132,
+    "pathChanges": 30,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 717,
+      "caught": 498,
+      "truth": 631,
+      "catchRate": 0.789,
+      "falseAlarmRate": 0.305
+     },
+     "currentCritical": {
+      "flagged": 718,
+      "caught": 492,
+      "truth": 631,
+      "catchRate": 0.78,
+      "falseAlarmRate": 0.315
+     },
+     "lowFloat": {
+      "flagged": 784,
+      "caught": 525,
+      "truth": 631,
+      "catchRate": 0.832,
+      "falseAlarmRate": 0.33
+     }
+    }
+   },
+   {
+    "group": "Other",
+    "projects": 7,
+    "projectsPathMoved": 5,
+    "periodsCompared": 217,
+    "pathChanges": 14,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 1091,
+      "caught": 847,
+      "truth": 1137,
+      "catchRate": 0.745,
+      "falseAlarmRate": 0.224
+     },
+     "currentCritical": {
+      "flagged": 1241,
+      "caught": 965,
+      "truth": 1137,
+      "catchRate": 0.849,
+      "falseAlarmRate": 0.222
+     },
+     "lowFloat": {
+      "flagged": 1801,
+      "caught": 1112,
+      "truth": 1137,
+      "catchRate": 0.978,
+      "falseAlarmRate": 0.383
+     }
+    }
+   }
+  ],
+  "byNetworkShape": [
+   {
+    "group": "SP below 0.25 (mostly parallel)",
+    "projects": 32,
+    "projectsPathMoved": 29,
+    "periodsCompared": 263,
+    "pathChanges": 88,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 1399,
+      "caught": 498,
+      "truth": 892,
+      "catchRate": 0.558,
+      "falseAlarmRate": 0.644
+     },
+     "currentCritical": {
+      "flagged": 1759,
+      "caught": 612,
+      "truth": 892,
+      "catchRate": 0.686,
+      "falseAlarmRate": 0.652
+     },
+     "lowFloat": {
+      "flagged": 2549,
+      "caught": 648,
+      "truth": 892,
+      "catchRate": 0.726,
+      "falseAlarmRate": 0.746
+     }
+    }
+   },
+   {
+    "group": "SP 0.25 to 0.5",
+    "projects": 31,
+    "projectsPathMoved": 22,
+    "periodsCompared": 472,
+    "pathChanges": 71,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 3667,
+      "caught": 2495,
+      "truth": 3832,
+      "catchRate": 0.651,
+      "falseAlarmRate": 0.32
+     },
+     "currentCritical": {
+      "flagged": 3781,
+      "caught": 2568,
+      "truth": 3832,
+      "catchRate": 0.67,
+      "falseAlarmRate": 0.321
+     },
+     "lowFloat": {
+      "flagged": 4480,
+      "caught": 2729,
+      "truth": 3832,
+      "catchRate": 0.712,
+      "falseAlarmRate": 0.391
+     }
+    }
+   },
+   {
+    "group": "SP 0.5 to 0.75",
+    "projects": 42,
+    "projectsPathMoved": 13,
+    "periodsCompared": 413,
+    "pathChanges": 32,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 4928,
+      "caught": 3341,
+      "truth": 3792,
+      "catchRate": 0.881,
+      "falseAlarmRate": 0.322
+     },
+     "currentCritical": {
+      "flagged": 4811,
+      "caught": 3457,
+      "truth": 3792,
+      "catchRate": 0.912,
+      "falseAlarmRate": 0.281
+     },
+     "lowFloat": {
+      "flagged": 5685,
+      "caught": 3626,
+      "truth": 3792,
+      "catchRate": 0.956,
+      "falseAlarmRate": 0.362
+     }
+    }
+   },
+   {
+    "group": "SP 0.75 or more (mostly serial)",
+    "projects": 7,
+    "projectsPathMoved": 4,
+    "periodsCompared": 114,
+    "pathChanges": 19,
+    "rules": {
+     "baselineCritical": {
+      "flagged": 1138,
+      "caught": 1031,
+      "truth": 1064,
+      "catchRate": 0.969,
+      "falseAlarmRate": 0.094
+     },
+     "currentCritical": {
+      "flagged": 1295,
+      "caught": 998,
+      "truth": 1064,
+      "catchRate": 0.938,
+      "falseAlarmRate": 0.229
+     },
+     "lowFloat": {
+      "flagged": 1412,
+      "caught": 1026,
+      "truth": 1064,
+      "catchRate": 0.964,
+      "falseAlarmRate": 0.273
+     }
+    }
+   }
+  ],
   "perProject": [
    {
     "code": "C2011-05",
     "name": "Telecom System Agnes",
+    "sector": "IT",
+    "sp": 0.6,
     "activities": 21,
     "periods": 5,
     "pathChanges": 1,
@@ -5504,6 +6218,8 @@
    {
     "code": "C2011-07",
     "name": "Patient Transport System",
+    "sector": "IT",
+    "sp": 0.7,
     "activities": 49,
     "periods": 23,
     "pathChanges": 3,
@@ -5555,6 +6271,8 @@
    {
     "code": "C2011-10",
     "name": "Building a House",
+    "sector": "Construction",
+    "sp": 0.51,
     "activities": 34,
     "periods": 41,
     "pathChanges": 0,
@@ -5624,6 +6342,8 @@
    {
     "code": "C2011-12",
     "name": "Claeys-Verhelst Premises",
+    "sector": "Construction",
+    "sp": 0.41,
     "activities": 49,
     "periods": 8,
     "pathChanges": 1,
@@ -5660,6 +6380,8 @@
    {
     "code": "C2012-13",
     "name": "Pumping Station Jabbeke",
+    "sector": "Construction",
+    "sp": 0.64,
     "activities": 74,
     "periods": 28,
     "pathChanges": 7,
@@ -5716,6 +6438,8 @@
    {
     "code": "C2012-15",
     "name": "The Master Project",
+    "sector": "Education",
+    "sp": 0.17,
     "activities": 134,
     "periods": 7,
     "pathChanges": 1,
@@ -5751,6 +6475,8 @@
    {
     "code": "C2012-17",
     "name": "Building a Dream",
+    "sector": "Construction",
+    "sp": 0.65,
     "activities": 33,
     "periods": 41,
     "pathChanges": 0,
@@ -5820,6 +6546,8 @@
    {
     "code": "C2013-01",
     "name": "Wiedauwkaai Fenders",
+    "sector": "Construction",
+    "sp": 0.48,
     "activities": 42,
     "periods": 6,
     "pathChanges": 0,
@@ -5854,6 +6582,8 @@
    {
     "code": "C2013-02",
     "name": "Sewage Plant Hove",
+    "sector": "Construction",
+    "sp": 0.12,
     "activities": 181,
     "periods": 17,
     "pathChanges": 2,
@@ -5899,6 +6629,8 @@
    {
     "code": "C2013-03",
     "name": "Brussels Finance Tower",
+    "sector": "Construction",
+    "sp": 0.03,
     "activities": 55,
     "periods": 18,
     "pathChanges": 9,
@@ -5945,6 +6677,8 @@
    {
     "code": "C2013-04",
     "name": "Kitchen Tower Anderlecht",
+    "sector": "Construction",
+    "sp": 0.47,
     "activities": 252,
     "periods": 11,
     "pathChanges": 1,
@@ -5984,6 +6718,8 @@
    {
     "code": "C2013-05",
     "name": "PET Packaging",
+    "sector": "Engineering",
+    "sp": 0.14,
     "activities": 28,
     "periods": 31,
     "pathChanges": 4,
@@ -6043,6 +6779,8 @@
    {
     "code": "C2013-06",
     "name": "Government Office Building",
+    "sector": "Construction",
+    "sp": 0.1,
     "activities": 276,
     "periods": 18,
     "pathChanges": 6,
@@ -6089,6 +6827,8 @@
    {
     "code": "C2013-07",
     "name": "Family Residence",
+    "sector": "Construction",
+    "sp": 0.4,
     "activities": 46,
     "periods": 11,
     "pathChanges": 2,
@@ -6128,6 +6868,8 @@
    {
     "code": "C2013-08",
     "name": "Timber House",
+    "sector": "Construction",
+    "sp": 0.29,
     "activities": 42,
     "periods": 13,
     "pathChanges": 0,
@@ -6169,6 +6911,8 @@
    {
     "code": "C2013-09",
     "name": "Urban Development Project",
+    "sector": "Construction",
+    "sp": 0.35,
     "activities": 71,
     "periods": 10,
     "pathChanges": 0,
@@ -6207,6 +6951,8 @@
    {
     "code": "C2013-10",
     "name": "Town Square",
+    "sector": "Construction",
+    "sp": 0.18,
     "activities": 197,
     "periods": 30,
     "pathChanges": 4,
@@ -6265,6 +7011,8 @@
    {
     "code": "C2013-11",
     "name": "Recreation Complex",
+    "sector": "Construction",
+    "sp": 0.27,
     "activities": 167,
     "periods": 20,
     "pathChanges": 6,
@@ -6313,6 +7061,8 @@
    {
     "code": "C2013-12",
     "name": "Young Cattle Barn",
+    "sector": "Construction",
+    "sp": 0.64,
     "activities": 29,
     "periods": 5,
     "pathChanges": 1,
@@ -6346,6 +7096,8 @@
    {
     "code": "C2013-13",
     "name": "Office Finishing Works (1)",
+    "sector": "Construction",
+    "sp": 0.3,
     "activities": 11,
     "periods": 9,
     "pathChanges": 3,
@@ -6383,6 +7135,8 @@
    {
     "code": "C2013-14",
     "name": "Office Finishing Works (2)",
+    "sector": "Construction",
+    "sp": 0.62,
     "activities": 9,
     "periods": 2,
     "pathChanges": 0,
@@ -6413,6 +7167,8 @@
    {
     "code": "C2013-15",
     "name": "Office Finishing Works (3)",
+    "sector": "Construction",
+    "sp": 0.25,
     "activities": 17,
     "periods": 6,
     "pathChanges": 1,
@@ -6447,6 +7203,8 @@
    {
     "code": "C2013-16",
     "name": "Office Finishing Works (4)",
+    "sector": "Construction",
+    "sp": 0.33,
     "activities": 7,
     "periods": 5,
     "pathChanges": 1,
@@ -6480,6 +7238,8 @@
    {
     "code": "C2013-17",
     "name": "Office Finishing Works (5)",
+    "sector": "Construction",
+    "sp": 0.36,
     "activities": 23,
     "periods": 5,
     "pathChanges": 1,
@@ -6513,6 +7273,8 @@
    {
     "code": "C2014-01",
     "name": "Mixed-use Building",
+    "sector": "Construction",
+    "sp": 0.51,
     "activities": 53,
     "periods": 24,
     "pathChanges": 5,
@@ -6565,6 +7327,8 @@
    {
     "code": "C2014-02",
     "name": "Playing Cards",
+    "sector": "Engineering",
+    "sp": 0.81,
     "activities": 23,
     "periods": 29,
     "pathChanges": 2,
@@ -6622,6 +7386,8 @@
    {
     "code": "C2014-03",
     "name": "Organizational Development",
+    "sector": "Education",
+    "sp": 0.09,
     "activities": 112,
     "periods": 13,
     "pathChanges": 7,
@@ -6663,6 +7429,8 @@
    {
     "code": "C2014-04",
     "name": "Compressor Station Zelzate",
+    "sector": "Construction",
+    "sp": 1,
     "activities": 24,
     "periods": 36,
     "pathChanges": 0,
@@ -6727,6 +7495,8 @@
    {
     "code": "C2014-05",
     "name": "Apartment Building (1)",
+    "sector": "Construction",
+    "sp": 0.58,
     "activities": 25,
     "periods": 13,
     "pathChanges": 1,
@@ -6768,6 +7538,8 @@
    {
     "code": "C2014-06",
     "name": "Apartment Building (2)",
+    "sector": "Construction",
+    "sp": 0.57,
     "activities": 29,
     "periods": 19,
     "pathChanges": 1,
@@ -6815,6 +7587,8 @@
    {
     "code": "C2014-07",
     "name": "Apartment Building (3)",
+    "sector": "Construction",
+    "sp": 0.58,
     "activities": 25,
     "periods": 14,
     "pathChanges": 2,
@@ -6857,6 +7631,8 @@
    {
     "code": "C2014-08",
     "name": "Apartment Building (4)",
+    "sector": "Construction",
+    "sp": 0.44,
     "activities": 39,
     "periods": 13,
     "pathChanges": 0,
@@ -6898,6 +7674,8 @@
    {
     "code": "C2015-01",
     "name": "Young Cattle Barn (2)",
+    "sector": "Construction",
+    "sp": 0.57,
     "activities": 27,
     "periods": 9,
     "pathChanges": 0,
@@ -6935,6 +7713,8 @@
    {
     "code": "C2015-02",
     "name": "Railway Station (1)",
+    "sector": "Construction",
+    "sp": 0.08,
     "activities": 216,
     "periods": 9,
     "pathChanges": 5,
@@ -6972,6 +7752,8 @@
    {
     "code": "C2015-04",
     "name": "Apartment Building (5)",
+    "sector": "Construction",
+    "sp": 0.27,
     "activities": 56,
     "periods": 8,
     "pathChanges": 1,
@@ -7008,6 +7790,8 @@
    {
     "code": "C2015-05",
     "name": "Apartment Building (6)",
+    "sector": "Construction",
+    "sp": 0.22,
     "activities": 64,
     "periods": 5,
     "pathChanges": 2,
@@ -7041,6 +7825,8 @@
    {
     "code": "C2015-06",
     "name": "Family Residence (2)",
+    "sector": "Construction",
+    "sp": 0.18,
     "activities": 184,
     "periods": 10,
     "pathChanges": 6,
@@ -7079,6 +7865,8 @@
    {
     "code": "C2015-07",
     "name": "Industrial Complex (2)",
+    "sector": "Construction",
+    "sp": 0.27,
     "activities": 138,
     "periods": 9,
     "pathChanges": 4,
@@ -7116,6 +7904,8 @@
    {
     "code": "C2015-08",
     "name": "Garden Center",
+    "sector": "Construction",
+    "sp": 0.14,
     "activities": 186,
     "periods": 8,
     "pathChanges": 0,
@@ -7152,6 +7942,8 @@
    {
     "code": "C2015-09",
     "name": "Railway Station (2)",
+    "sector": "Construction",
+    "sp": 0.04,
     "activities": 348,
     "periods": 9,
     "pathChanges": 3,
@@ -7189,6 +7981,8 @@
    {
     "code": "C2015-10",
     "name": "Tax Return System (1)",
+    "sector": "IT",
+    "sp": 0.1,
     "activities": 20,
     "periods": 3,
     "pathChanges": 1,
@@ -7220,6 +8014,8 @@
    {
     "code": "C2015-11",
     "name": "Staff Authorization System",
+    "sector": "IT",
+    "sp": 0.25,
     "activities": 13,
     "periods": 3,
     "pathChanges": 1,
@@ -7251,6 +8047,8 @@
    {
     "code": "C2015-12",
     "name": "Premium Payment System",
+    "sector": "IT",
+    "sp": 0.19,
     "activities": 42,
     "periods": 3,
     "pathChanges": 1,
@@ -7282,6 +8080,8 @@
    {
     "code": "C2015-13",
     "name": "Broker Account Conversion System",
+    "sector": "IT",
+    "sp": 0.19,
     "activities": 22,
     "periods": 4,
     "pathChanges": 1,
@@ -7314,6 +8114,8 @@
    {
     "code": "C2015-14",
     "name": "Supplementary Pensions Database",
+    "sector": "IT",
+    "sp": 0.17,
     "activities": 24,
     "periods": 4,
     "pathChanges": 2,
@@ -7346,6 +8148,8 @@
    {
     "code": "C2015-15",
     "name": "FACTA System",
+    "sector": "IT",
+    "sp": 0.22,
     "activities": 19,
     "periods": 3,
     "pathChanges": 1,
@@ -7377,6 +8181,8 @@
    {
     "code": "C2015-16",
     "name": "Generic Document Output System",
+    "sector": "IT",
+    "sp": 0.1,
     "activities": 30,
     "periods": 6,
     "pathChanges": 4,
@@ -7411,6 +8217,8 @@
    {
     "code": "C2015-17",
     "name": "Insurance Bundling System",
+    "sector": "IT",
+    "sp": 0.06,
     "activities": 91,
     "periods": 5,
     "pathChanges": 3,
@@ -7444,6 +8252,8 @@
    {
     "code": "C2015-18",
     "name": "Tax Return System (2)",
+    "sector": "IT",
+    "sp": 0.1,
     "activities": 21,
     "periods": 3,
     "pathChanges": 1,
@@ -7475,6 +8285,8 @@
    {
     "code": "C2015-21",
     "name": "Investment Product (1)",
+    "sector": "IT",
+    "sp": 0.18,
     "activities": 17,
     "periods": 2,
     "pathChanges": 0,
@@ -7505,6 +8317,8 @@
    {
     "code": "C2015-22",
     "name": "Risk Profile Questionnaire",
+    "sector": "IT",
+    "sp": 0.16,
     "activities": 31,
     "periods": 4,
     "pathChanges": 2,
@@ -7537,6 +8351,8 @@
    {
     "code": "C2015-23",
     "name": "Investment Product (2)",
+    "sector": "IT",
+    "sp": 0.17,
     "activities": 40,
     "periods": 4,
     "pathChanges": 1,
@@ -7569,6 +8385,8 @@
    {
     "code": "C2015-24",
     "name": "CRM System",
+    "sector": "IT",
+    "sp": 0.07,
     "activities": 29,
     "periods": 6,
     "pathChanges": 3,
@@ -7603,6 +8421,8 @@
    {
     "code": "C2015-25",
     "name": "Beer Tasting",
+    "sector": "Event Management",
+    "sp": 0.16,
     "activities": 26,
     "periods": 3,
     "pathChanges": 1,
@@ -7634,6 +8454,8 @@
    {
     "code": "C2015-26",
     "name": "Debt Collection System",
+    "sector": "IT",
+    "sp": 0.09,
     "activities": 220,
     "periods": 5,
     "pathChanges": 3,
@@ -7667,6 +8489,8 @@
    {
     "code": "C2015-27",
     "name": "Railway Station Antwerp",
+    "sector": "Construction",
+    "sp": 0.23,
     "activities": 18,
     "periods": 6,
     "pathChanges": 2,
@@ -7701,6 +8525,8 @@
    {
     "code": "C2015-28",
     "name": "Website Tennis Vlaanderen",
+    "sector": "IT",
+    "sp": 0.15,
     "activities": 27,
     "periods": 4,
     "pathChanges": 2,
@@ -7733,6 +8559,8 @@
    {
     "code": "C2015-29",
     "name": "Fire Station",
+    "sector": "Construction",
+    "sp": 0.48,
     "activities": 204,
     "periods": 8,
     "pathChanges": 0,
@@ -7769,6 +8597,8 @@
    {
     "code": "C2015-30",
     "name": "Social Apartments Ypres (1)",
+    "sector": "Construction",
+    "sp": 0.25,
     "activities": 40,
     "periods": 14,
     "pathChanges": 2,
@@ -7811,6 +8641,8 @@
    {
     "code": "C2015-31",
     "name": "Social Apartments Ypres (2)",
+    "sector": "Construction",
+    "sp": 0.32,
     "activities": 29,
     "periods": 21,
     "pathChanges": 9,
@@ -7860,6 +8692,8 @@
    {
     "code": "C2015-32",
     "name": "Social Apartments Ypres (3)",
+    "sector": "Construction",
+    "sp": 0.38,
     "activities": 53,
     "periods": 14,
     "pathChanges": 2,
@@ -7902,6 +8736,8 @@
    {
     "code": "C2015-33",
     "name": "IJzertoren Memorial Square",
+    "sector": "Construction",
+    "sp": 0.63,
     "activities": 12,
     "periods": 5,
     "pathChanges": 3,
@@ -7935,6 +8771,8 @@
    {
     "code": "C2015-34",
     "name": "Roadworks Poperinge",
+    "sector": "Construction",
+    "sp": 0.91,
     "activities": 13,
     "periods": 7,
     "pathChanges": 4,
@@ -7970,6 +8808,8 @@
    {
     "code": "C2015-35",
     "name": "Retirement Apartments",
+    "sector": "Construction",
+    "sp": 0.44,
     "activities": 10,
     "periods": 41,
     "pathChanges": 5,
@@ -8039,6 +8879,8 @@
    {
     "code": "C2016-01",
     "name": "Railway Bridge (1)",
+    "sector": "Construction",
+    "sp": 0.51,
     "activities": 28,
     "periods": 14,
     "pathChanges": 0,
@@ -8081,6 +8923,8 @@
    {
     "code": "C2016-02",
     "name": "Railway Bridge (2)",
+    "sector": "Construction",
+    "sp": 0.63,
     "activities": 23,
     "periods": 13,
     "pathChanges": 1,
@@ -8122,6 +8966,8 @@
    {
     "code": "C2016-03",
     "name": "Railway Bridge (3)",
+    "sector": "Construction",
+    "sp": 0.16,
     "activities": 25,
     "periods": 11,
     "pathChanges": 0,
@@ -8161,6 +9007,8 @@
    {
     "code": "C2016-04",
     "name": "Railway Bridge (4)",
+    "sector": "Construction",
+    "sp": 0.64,
     "activities": 26,
     "periods": 12,
     "pathChanges": 0,
@@ -8201,6 +9049,8 @@
    {
     "code": "C2016-05",
     "name": "Railway Bridge (5)",
+    "sector": "Construction",
+    "sp": 0.77,
     "activities": 32,
     "periods": 10,
     "pathChanges": 0,
@@ -8239,6 +9089,8 @@
    {
     "code": "C2016-06",
     "name": "Defense Building",
+    "sector": "Construction",
+    "sp": 0.14,
     "activities": 98,
     "periods": 14,
     "pathChanges": 1,
@@ -8281,6 +9133,8 @@
    {
     "code": "C2016-07",
     "name": "Shopping Village Walkways",
+    "sector": "Construction",
+    "sp": 0.95,
     "activities": 111,
     "periods": 11,
     "pathChanges": 6,
@@ -8320,6 +9174,8 @@
    {
     "code": "C2016-08",
     "name": "SCM System",
+    "sector": "IT",
+    "sp": 0.49,
     "activities": 126,
     "periods": 34,
     "pathChanges": 5,
@@ -8382,6 +9238,8 @@
    {
     "code": "C2016-09",
     "name": "Data Loss Prevention System",
+    "sector": "IT",
+    "sp": 0.1,
     "activities": 119,
     "periods": 9,
     "pathChanges": 5,
@@ -8419,6 +9277,8 @@
    {
     "code": "C2016-10",
     "name": "Biofuel Refinery",
+    "sector": "Engineering",
+    "sp": 0.18,
     "activities": 23,
     "periods": 21,
     "pathChanges": 5,
@@ -8468,6 +9328,8 @@
    {
     "code": "C2016-11",
     "name": "Residential House (1)",
+    "sector": "Construction",
+    "sp": 0.57,
     "activities": 55,
     "periods": 5,
     "pathChanges": 0,
@@ -8501,6 +9363,8 @@
    {
     "code": "C2016-12",
     "name": "Residential House (2)",
+    "sector": "Construction",
+    "sp": 0.57,
     "activities": 59,
     "periods": 5,
     "pathChanges": 0,
@@ -8534,6 +9398,8 @@
    {
     "code": "C2016-13",
     "name": "Residential House (3)",
+    "sector": "Construction",
+    "sp": 0.64,
     "activities": 51,
     "periods": 5,
     "pathChanges": 0,
@@ -8567,6 +9433,8 @@
    {
     "code": "C2016-14",
     "name": "Residential House (4)",
+    "sector": "Construction",
+    "sp": 0.68,
     "activities": 48,
     "periods": 5,
     "pathChanges": 0,
@@ -8600,6 +9468,8 @@
    {
     "code": "C2016-15",
     "name": "Residential House Structural Work",
+    "sector": "Construction",
+    "sp": 0.66,
     "activities": 13,
     "periods": 4,
     "pathChanges": 0,
@@ -8632,6 +9502,8 @@
    {
     "code": "C2016-16",
     "name": "Residential House Finishing Works (1)",
+    "sector": "Construction",
+    "sp": 0.69,
     "activities": 24,
     "periods": 4,
     "pathChanges": 0,
@@ -8664,6 +9536,8 @@
    {
     "code": "C2016-17",
     "name": "Residential House Finishing Works (2)",
+    "sector": "Construction",
+    "sp": 0.69,
     "activities": 24,
     "periods": 4,
     "pathChanges": 0,
@@ -8696,6 +9570,8 @@
    {
     "code": "C2016-18",
     "name": "Residential House Finishing Works (3)",
+    "sector": "Construction",
+    "sp": 0.7,
     "activities": 25,
     "periods": 4,
     "pathChanges": 0,
@@ -8728,6 +9604,8 @@
    {
     "code": "C2016-19",
     "name": "Residential House Finishing Works (4)",
+    "sector": "Construction",
+    "sp": 0.7,
     "activities": 25,
     "periods": 4,
     "pathChanges": 0,
@@ -8760,6 +9638,8 @@
    {
     "code": "C2016-20",
     "name": "Residential House Finishing Works (5)",
+    "sector": "Construction",
+    "sp": 0.7,
     "activities": 25,
     "periods": 4,
     "pathChanges": 0,
@@ -8792,6 +9672,8 @@
    {
     "code": "C2016-21",
     "name": "Residential House Finishing Works (6)",
+    "sector": "Construction",
+    "sp": 0.69,
     "activities": 24,
     "periods": 4,
     "pathChanges": 0,
@@ -8824,6 +9706,8 @@
    {
     "code": "C2016-22",
     "name": "Residential House Finishing Works (7)",
+    "sector": "Construction",
+    "sp": 0.69,
     "activities": 24,
     "periods": 4,
     "pathChanges": 0,
@@ -8856,6 +9740,8 @@
    {
     "code": "C2016-23",
     "name": "Residential House Finishing Works (8)",
+    "sector": "Construction",
+    "sp": 0.69,
     "activities": 24,
     "periods": 4,
     "pathChanges": 0,
@@ -8888,6 +9774,8 @@
    {
     "code": "C2016-24",
     "name": "Residential House Finishing Works (9)",
+    "sector": "Construction",
+    "sp": 0.69,
     "activities": 24,
     "periods": 4,
     "pathChanges": 0,
@@ -8920,6 +9808,8 @@
    {
     "code": "C2016-25",
     "name": "Residential House Finishing Works (10)",
+    "sector": "Construction",
+    "sp": 0.69,
     "activities": 24,
     "periods": 4,
     "pathChanges": 0,
@@ -8952,6 +9842,8 @@
    {
     "code": "C2016-26",
     "name": "Residential House Finishing Works (11)",
+    "sector": "Construction",
+    "sp": 0.69,
     "activities": 24,
     "periods": 4,
     "pathChanges": 0,
@@ -8984,6 +9876,8 @@
    {
     "code": "C2016-27",
     "name": "Apartment Building Foundations",
+    "sector": "Construction",
+    "sp": 0.66,
     "activities": 16,
     "periods": 4,
     "pathChanges": 0,
@@ -9016,6 +9910,8 @@
    {
     "code": "C2016-28",
     "name": "Apartment Building Structural Work (1)",
+    "sector": "Construction",
+    "sp": 0.55,
     "activities": 19,
     "periods": 4,
     "pathChanges": 0,
@@ -9048,6 +9944,8 @@
    {
     "code": "C2016-29",
     "name": "Apartment Building Structural Work (2)",
+    "sector": "Construction",
+    "sp": 0.72,
     "activities": 19,
     "periods": 4,
     "pathChanges": 0,
@@ -9080,6 +9978,8 @@
    {
     "code": "C2016-30",
     "name": "Apartment Building Structural Work (3)",
+    "sector": "Construction",
+    "sp": 0.81,
     "activities": 23,
     "periods": 4,
     "pathChanges": 0,
@@ -9112,6 +10012,8 @@
    {
     "code": "C2016-31",
     "name": "Apartment Building Finishing Works (1)",
+    "sector": "Construction",
+    "sp": 0.31,
     "activities": 23,
     "periods": 4,
     "pathChanges": 0,
@@ -9144,6 +10046,8 @@
    {
     "code": "C2016-32",
     "name": "Apartment Building Finishing Works (2)",
+    "sector": "Construction",
+    "sp": 0.52,
     "activities": 22,
     "periods": 4,
     "pathChanges": 0,
@@ -9176,6 +10080,8 @@
    {
     "code": "C2016-33",
     "name": "Apartment Building Finishing Works (3)",
+    "sector": "Construction",
+    "sp": 0.5,
     "activities": 23,
     "periods": 4,
     "pathChanges": 0,
@@ -9208,6 +10114,8 @@
    {
     "code": "C2016-34",
     "name": "Apartment Building Finishing Works (4)",
+    "sector": "Construction",
+    "sp": 0.4,
     "activities": 23,
     "periods": 3,
     "pathChanges": 0,
@@ -9239,6 +10147,8 @@
    {
     "code": "C2016-42",
     "name": "Shared bike app development",
+    "sector": "Mobility",
+    "sp": 0.38,
     "activities": 32,
     "periods": 23,
     "pathChanges": 0,
@@ -9290,6 +10200,8 @@
    {
     "code": "C2017-06",
     "name": "Landing gear development",
+    "sector": "Engineering",
+    "sp": 0.7,
     "activities": 21,
     "periods": 19,
     "pathChanges": 2,
@@ -9337,6 +10249,8 @@
    {
     "code": "C2018-08",
     "name": "Bikesharing platform",
+    "sector": "Mobility",
+    "sp": 0.36,
     "activities": 23,
     "periods": 118,
     "pathChanges": 3,
@@ -9483,6 +10397,8 @@
    {
     "code": "C2018-10",
     "name": "Fontein",
+    "sector": "Construction",
+    "sp": 0.58,
     "activities": 42,
     "periods": 24,
     "pathChanges": 0,
@@ -9535,6 +10451,8 @@
    {
     "code": "C2018-13",
     "name": "Christmas market (2┬░",
+    "sector": "Event Management",
+    "sp": 0.56,
     "activities": 33,
     "periods": 37,
     "pathChanges": 0,
@@ -9600,6 +10518,8 @@
    {
     "code": "C2019-01",
     "name": "Lepelstraat",
+    "sector": "Construction",
+    "sp": 0.55,
     "activities": 86,
     "periods": 10,
     "pathChanges": 4,
@@ -9638,6 +10558,8 @@
    {
     "code": "C2019-02",
     "name": "Social Housing",
+    "sector": "Construction",
+    "sp": 0.41,
     "activities": 18,
     "periods": 10,
     "pathChanges": 5,
@@ -9676,6 +10598,8 @@
    {
     "code": "C2019-03",
     "name": "Emergency Department",
+    "sector": "Construction",
+    "sp": 0.37,
     "activities": 17,
     "periods": 22,
     "pathChanges": 0,
@@ -9726,6 +10650,8 @@
    {
     "code": "C2019-04",
     "name": "Nuclear Healthcare",
+    "sector": "Construction",
+    "sp": 0.84,
     "activities": 33,
     "periods": 24,
     "pathChanges": 7,
@@ -9778,6 +10704,8 @@
    {
     "code": "C2019-05",
     "name": "Fuel Tank Filter",
+    "sector": "Engineering",
+    "sp": 0.28,
     "activities": 15,
     "periods": 10,
     "pathChanges": 7,
@@ -9816,6 +10744,8 @@
    {
     "code": "C2019-06",
     "name": "Production Line Change",
+    "sector": "Engineering",
+    "sp": 0.27,
     "activities": 23,
     "periods": 11,
     "pathChanges": 6,
@@ -9855,6 +10785,8 @@
    {
     "code": "C2019-07",
     "name": "Gluing Machine",
+    "sector": "Engineering",
+    "sp": 0.42,
     "activities": 8,
     "periods": 10,
     "pathChanges": 3,
@@ -9893,6 +10825,8 @@
    {
     "code": "C2019-08",
     "name": "Labeling Machine",
+    "sector": "Engineering",
+    "sp": 0.66,
     "activities": 7,
     "periods": 9,
     "pathChanges": 1,
@@ -9930,6 +10864,8 @@
    {
     "code": "C2019-11",
     "name": "Tournament infrastructure",
+    "sector": "Event Management",
+    "sp": 0.27,
     "activities": 30,
     "periods": 23,
     "pathChanges": 2,
@@ -9981,7 +10917,7 @@
   ]
  },
  "seconds": {
-  "readWorkbooks": 8,
-  "total": 8.6
+  "readWorkbooks": 8.2,
+  "total": 8.7
  }
 }

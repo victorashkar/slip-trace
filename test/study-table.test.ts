@@ -4,9 +4,9 @@ import { projectRows, type StudyProject } from '../web/study.js';
 
 const counts = (flagged: number, caught: number, truth: number) => ({ flagged, caught, truth });
 const list: StudyProject[] = [
-  { code: 'P1', name: 'moved', activities: 30, periods: 6, pathChanges: 2, finalSlipDays: 12, rules: { baselineCritical: counts(10, 3, 8), currentCritical: counts(9, 6, 8), lowFloat: counts(14, 7, 8) } },
-  { code: 'P2', name: 'steady', activities: 12, periods: 3, pathChanges: 0, finalSlipDays: 0, rules: { baselineCritical: counts(4, 3, 3), currentCritical: counts(4, 3, 3), lowFloat: counts(5, 3, 3) } },
-  { code: 'P3', name: 'nothing left to catch', activities: 5, periods: 2, pathChanges: 0, finalSlipDays: -1, rules: { baselineCritical: counts(2, 0, 0), currentCritical: counts(0, 0, 0), lowFloat: counts(1, 0, 0) } },
+  { code: 'P1', name: 'moved', sector: 'IT', sp: 0.2, activities: 30, periods: 6, pathChanges: 2, finalSlipDays: 12, rules: { baselineCritical: counts(10, 3, 8), currentCritical: counts(9, 6, 8), lowFloat: counts(14, 7, 8) } },
+  { code: 'P2', name: 'steady', sector: 'Construction', sp: 0.8, activities: 12, periods: 3, pathChanges: 0, finalSlipDays: 0, rules: { baselineCritical: counts(4, 3, 3), currentCritical: counts(4, 3, 3), lowFloat: counts(5, 3, 3) } },
+  { code: 'P3', name: 'nothing left to catch', sector: 'Other', sp: null, activities: 5, periods: 2, pathChanges: 0, finalSlipDays: -1, rules: { baselineCritical: counts(2, 0, 0), currentCritical: counts(0, 0, 0), lowFloat: counts(1, 0, 0) } },
 ];
 
 describe('per-project study table', () => {

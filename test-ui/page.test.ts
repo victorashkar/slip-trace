@@ -134,6 +134,8 @@ describe('the built page in a browser', () => {
     expect(await page.locator('#study-projects tbody tr').count()).toBe(study.studied);
     await page.check('#only-moved');
     expect(await page.locator('#study-projects tbody tr').count()).toBe(study.byPathMovement.moved.projects);
+    const shape = page.locator('#study table').filter({ hasText: 'Network shape' }).locator('tbody tr td:first-child');
+    expect(await shape.allInnerTexts()).toEqual(study.byNetworkShape.map((g: { group: string }) => g.group));
   });
 
   it('recalculates a typed remaining duration in both modes with the same numbers as Node', async () => {

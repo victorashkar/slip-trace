@@ -217,6 +217,29 @@ has not moved, the baseline list and the recalculated list are nearly the same
 list. A coordinator can see which group a project is in as the status dates
 come in, because the page marks every period where the path changed.
 
+### By sector and by network shape
+
+The same counts are added up per group of projects. Two groupings:
+
+- **sector**, as the DSLIB authors recorded it (construction, IT,
+  engineering; groups under 5 projects are pooled as "Other");
+- **network shape**, from the authors' serial/parallel indicator **SP**. Think
+  of a project as a set of lanes: SP is 1 when all activities sit in one lane,
+  one after another, and near 0 when almost all of them run side by side. The
+  example in section 1 has 5 "steps" from start to finish (A; then B, C;
+  then D, E, F; then G; then H) for 8 activities. The authors' formula is
+  SP = (steps - 1) / (activities - 1) = (5 - 1) / (8 - 1) = 0.57, so it is
+  slightly more serial than parallel.
+
+Why shape should matter: in a chain there is one path, so it cannot move. With
+many parallel lanes, any lane that slips can overtake the others. The real
+data agrees: the more parallel the network, the more often the path moved and
+the less the baseline list caught (README, Results).
+
+Rates are pooled inside each group the same way as for all projects: add the
+caught and to-catch counts, then divide once (tested in
+`test/projectgroups.test.ts`).
+
 ### Can the schedule warn that the path is about to move?
 
 The study above shows the baseline list works until the path moves. So the

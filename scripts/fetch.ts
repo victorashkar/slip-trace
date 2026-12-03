@@ -1,6 +1,7 @@
 // Downloads the DSLIB release from the OR&S group's GitHub repository, records
 // its checksum and the retrieval date, and unpacks the per-project Excel files
-// into data/raw/ (which is git-ignored: the raw files are not redistributed).
+// and the library's analysis sheet (sector, network topology) into data/raw/
+// (which is git-ignored: the raw files are not redistributed).
 //
 //   npm run fetch               # pinned release DSLIB_v3.4
 //   npm run fetch -- --tag X    # another release tag
@@ -38,12 +39,14 @@ async function main(): Promise<void> {
 
   const out = join(RAW, 'unpacked');
   if (existsSync(out)) rmSync(out, { recursive: true });
-  execFileSync('unzip', ['-q', '-o', zipPath, '*/Excel/*.xlsx', '-x', '__MACOSX/*', '-d', out]);
+  execFileSync('unzip', ['-q', '-o', zipPath, '*/Excel/*.xlsx', '*/DSLIB_Analysis_Sheet.xlsx', '-x', '__MACOSX/*', '-d', out]);
   const excelDir = readdirSync(out, { recursive: true, withFileTypes: true })
     .filter((d) => d.isDirectory() && d.name === 'Excel')
     .map((d) => join(d.parentPath, d.name))[0];
   if (!excelDir) throw new Error('no Excel folder in the release zip');
   const files = readdirSync(excelDir).filter((f) => f.endsWith('.xlsx'));
+  const analysisSheet = join(excelDir, '..', 'DSLIB_Analysis_Sheet.xlsx');
+  if (!existsSync(analysisSheet)) throw new Error('no DSLIB_Analysis_Sheet.xlsx next to the Excel folder');
 
   const manifest = {
     source: `https://github.com/${REPO}/releases/tag/${tag}`,
@@ -52,6 +55,7 @@ async function main(): Promise<void> {
     bytes: buf.length,
     retrieved: new Date().toISOString().slice(0, 10),
     excelDir,
+    analysisSheet,
     files: files.length,
   };
   writeFileSync(join(RAW, 'MANIFEST.json'), JSON.stringify(manifest, null, 2) + '\n');

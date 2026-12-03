@@ -114,6 +114,7 @@ flowchart LR
 | `src/slippage.ts` | per-period slippage report |
 | `src/agreement.ts` | compare computed dates with the stored ones |
 | `src/rulestudy.ts` | as-built path and watch-list scoring |
+| `src/analysissheet.ts`, `src/projectgroups.ts` | sector and SP from the DSLIB analysis sheet; study counts by group |
 | `src/leadindicator.ts` | early-warning signals for a path move, scored against the next status date |
 | `src/db.ts`, `sql/*.sql`, `src/kpi.ts` | SQLite tables, named KPI queries, SQL typed by a person (rolled back) |
 | `src/csv.ts` | rows to CSV for the export buttons |
@@ -200,6 +201,34 @@ Widening the low-float threshold trades catches for noise (levelled mode):
 |---|---|---|---|---|---|
 | Caught | 65.3% | 70.5% | 74.9% | 79.5% | 83.7% |
 | Listed but not driving | 27.8% | 30.3% | 34.4% | 42.6% | 49.4% |
+
+**Does it depend on the sector or the shape of the network?** The same counts
+split by sector and by the serial/parallel indicator (SP) that the DSLIB
+analysis sheet gives for each project (1 = one chain of activities, near 0 =
+mostly parallel). Sectors under 5 projects are pooled as "Other". Levelled
+mode, share of driving activities caught:
+
+| Group | Projects | Path moved in | Path changes / steps | Critical at baseline | Critical now | Float <= 5 d |
+|---|---|---|---|---|---|---|
+| Construction | 78 | 42 | 134 / 802 (16.7%) | 55.9% | 65.4% | 71.7% |
+| IT | 19 | 8 | 23 / 111 (20.7%) | 16.5% | 48.4% | 71.1% |
+| Engineering | 8 | 8 | 38 / 132 (28.8%) | 87.6% | 75.3% | 81.5% |
+| Other (education, events, mobility) | 7 | 4 | 17 / 217 (7.8%) | 77.0% | 77.8% | 94.1% |
+| SP below 0.25 (mostly parallel) | 32 | 18 | 61 / 263 (23.2%) | 48.5% | 45.4% | 54.4% |
+| SP 0.25 to 0.5 | 31 | 22 | 79 / 472 (16.7%) | 40.3% | 50.8% | 61.1% |
+| SP 0.5 to 0.75 | 42 | 16 | 51 / 413 (12.3%) | 68.9% | 79.8% | 89.2% |
+| SP 0.75 or more (mostly serial) | 7 | 6 | 21 / 114 (18.4%) | 67.1% | 82.5% | 90.9% |
+
+Networks with more serial structure (SP 0.5 and above) had their driving work
+on the baseline list far more often (67% to 69% against 40% to 49%). In logic
+mode the pattern is sharper: the path changed in 33.5% of steps for SP below
+0.25 and 7.7% for SP 0.5 to 0.75, and the baseline list caught 55.8% against
+88.1%. The top band has only 7 projects. Among sectors, the 19 IT projects
+stand out: their levelled baseline critical path caught only 16.5% of the
+driving work, against 48.4% for the recalculated path, so for them the
+baseline list is a poor guide. Engineering (8 projects) is the reverse. These
+groups are small, and sector and network shape overlap, so the split
+describes this collection, not a rule.
 
 **Can the schedule warn that the path is about to move?** At each status
 date a signal lists unfinished non-critical work with float at or below k
@@ -308,7 +337,7 @@ margin to the next-longest path.*
 Other commands:
 
 ```bash
-npm test              # 326 tests, offline: hand-checked fixtures + committed real extract
+npm test              # 333 tests, offline: hand-checked fixtures + committed real extract
 npm run build         # static site in dist/
 npm run test:ui       # after build: drives the built page in headless Chrome (set CHROME_PATH if needed)
 npm run bench         # timing on the committed extract

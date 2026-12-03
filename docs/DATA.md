@@ -22,6 +22,14 @@ tracked projects, one sheet per status period ("TP1", "TP2", ...) with actual
 start, actual and remaining duration, percent complete, planned value, earned
 value and actual cost for every activity.
 
+The release also contains `DSLIB_Analysis_Sheet.xlsx`, one row per project
+with descriptive indicators. The study reads two columns from its "DSLIB"
+sheet (`src/analysissheet.ts`): **Sector** (for example "Construction
+(commercial building)"; grouped by the part before the bracket) and **SP**,
+the serial/parallel indicator of the network (1 = a single chain, near 0 =
+almost everything in parallel), as computed by the authors. Only the sector
+and SP of the studied projects appear in the committed results.
+
 ## Licence and terms
 
 The repository and release carry **no licence file**. The README asks that the
@@ -59,3 +67,6 @@ See `src/ingest.ts`. Points worth knowing:
   starts with theirs; they are not scheduled.
 - A predecessor written as a bare number (`12`) is read as finish-to-start.
 - Rows that cannot be read are skipped and listed with a reason, never guessed.
+- In the analysis sheet, an SP that is not a number between 0 and 1 is read as
+  unknown; rows whose first cell is not a project code (C2011-01 style) are
+  skipped.

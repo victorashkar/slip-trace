@@ -44,6 +44,8 @@ const pick = (m: typeof study.levelled, withProjects: boolean) => ({
   byPathMovement: m.byPathMovement,
   asBuiltGapSensitivity: m.asBuiltGapSensitivity,
   earlyWarning: m.earlyWarning,
+  bySector: m.bySector,
+  byNetworkShape: m.byNetworkShape,
   perProject: withProjects ? m.perProject.map(({ slipByPeriod, asBuiltLength, ...p }: Record<string, unknown>) => p) : undefined,
 });
 writeFileSync(
