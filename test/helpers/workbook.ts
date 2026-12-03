@@ -12,6 +12,7 @@ export interface FakeActivity {
   end?: number | null;
   dur?: string | null;
   cost?: number;
+  fixedCost?: number;
 }
 
 export interface FakeStatus {
@@ -45,7 +46,7 @@ export function fakeWorkbook(opts: {
     ['General', null, null, 'Relations', null, 'Baseline', null, null],
     ['ID', 'Name', 'WBS', 'Predecessors', 'Successors', 'Baseline Start', 'Baseline End', 'Duration', 'Resource Demand', 'Resource Cost', 'Fixed Cost', 'Cost/Hour', 'Variable Cost', 'Total Cost'],
     [0, opts.project.name, '1', null, null, opts.project.start, opts.project.end, '10d', null, null, null, null, null, 0],
-    ...opts.activities.map((a) => [a.id, a.name, a.wbs, a.preds ?? null, null, a.start ?? null, a.end ?? null, a.dur ?? null, null, null, null, null, null, a.cost ?? 0]),
+    ...opts.activities.map((a) => [a.id, a.name, a.wbs, a.preds ?? null, null, a.start ?? null, a.end ?? null, a.dur ?? null, null, null, a.fixedCost ?? null, null, null, a.cost ?? 0]),
   ];
   XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(bs), 'Baseline Schedule');
 

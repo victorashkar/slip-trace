@@ -192,6 +192,10 @@
   },
   "earlyStartMatchesLogicMode": 3124
  },
+ "pvAgreement": {
+  "periods": 1514,
+  "within1PctOfBudget": 1390
+ },
  "scheduleQuality": {
   "projects": 189,
   "passed": {
@@ -814,6 +818,72 @@
     }
    ]
   },
+  "durationForecast": [
+   {
+    "stage": "early (under a third earned)",
+    "dates": 419,
+    "meanError": {
+     "cpm": 0.142,
+     "spi": 0.993,
+     "esPlanPace": 0.149,
+     "esCurrentPace": 2.043
+    },
+    "medianError": {
+     "cpm": 0.124,
+     "spi": 0.265,
+     "esPlanPace": 0.125,
+     "esCurrentPace": 0.17
+    }
+   },
+   {
+    "stage": "middle (a third to two thirds)",
+    "dates": 352,
+    "meanError": {
+     "cpm": 0.086,
+     "spi": 0.181,
+     "esPlanPace": 0.083,
+     "esCurrentPace": 0.182
+    },
+    "medianError": {
+     "cpm": 0.053,
+     "spi": 0.121,
+     "esPlanPace": 0.061,
+     "esCurrentPace": 0.09
+    }
+   },
+   {
+    "stage": "late (two thirds or more)",
+    "dates": 459,
+    "meanError": {
+     "cpm": 0.07,
+     "spi": 0.128,
+     "esPlanPace": 0.071,
+     "esCurrentPace": 0.086
+    },
+    "medianError": {
+     "cpm": 0.028,
+     "spi": 0.073,
+     "esPlanPace": 0.042,
+     "esCurrentPace": 0.047
+    }
+   },
+   {
+    "stage": "all",
+    "dates": 1230,
+    "meanError": {
+     "cpm": 0.099,
+     "spi": 0.438,
+     "esPlanPace": 0.101,
+     "esCurrentPace": 0.78
+    },
+    "medianError": {
+     "cpm": 0.058,
+     "spi": 0.141,
+     "esPlanPace": 0.069,
+     "esCurrentPace": 0.082
+    }
+   }
+  ],
   "bySector": [
    {
     "group": "Construction",
@@ -6803,6 +6873,72 @@
     }
    ]
   },
+  "durationForecast": [
+   {
+    "stage": "early (under a third earned)",
+    "dates": 419,
+    "meanError": {
+     "cpm": 0.209,
+     "spi": 0.993,
+     "esPlanPace": 0.149,
+     "esCurrentPace": 2.043
+    },
+    "medianError": {
+     "cpm": 0.199,
+     "spi": 0.265,
+     "esPlanPace": 0.125,
+     "esCurrentPace": 0.17
+    }
+   },
+   {
+    "stage": "middle (a third to two thirds)",
+    "dates": 352,
+    "meanError": {
+     "cpm": 0.124,
+     "spi": 0.181,
+     "esPlanPace": 0.083,
+     "esCurrentPace": 0.182
+    },
+    "medianError": {
+     "cpm": 0.086,
+     "spi": 0.121,
+     "esPlanPace": 0.061,
+     "esCurrentPace": 0.09
+    }
+   },
+   {
+    "stage": "late (two thirds or more)",
+    "dates": 459,
+    "meanError": {
+     "cpm": 0.076,
+     "spi": 0.128,
+     "esPlanPace": 0.071,
+     "esCurrentPace": 0.086
+    },
+    "medianError": {
+     "cpm": 0.032,
+     "spi": 0.073,
+     "esPlanPace": 0.042,
+     "esCurrentPace": 0.047
+    }
+   },
+   {
+    "stage": "all",
+    "dates": 1230,
+    "meanError": {
+     "cpm": 0.135,
+     "spi": 0.438,
+     "esPlanPace": 0.101,
+     "esCurrentPace": 0.78
+    },
+    "medianError": {
+     "cpm": 0.084,
+     "spi": 0.141,
+     "esPlanPace": 0.069,
+     "esCurrentPace": 0.082
+    }
+   }
+  ],
   "bySector": [
    {
     "group": "Construction",

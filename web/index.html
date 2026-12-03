@@ -62,6 +62,11 @@
         <p class="hint">Checks in the style of the DCMA 14-point assessment, used to decide whether a schedule can be trusted before reporting from it. The first six test the baseline network; the last three test progress at this status date. A network with many open ends (no predecessor or no successor) cannot show how a delay spreads, so its critical path says less. <button id="quality-csv" class="secondary">CSV</button></p>
         <div id="quality" class="table-scroll"></div>
       </section>
+      <section class="forecast">
+        <h2 id="forecast-title">Forecast finish, four ways</h2>
+        <p class="hint">The critical path replay uses the reported remaining durations; the other three use only planned and earned value. Earned schedule (ES) is the day by which the plan expected to have earned what has been earned now; SPI(t) = ES / actual time. Working days, levelled mode. <button id="forecast-csv" class="secondary">CSV</button></p>
+        <div id="forecast" class="table-scroll"></div>
+      </section>
       <section class="plan-check">
         <h2 id="plan-check-title">Plan check: stored baseline against the network logic</h2>
         <p class="hint">Is each stored baseline start what its links and durations give? Later means the plan holds the activity back (resource levelling or a date set by hand), so its float is smaller than CPM says. Earlier means the stored plan breaks a link, which is worth correcting before reporting against it. <button id="plan-check-csv" class="secondary">CSV</button></p>

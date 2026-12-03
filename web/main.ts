@@ -12,6 +12,7 @@ import { esc, table } from './html.js';
 import { reportHtml } from './report.js';
 import { resolveSelection } from './selection.js';
 import { networkSvg, networkView } from './network.js';
+import { forecastHtml, forecastPanel } from './forecast.js';
 import { qualityHtml, qualityRows } from './quality.js';
 import { baselineChecks, statusChecks } from '../src/schedulequality.js';
 import { mismatchRows, planCheckHtml } from './plancheck.js';
@@ -96,7 +97,7 @@ async function main() {
     $('sql-result').innerHTML = res.ok ? table(res.rows) : '';
   }
 
-  const exports: { slip: Row[]; why: Row[]; whatIf: Row[]; whatIfWhy: Row[]; planCheck: Row[]; quality: Row[] } = { slip: [], why: [], whatIf: [], whatIfWhy: [], planCheck: [], quality: [] };
+  const exports: { slip: Row[]; why: Row[]; whatIf: Row[]; whatIfWhy: Row[]; planCheck: Row[]; quality: Row[]; forecast: Row[] } = { slip: [], why: [], whatIf: [], whatIfWhy: [], planCheck: [], quality: [], forecast: [] };
 
   function whatIfMessage(text: string, error = false) {
     const msg = $('whatif-msg');
@@ -156,6 +157,11 @@ async function main() {
     exports.quality = qualityRows([...baselineChecks(levelled), ...statusChecks(levelled, state)]);
     $('quality-title').textContent = `Schedule quality for ${p.code} at status date ${isoDate(period.statusDate)}`;
     $('quality').innerHTML = qualityHtml(exports.quality);
+    const periods = levelled.project.periods;
+    const forecast = forecastPanel(levelled, state, replay(levelled, periods[periods.length - 1]));
+    exports.forecast = forecast.rows;
+    $('forecast-title').textContent = `Forecast finish for ${p.code} at status date ${isoDate(period.statusDate)}, four ways`;
+    $('forecast').innerHTML = forecastHtml(forecast);
 
     const idx = p.periods.indexOf(period);
     $('report').innerHTML = reportHtml({
@@ -221,6 +227,7 @@ async function main() {
   $('whatif-csv').onclick = () => download(`${stem()}_whatif.csv`, exports.whatIf);
   $('whatif-why-csv').onclick = () => download(`${stem()}_whatif_driving_path.csv`, exports.whatIfWhy);
   $('quality-csv').onclick = () => download(`${stem()}_schedule_quality.csv`, exports.quality);
+  $('forecast-csv').onclick = () => download(`${stem()}_forecast.csv`, exports.forecast);
   $('plan-check-csv').onclick = () => download(`${current().p.code}_plan_check.csv`, exports.planCheck);
   $('sql-csv').onclick = () => download(`${stem()}_${active.file.replace('.sql', '')}.csv`, sqlRows);
   for (const [link, file, title] of [

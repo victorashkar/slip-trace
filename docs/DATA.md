@@ -71,6 +71,11 @@ See `src/ingest.ts`. Points worth knowing:
   starts with theirs; they are not scheduled.
 - A predecessor written as a bare number (`12`) is read as finish-to-start.
 - Rows that cannot be read are skipped and listed with a reason, never guessed.
+- An activity's total cost is the "Total Cost" column; the "Fixed Cost" column
+  is the part charged when it starts. With that split, planned value rebuilt
+  from the stored baseline dates matches the PV stored in the files to within
+  1% of the budget in 1,390 of 1,514 status periods (`npm run study`); without
+  it, in only about 70%.
 - In the analysis sheet, an SP that is not a number between 0 and 1 is read as
   unknown; rows whose first cell is not a project code (C2011-01 style) are
   skipped.

@@ -14,6 +14,7 @@ import { topology } from '../src/topology.js';
 import { baselineChecks } from '../src/schedulequality.js';
 import { SP_BANDS, median, medianCatchRates, sectorGroup, spBand, summarizeGroups } from '../src/projectgroups.js';
 import { compareByLength, comparePaired } from '../src/pairedrules.js';
+import { METHODS, METHOD_LABELS, accuracyByStage, plannedSpans, plannedValue, scoreProject } from '../src/durationforecast.js';
 import { SLIP_SIGNALS, SLIP_SIGNAL_LABELS, baseRate, poolSlipWarnings, precision, recall, scoreSlipWarnings, statusPoints } from '../src/slipwarning.js';
 import { SIGNALS, SIGNAL_LABELS, hitRate, namedRate, poolWarnings, scoreWarnings } from '../src/leadindicator.js';
 import { RULES, RULE_LABELS, catchRate, falseAlarmRate, poolRules, studyProject, type RuleCounts, type RuleName } from '../src/rulestudy.js';
@@ -185,6 +186,9 @@ function runMode(mode: Mode) {
       return { signal, ...c, baseRate: round(baseRate(c) ?? NaN), precision: round(precision(c) ?? NaN), recall: round(recall(c) ?? NaN) };
     }),
   };
+  // forecast of the as-built duration at each status date: CPM replay against earned value and earned schedule
+  const roundMethods = (m: Record<string, number | null>) => Object.fromEntries(Object.entries(m).map(([k, v]) => [k, v === null ? null : round(v)]));
+  const durationForecast = accuracyByStage(studied.flatMap((a) => scoreProject(a.model, a.states))).map((g) => ({ ...g, meanError: roundMethods(g.meanError), medianError: roundMethods(g.medianError) }));
   const finals = perProject.map((p) => p.finalSlipDays).sort((a, b) => a - b);
   return {
     analyses,
@@ -207,6 +211,7 @@ function runMode(mode: Mode) {
       asBuiltGapSensitivity: asBuiltGap,
       earlyWarning,
       slipWarning,
+      durationForecast,
       bySector,
       byNetworkShape,
       constructionByShape,
@@ -228,6 +233,19 @@ for (const a of levelled.analyses) {
 }
 for (const a of logic.analyses) agreement.earlyStartMatchesLogicMode += a.agreement.earlyStartMatches;
 
+// planned value rebuilt from the baseline dates and costs against the value stored in each status period
+const pvAgreement = { periods: 0, within1PctOfBudget: 0 };
+for (const a of levelled.analyses) {
+  const spans = plannedSpans(a.model);
+  const bac = spans.reduce((n, s) => n + s.cost, 0);
+  for (const st of a.states) {
+    let stored = 0;
+    for (const r of st.status.values()) stored += r.pv;
+    pvAgreement.periods++;
+    if (Math.abs(stored - plannedValue(spans, st.statusH - a.model.startH)) <= 0.01 * bac) pvAgreement.within1PctOfBudget++;
+  }
+}
+
 // DCMA-style checks of every scheduled baseline network (mode-independent but for float)
 const quality = levelled.analyses.map((a) => baselineChecks(a.model));
 const scheduleQuality = {
@@ -245,6 +263,7 @@ const result = {
   thresholdDays: THRESHOLD_DAYS,
   inventory: { files: files.length, read: projects.length, readFailures, activitiesRead, rejectedRows },
   agreement,
+  pvAgreement,
   scheduleQuality,
   spCheck: { projects: projects.length, agree: projects.length - spDifferences.length, differences: spDifferences },
   levelled: levelled.out,
@@ -297,6 +316,7 @@ console.log(`- all six passed: ${scheduleQuality.allSixPassed}`);
 console.log(`\n## Agreement with the stored baseline (${agreement.activities} activities)\n`);
 console.log(`- finish reproduced from stored start + duration on the project calendar: ${agreement.durationMatches} (${pct(agreement.durationMatches / agreement.activities)})`);
 for (const [k, v] of Object.entries(agreement.logic)) console.log(`- stored start ${k}: ${v} (${pct(v / agreement.activities)})`);
+console.log(`- planned value rebuilt from baseline dates and costs within 1% of the budget of the stored value: ${pvAgreement.within1PctOfBudget} of ${pvAgreement.periods} status periods`);
 console.log(`- full CPM early start equal to stored start (logic mode): ${agreement.earlyStartMatchesLogicMode} (${pct(agreement.earlyStartMatchesLogicMode / agreement.activities)})`);
 
 for (const [mode, R] of [['levelled', levelled.out], ['logic', logic.out]] as const) {
@@ -341,6 +361,10 @@ for (const [mode, R] of [['levelled', levelled.out], ['logic', logic.out]] as co
   console.log('| Signal | Dates with a warning | Followed by further slip | Further slips warned of |');
   console.log('|---|---|---|---|');
   for (const w of S.signals) console.log(`| ${SLIP_SIGNAL_LABELS[w.signal]} | ${w.warned} (${pct(w.warned / w.pairs)}) | ${w.hits} (${pct(w.precision)}) | ${w.hits} / ${w.grew} (${pct(w.recall)}) |`);
+  console.log(`\nForecast of the as-built duration, error as a share of it (projects ${R.studied}; dates where all methods forecast): mean / median`);
+  console.log(`| Stage | Status dates | ${METHODS.map((m) => METHOD_LABELS[m]).join(' | ')} |`);
+  console.log(`|---|---|${METHODS.map(() => '---').join('|')}|`);
+  for (const g of R.durationForecast) console.log(`| ${g.stage} | ${g.dates} | ${METHODS.map((m) => `${pct(g.meanError[m])} / ${pct(g.medianError[m])}`).join(' | ')} |`);
   console.log('\nLow-float threshold | caught | false alarms');
   for (const s of R.lowFloatThresholdSensitivity) console.log(`${s.days} d | ${pct(s.catchRate)} | ${pct(s.falseAlarmRate)}`);
 }

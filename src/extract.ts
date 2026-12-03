@@ -18,7 +18,7 @@ export function compactProject(p: Project): Project {
     ...p,
     start: r6(p.start),
     baselineFinish: r6(p.baselineFinish),
-    activities: p.activities.map((a) => ({ ...a, baselineStart: r6(a.baselineStart), baselineFinish: r6(a.baselineFinish), cost: Math.round(a.cost * 100) / 100 })),
+    activities: p.activities.map((a) => ({ ...a, baselineStart: r6(a.baselineStart), baselineFinish: r6(a.baselineFinish), cost: Math.round(a.cost * 100) / 100, fixedCost: Math.round(a.fixedCost * 100) / 100 })),
     periods: p.periods.map((t) => ({
       ...t,
       statusDate: r6(t.statusDate),

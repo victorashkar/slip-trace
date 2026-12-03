@@ -76,6 +76,11 @@ The data is public research data; nothing here is any employer's work or data.
   against the part of that path still unfinished. The study is repeated with
   the trace stopping at long waiting gaps, and split by whether the path ever
   moved, to see when the simple rule is enough.
+- **Forecasts.** At each status date the finish is forecast four ways: the
+  critical path replay, planned duration / SPI, and earned schedule (Lipke)
+  with the rest of the work at plan pace or at the pace so far. The page shows
+  all four with their arithmetic; the study scores them against the as-built
+  duration.
 
 The calculations are worked by hand on a small example in
 [docs/HOW_IT_WORKS.md](docs/HOW_IT_WORKS.md).
@@ -93,6 +98,8 @@ flowchart LR
   P --> S[slippage.ts<br/>variance, path changes, drivers]
   P --> A[agreement.ts<br/>check against stored dates]
   P --> W[rulestudy.ts + leadindicator.ts<br/>as-built path, watch-list scores,<br/>early warning]
+  P --> F[durationforecast.ts<br/>CPM, SPI and earned schedule forecasts]
+  F --> J
   S --> D[(SQLite via sql.js<br/>db.ts + sql/*.sql)]
   W --> J[data/derived/study.json]
   I --> E[data/extract/projects.json<br/>6 real projects, committed]
@@ -118,6 +125,7 @@ flowchart LR
 | `src/schedulequality.ts` | DCMA-style checks: logic, leads, lags, link types, high float and duration; missed tasks, BEI, CPLI |
 | `src/analysissheet.ts`, `src/projectgroups.ts` | sector and SP from the DSLIB analysis sheet, the check of computed SP against it; study counts by group |
 | `src/pairedrules.ts` | two watch lists compared project by project: better, same, worse, median difference |
+| `src/durationforecast.ts` | planned-value curve, earned schedule, four finish forecasts and their accuracy by stage |
 | `src/slipwarning.ts` | BEI, CPLI and slip growth at a status date scored as warnings of further slip |
 | `src/leadindicator.ts` | early-warning signals for a path move, scored against the next status date |
 | `src/db.ts`, `sql/*.sql`, `src/kpi.ts` | SQLite tables, named KPI queries, SQL typed by a person (rolled back) |
@@ -357,6 +365,29 @@ to continue; a low BEI says work is behind, not that the next report will be
 worse. In logic mode the slip grew in 47.7% of steps; the three signals were
 right 51.7%, 50.9% and 67.6% of the time.
 
+**Which forecast of the finish is closest?** At each status date four
+forecasts of the total duration are set against the as-built duration: the
+critical path replay, planned duration / SPI, and earned schedule with the
+rest at plan pace or at the current pace (section 15 of
+[docs/HOW_IT_WORKS.md](docs/HOW_IT_WORKS.md) works one by hand). 112 projects,
+1,230 status dates where all four give a forecast; median error as a share of
+the as-built duration, mean in brackets:
+
+| Stage (share of budget earned) | Dates | CPM replay (levelled) | PD / SPI | ES, plan pace | ES, current pace | CPM replay (logic-only) |
+|---|---|---|---|---|---|---|
+| under a third | 419 | 12.4% (14.2%) | 26.5% (99.3%) | 12.5% (14.9%) | 17.0% (204.3%) | 19.9% (20.9%) |
+| a third to two thirds | 352 | 5.3% (8.6%) | 12.1% (18.1%) | 6.1% (8.3%) | 9.0% (18.2%) | 8.6% (12.4%) |
+| two thirds or more | 459 | 2.8% (7.0%) | 7.3% (12.8%) | 4.2% (7.1%) | 4.7% (8.6%) | 3.2% (7.6%) |
+| all | 1,230 | 5.8% (9.9%) | 14.1% (43.8%) | 6.9% (10.1%) | 8.2% (78.0%) | 8.4% (13.5%) |
+
+The replay against the plan the team published is the closest at every stage,
+but only just ahead of earned schedule at plan pace, which needs no network at
+all. Replaying with logic-only dates is worse than earned schedule until late
+in the project. PD / SPI is the worst throughout, as the earned schedule
+literature predicts, and dividing by an early SPI or SPI(t) gives a few wild
+forecasts (the means). Late in a project all methods converge because most of
+the duration is already behind.
+
 Other findings:
 
 - The critical path changed from one status date to the next in 212 of 1,262
@@ -502,7 +533,12 @@ npm run screenshot    # docs/screenshot.png, network.png, whatif.png and status-
 - **Data terms.** The DSLIB release has no licence file. Raw files are not
   committed; the six-project extract is derived data kept for offline tests
   and the demo, with credit to the authors. See [docs/DATA.md](docs/DATA.md).
-- PV, EV and actual cost are used as recorded in the files; they are not
-  recomputed.
+- PV, EV and actual cost are used as recorded in the files. The earned
+  schedule forecast rebuilds the planned-value curve from the baseline dates
+  and costs; it matches the stored PV within 1% of the budget in 1,390 of
+  1,514 status periods, and the rest are used as rebuilt.
+- **Forecast accuracy is measured against the as-built duration of the same
+  collection**, at status dates the files happen to have; the four forecasts
+  do not include management reserve, risk or a confidence range.
 
 Plans for the next steps are in [docs/ROADMAP.md](docs/ROADMAP.md).

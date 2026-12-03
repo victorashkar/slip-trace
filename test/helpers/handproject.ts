@@ -64,6 +64,7 @@ export function handProject(): Project {
       baselineStart: dayStart(es),
       baselineFinish: dayEnd(es + dur - 1),
       cost: dur * 100,
+      fixedCost: 0,
     })),
     links: [L('A', 'B'), L('A', 'C'), L('B', 'D'), L('C', 'E'), L('C', 'F'), L('D', 'G'), L('E', 'G'), L('F', 'H'), L('G', 'H')],
     periods: [

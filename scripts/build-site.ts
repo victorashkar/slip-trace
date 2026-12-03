@@ -47,6 +47,7 @@ const pick = (m: typeof study.levelled, withProjects: boolean) => ({
   asBuiltGapSensitivity: m.asBuiltGapSensitivity,
   earlyWarning: m.earlyWarning,
   slipWarning: m.slipWarning,
+  durationForecast: m.durationForecast,
   bySector: m.bySector,
   byNetworkShape: m.byNetworkShape,
   constructionByShape: m.constructionByShape,

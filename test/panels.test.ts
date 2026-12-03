@@ -1,7 +1,7 @@
 // The page's what-if and slippage panels without a browser, on the SYNTHETIC
 // hand project at status period 2 (end of day 9; see test/whatif.test.ts).
 import { describe, expect, it } from 'vitest';
-import { buildModel } from '../src/replay.js';
+import { buildModel, replayAll } from '../src/replay.js';
 import { pathFlags, slippageTableHtml } from '../web/slippage.js';
 import { describeEdits, recalculate } from '../web/whatif.js';
 import { handProject } from './helpers/handproject.js';
@@ -54,5 +54,33 @@ describe('slippage table', () => {
   it('says so when there is nothing to show, and escapes names', () => {
     expect(slippageTableHtml([])).toContain('Nothing moved');
     expect(slippageTableHtml([{ id: '1', name: 'A <b>', status: 'Started', start_var: 0, finish_var: 1, moved: 1, float_now: 0, float_used: 2, critical: 1, bl_critical: 1, path_change: null }])).toContain('A &lt;b&gt;');
+  });
+});
+
+describe('forecast panel', () => {
+  // status 3, end of day 12; the numbers are worked in test/durationforecast.test.ts.
+  // Day 0 is Mon 8 Aug 2011: day 16 (baseline finish) is Tue 30 Aug, day 18 Thu 1 Sep,
+  // day 20 Mon 5 Sep, day 23 Thu 8 Sep.
+  it('gives the four forecasts in working days with their arithmetic, then the as-built finish', async () => {
+    const { forecastPanel } = await import('../web/forecast.js');
+    const m = models.levelled;
+    const [, , third, last] = replayAll(m);
+    const panel = forecastPanel(m, third, last);
+    expect(panel.rows.map((r) => [r.finish, r.duration_days, r.vs_baseline_days])).toEqual([
+      ['2011-09-01', 19, 2],
+      ['2011-09-05', 21, 4],
+      ['2011-09-05', 20.5, 3.5],
+      ['2011-09-08', 24, 7],
+      ['2011-09-01', 19, 2],
+    ]);
+    expect(panel.rows.slice(1, 4).map((r) => r.how)).toEqual(['PD 17 / SPI 0.81', 'AT 12 + (PD 17 - ES 8.5)', 'PD 17 / SPI(t) 0.71']);
+    expect(panel.inputs).toContain('planned value 2,100, earned value 1,700, earned schedule ES 8.5 working days');
+  });
+
+  it('leaves out the as-built row while the project is still running', async () => {
+    const { forecastPanel } = await import('../web/forecast.js');
+    const m = models.levelled;
+    const [, , third] = replayAll(m);
+    expect(forecastPanel(m, third, third).rows).toHaveLength(4);
   });
 });

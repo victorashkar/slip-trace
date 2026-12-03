@@ -29,7 +29,9 @@ mattered.
 
 - Paired comparison of the recalculated path against the baseline list, project by project. The "median project does 5 points worse" reading compared two medians of different projects; paired, 65 of 111 projects tie, 27 gain, 19 lose, and three long projects give 841 of the 954 extra catches. Only projects with more than 20 status periods gain clearly more often than they lose; logic quality, size and path movement did not separate winners from losers.
 - BEI, CPLI and slip growth scored as warnings of further slip by the next status date. BEI and CPLI are below 0.95 at most dates and are right 31% and 36% of the time against a 25% base rate; "the slip grew last period" is right 53% of the time. CPLI is the current slip over the remaining time, so it cannot lead the slip.
+- Earned schedule: four forecasts of the finish (CPM replay, PD / SPI, earned schedule at plan pace and at current pace) at every status date in the page, with their arithmetic, and scored against the as-built duration by stage. The replay against the published plan is closest (median error 5.8%), earned schedule at plan pace close behind (6.9%), PD / SPI far behind (14.1%). Needed the fixed-cost column: DSLIB charges fixed cost at the activity's start.
 
 ## Next sessions
 
-1. **GitHub Pages deployment** from CI (`dist/` is already a static site with relative paths), once the data terms are confirmed for hosting the extract.
+1. **Per-project forecast choice.** Earned schedule at plan pace beat the logic-only replay; find whether the plan check (share of stored starts held back by levelling) says in advance which forecast to trust on a project.
+2. **GitHub Pages deployment** from CI (`dist/` is already a static site with relative paths), once the data terms are confirmed for hosting the extract.

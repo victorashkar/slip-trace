@@ -3,6 +3,7 @@
 import type { Row } from '../src/db.js';
 import { SIGNAL_LABELS, type Signal } from '../src/leadindicator.js';
 import type { PairedComparison } from '../src/pairedrules.js';
+import { METHODS, METHOD_LABELS, type StageAccuracy } from '../src/durationforecast.js';
 import { SLIP_SIGNAL_LABELS, type SlipSignal, type SlipWarningCounts } from '../src/slipwarning.js';
 import { RULES, RULE_LABELS, catchRate, type RuleCounts, type RuleName } from '../src/rulestudy.js';
 import { esc, pct, table } from './html.js';
@@ -36,6 +37,7 @@ export interface ModeSummary {
   recalculatedVsBaseline: { all: PairedComparison; byLength: ({ band: string } & PairedComparison)[] };
   asBuiltGapSensitivity: { maxGapDays: number | null; meanPathLength: number; pooled: Record<RuleName, Rated> }[];
   earlyWarning: { projects: number; signals: WarningSummary[] };
+  durationForecast: StageAccuracy[];
   slipWarning: { projects: number; signals: ({ signal: SlipSignal; baseRate: number; precision: number; recall: number } & SlipWarningCounts)[] };
   bySector: GroupRow[];
   byNetworkShape: GroupRow[];
@@ -102,6 +104,7 @@ export function studyHtml(site: StudySite): string {
   ${groupTable('Logic check', L.byLogicCheck)}
   ${earlyWarningHtml(L.earlyWarning)}
   ${slipWarningHtml(L.slipWarning)}
+  ${forecastAccuracyHtml(L.durationForecast, G.durationForecast)}
   <p class="hint">Computed by <code>npm run study</code> on DSLIB release data retrieved ${esc(site.retrieved)}; ${site.inventory.read} of ${site.inventory.files} workbooks readable. "Levelled" keeps unstarted work no earlier than its stored baseline start; "logic-only" uses classic CPM early dates.</p>`;
 }
 
@@ -148,6 +151,15 @@ function slipWarningHtml(w: ModeSummary['slipWarning']): string {
   return `<h3>Do BEI and CPLI warn that the finish will slip further?</h3>
   <p class="hint">At each status date a signal warns or not; it is scored against the next status date: did the forecast finish slip by at least one more working day? ${w.projects} projects; the slip grew in ${grew} of ${pairs} steps (${pct(baseRate)}), which is what a warning at every date would score. CPLI below 0.95 means the slip so far is more than about 5% of the remaining time, so it repeats a slip already shown. Levelled mode.</p>
   <table><thead><tr><th>Signal</th><th class="num">Status dates with a warning</th><th class="num">Followed by further slip</th><th class="num">Further slips warned of</th></tr></thead><tbody>${rows}</tbody></table>`;
+}
+
+function forecastAccuracyHtml(levelled: StageAccuracy[], logic: StageAccuracy[]): string {
+  const rows = levelled
+    .map((g, i) => `<tr><td>${esc(g.stage)}</td><td class="num">${g.dates}</td>${METHODS.map((m) => `<td class="num">${pct(g.medianError[m])} (${pct(g.meanError[m])})</td>`).join('')}<td class="num">${pct(logic[i].medianError.cpm)}</td></tr>`)
+    .join('');
+  return `<h3>Which forecast of the finish is closest?</h3>
+  <p class="hint">At each status date of the studied projects, four forecasts of the total duration are set against the as-built duration. The error is a share of the as-built duration: median, and mean in brackets (a few early forecasts that divide by a tiny index pull the mean up). Stages by the share of the budget earned. Only dates where all four methods give a forecast are counted.</p>
+  <table><thead><tr><th>Stage</th><th class="num">Status dates</th>${METHODS.map((m) => `<th class="num">${esc(METHOD_LABELS[m])}</th>`).join('')}<th class="num">CPM replay, logic-only mode</th></tr></thead><tbody>${rows}</tbody></table>`;
 }
 
 export function projectTableHtml(rows: Row[]): string {

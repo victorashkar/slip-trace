@@ -9,7 +9,7 @@ const base = {
   project: { name: 'Synthetic', start: at(MON, 8), end: at(MON + 4, 17) },
   activities: [
     { id: 10, name: 'Phase A', wbs: '1.1' }, // summary row: has children 1.1.1, 1.1.2
-    { id: 1, name: 'Dig', wbs: '1.1.1', start: at(MON, 8), end: at(MON + 1, 17), dur: '2d', cost: 100 },
+    { id: 1, name: 'Dig', wbs: '1.1.1', start: at(MON, 8), end: at(MON + 1, 17), dur: '2d', cost: 100, fixedCost: 30 },
     { id: 2, name: 'Pour', wbs: '1.1.2', preds: '1FS', start: at(MON + 2, 8), end: at(MON + 2, 12), dur: '4h', cost: 50 },
     { id: 3, name: 'Cure', wbs: '1.2', preds: '2SS+1d;1FF-2h', start: at(MON + 3, 8), end: at(MON + 4, 17), dur: '2d' },
     { id: 4, name: 'Bad', wbs: '1.3', start: at(MON, 8), end: at(MON, 8), dur: 'soon' },
@@ -46,6 +46,13 @@ describe('readProject on a synthetic DSLIB-shaped workbook', () => {
     expect(p.activities.map((a) => a.id)).toEqual(['1', '2', '3', '5']);
     expect(p.activities.find((a) => a.id === '1')!.durationH).toBe(16);
     expect(p.activities.find((a) => a.id === '2')!.durationH).toBe(4);
+  });
+
+  it('reads the total cost and the fixed part charged at the start (0 when the cell is empty)', () => {
+    expect(p.activities.slice(0, 2).map((a) => [a.cost, a.fixedCost])).toEqual([
+      [100, 30],
+      [50, 0],
+    ]);
   });
 
   it('reads every link with its type and lag', () => {

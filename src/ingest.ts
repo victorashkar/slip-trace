@@ -115,6 +115,7 @@ export function readProject(code: string, name: string, data: ArrayBuffer | Uint
       baselineStart: bStart,
       baselineFinish: bFinish,
       cost: num(r[13]) ?? 0,
+      fixedCost: num(r[10]) ?? 0,
     });
     for (const tok of str(r[3]).split(';').map((t) => t.trim()).filter(Boolean)) {
       try {

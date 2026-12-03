@@ -15,6 +15,7 @@ import { checkAgreement } from '../src/agreement.js';
 import { buildModel, replay } from '../src/replay.js';
 import { baselineChecks, statusChecks } from '../src/schedulequality.js';
 import { serialOfIsoDate, whatIf } from '../src/whatif.js';
+import { forecastPanel } from '../web/forecast.js';
 
 const PORT = 4179;
 let server: PreviewServer;
@@ -263,6 +264,18 @@ describe('the built page in a browser', () => {
     const bei = await rows.first().locator('td').allInnerTexts();
     expect(bei[0]).toBe('BEI below 0.95');
     expect(bei[3]).toBe(`${w.signals[0].hits} / ${w.signals[0].grew} (${(100 * w.signals[0].recall).toFixed(1)}%)`);
+  });
+
+  it('shows the four finish forecasts as computed in Node, and exports them', async () => {
+    await open('?project=C2019-04&period=10');
+    const m = buildModel(extract.projects.find((p) => p.code === 'C2019-04')!, 'levelled');
+    const periods = m.project.periods;
+    const want = forecastPanel(m, replay(m, periods.find((t) => t.index === 10)!), replay(m, periods[periods.length - 1])).rows;
+    const cells = await page.locator('#forecast tbody tr').evaluateAll((trs) => trs.map((tr) => [...tr.querySelectorAll('td')].slice(0, 3).map((td) => td.textContent)));
+    expect(cells).toEqual(want.map((r) => [r.method, r.finish, String(r.duration_days ?? '')]));
+    const [dl] = await Promise.all([page.waitForEvent('download'), page.click('#forecast-csv')]);
+    expect(dl.suggestedFilename()).toBe('C2019-04_period10_forecast.csv');
+    expect(readFileSync(await dl.path(), 'utf8').trimEnd().split('\r\n')).toHaveLength(want.length + 1);
   });
 
   it('raised no script errors', () => {

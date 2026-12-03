@@ -536,3 +536,64 @@ negative or non-numeric value, a date that is not after the status date, a
 start date for work already started, or a finished activity gets a message
 naming the activity. These cases are in
 `test/whatif.test.ts`.
+
+## 15. Forecasting the finish four ways
+
+The critical path replay forecasts the finish from the network: each
+unfinished activity's reported remaining duration, pushed through the links.
+Earned value management forecasts it from money: how much of the budget's
+worth of work is done against how much should be done. The page shows both
+at every status date, and the study checks which comes closer to the real
+finish (`src/durationforecast.ts`).
+
+Terms, in the example (budget 100 per day of work, 2,600 in all; planned
+duration **PD = 17 days**):
+
+- **Planned value (PV)** at a date: the budget of the work the baseline
+  planned to have done by then. An activity's budget builds up evenly over its
+  planned days; in the real files a "fixed cost" part is charged on the day it
+  starts (checked against the PV stored in the files below).
+- **Earned value (EV)**: the budget of the work actually done.
+- **SPI** = EV / PV.
+- **Earned schedule (ES)**: the day on which the plan expected to have earned
+  today's EV. If 1,700 is earned and the plan reached 1,700 on day 8.5, then
+  ES = 8.5 days, whatever today's date is.
+- **SPI(t)** = ES / AT, with AT the actual time since the start.
+
+At the end of day 12 (AT = 12 days), EV = 1,700 and PV = 2,100. Find ES by
+hand: by the end of day 8 the plan had A 300 + B 400 + C 200 + D 100 + E 300 +
+F 300 = 1,600; on day 9 only D and F were planned to add value, 50 each per
+day, so the missing 100 takes half a day: **ES = 8.5 days**, SPI(t) = 8.5 / 12
+= 0.71. Then:
+
+| Method | Formula | Forecast duration | Error against the real 19 days |
+|---|---|---|---|
+| Critical path replay | finish of the recalculated schedule | 19 days | 0 |
+| Planned duration / SPI | 17 / (1,700 / 2,100) | 21 days | 2 days (10.5%) |
+| Earned schedule, rest at plan pace | AT + (PD - ES) = 12 + (17 - 8.5) | 20.5 days | 1.5 days (7.9%) |
+| Earned schedule, rest at current pace | PD / SPI(t) = 17 / 0.71 | 24 days | 5 days (26.3%) |
+
+When is each one right?
+
+- **SPI** has a known flaw: at the end every budget is earned, so EV = PV and
+  SPI returns to 1.0 even for a late project. After the last activity the
+  example has SPI 1.0, and PD / SPI says 17 days for a project that took 19.
+  Earned schedule was invented (Lipke, 2003) to fix that: it measures being
+  behind in time, not money.
+- **Earned schedule at plan pace** assumes the delay so far is kept but the
+  rest goes as planned; **at current pace** assumes the rest is as slow as
+  the work so far. Early in a project the current pace divides by a small,
+  noisy index and can be far off.
+- **The critical path replay** knows things earned value cannot: which work
+  is late (a late activity off the critical path does not delay the finish)
+  and what the team reports is still to do. It needs a network with sound
+  logic and honest remaining durations.
+
+On the 112 real projects (README, Results) the replay was the closest in
+levelled mode at every stage, with earned schedule at plan pace close behind
+and SPI far behind. In logic-only mode, which ignores the plan's own
+resource timing, earned schedule at plan pace beat the replay. So the network
+forecast is the better one only when the network matches how the work is
+really sequenced; earned schedule needs no network at all and is a good
+check against it. These numbers are in `test/durationforecast.test.ts`.
+

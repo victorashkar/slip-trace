@@ -32,6 +32,8 @@ export interface Activity {
   baselineFinish: number;
   /** Baseline total cost (budget at completion of this activity). */
   cost: number;
+  /** The part of `cost` charged when the activity starts ("Fixed Cost"); the rest accrues evenly over its duration. */
+  fixedCost: number;
 }
 
 export type Progress = 'Not Started' | 'Started' | 'Finished';
