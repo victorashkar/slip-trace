@@ -1,0 +1,212 @@
+# How it works
+
+This page explains every calculation in plain words, using a small made-up
+(synthetic) project that you can check with pencil and paper. The same project
+is used in the tests (`test/helpers/handproject.ts`), so the numbers below are
+the numbers the code is tested against.
+
+## 1. The example project
+
+Eight activities. Each one can start only when the ones listed before it have
+finished ("finish-to-start" links). Durations are in working days.
+
+| Activity | Duration | Must wait for |
+|---|---|---|
+| A | 3 | - |
+| B | 4 | A |
+| C | 2 | A |
+| D | 5 | B |
+| E | 3 | C |
+| F | 4 | C |
+| G | 2 | D and E |
+| H | 3 | F and G |
+
+```
+        +--> B(4) --> D(5) ----+
+A(3) ---+                      +--> G(2) --+
+        +--> C(2) --+--> E(3) -+           +--> H(3)
+                    +--> F(4) -------------+
+```
+
+## 2. Forward pass: the earliest dates
+
+Walk from left to right. An activity's **early start (ES)** is the latest early
+finish among the activities it waits for (0 if it waits for none). Its **early
+finish (EF)** is ES + duration.
+
+| Activity | ES | EF | How |
+|---|---|---|---|
+| A | 0 | 3 | starts the project |
+| B | 3 | 7 | after A (3) |
+| C | 3 | 5 | after A (3) |
+| D | 7 | 12 | after B (7) |
+| E | 5 | 8 | after C (5) |
+| F | 5 | 9 | after C (5) |
+| G | 12 | 14 | after D (12) and E (8): the later one, 12 |
+| H | 14 | 17 | after F (9) and G (14): the later one, 14 |
+
+The project can finish at day **17** at the earliest.
+
+## 3. Backward pass: the latest dates
+
+Walk from right to left, starting from the finish (17). An activity's **late
+finish (LF)** is the earliest late start among the activities waiting for it
+(17 if none wait for it). Its **late start (LS)** is LF - duration.
+
+| Activity | LF | LS | How |
+|---|---|---|---|
+| H | 17 | 14 | ends the project |
+| G | 14 | 12 | H must start by 14 |
+| F | 14 | 10 | H must start by 14 |
+| E | 12 | 9 | G must start by 12 |
+| D | 12 | 7 | G must start by 12 |
+| C | 9 | 7 | E by 9, F by 10: the earlier one, 9 |
+| B | 7 | 3 | D must start by 7 |
+| A | 3 | 0 | B by 3, C by 7: the earlier one, 3 |
+
+## 4. Float and the critical path
+
+- **Total float** = LS - ES (or LF - EF): how many days an activity can slip
+  before it moves the project finish.
+- **Free float**: how many days it can slip before it delays the next activity.
+
+| Activity | Total float | Free float |
+|---|---|---|
+| A | 0 | 0 |
+| B | 0 | 0 |
+| C | 4 | 0 |
+| D | 0 | 0 |
+| E | 4 | 4 |
+| F | 5 | 5 |
+| G | 0 | 0 |
+| H | 0 | 0 |
+
+C has 4 days of total float but no free float: if C slips, E and F slip with
+it, even though the finish does not move yet.
+
+The **critical path** is the chain of activities with zero total float:
+**A - B - D - G - H**. Any delay on it delays the project by the same amount.
+
+## 5. Other link types and lags
+
+Real schedules use four kinds of link. With predecessor P and successor S:
+
+| Link | Meaning | Rule for S |
+|---|---|---|
+| FS (finish-to-start) | S starts after P finishes | ES(S) >= EF(P) + lag |
+| SS (start-to-start) | S starts after P starts | ES(S) >= ES(P) + lag |
+| FF (finish-to-finish) | S finishes after P finishes | EF(S) >= EF(P) + lag |
+| SF (start-to-finish) | S finishes after P starts | EF(S) >= ES(P) + lag |
+
+A **lag** is a wait (+2d: two working days later); a negative lag (a "lead")
+lets S overlap P. Example from the tests: P takes 5 days, S takes 3 days, link
+SS+2: S may start on day 2 and finishes on day 5.
+
+## 6. Working calendars
+
+Durations count **working time**, not calendar time. The DSLIB files carry each
+project's calendar: which hours of the day are worked (usually 08:00-12:00 and
+13:00-17:00, so 8 hours), which weekdays, and holidays. The code converts every
+date into "working hours since the start" and back. Example checked in the
+tests against a real DSLIB file: an activity of 22 days 4 hours starting Friday
+5 August 2011 08:00, with Monday 15 August a holiday, ends Wednesday 7
+September 2011 at 12:00.
+
+## 7. Replaying status periods
+
+The real projects were tracked: at each **status date** someone recorded, for
+every activity, whether it was not started, started or finished, its actual
+start, and how much work was left. At each status date the code recalculates the
+schedule:
+
+- finished work keeps its actual dates;
+- started work keeps its actual start and ends after its remaining duration,
+  counted from the status date;
+- work not started cannot start before the status date, and follows the links.
+
+In the example, F is late to start:
+
+| Status date | What happened | Forecast finish | Slip | Critical (unfinished) |
+|---|---|---|---|---|
+| end of day 5 | A, C done; B half done | 17 | 0 | B, D, G, H |
+| end of day 9 | B done; D started; E overran (1 day left); F not started | 17 | 0 | D, G, H |
+| end of day 12 | D, E done; F still not started | 19 | **2** | **F**, H |
+| end of day 20 | all done | 19 | 2 | - |
+
+At day 12, F can start at 12 at the earliest and takes 4 days, so H can only
+start at 16 and ends at 19. F was **not** on the baseline critical path (it
+had 5 days of float) and now drives the finish: the critical path changed.
+
+## 8. The slippage report
+
+For each status date it shows, in working days:
+
+- **start / finish variance**: forecast (or actual) date minus baseline date;
+- **moved since last**: how far the forecast finish of the activity moved since
+  the previous status date;
+- **float now** and **float used** (baseline float minus float now);
+- **path changes**: activities that joined or left the critical path since the
+  previous status date (work that simply finished is not counted as leaving),
+  and the **drivers**: activities on the current driving path whose finish moved
+  later. In the example at day 12: F joined, G left, and F and H moved the
+  finish.
+
+## 9. The watch-list study
+
+A coordinator cannot watch everything. Three simple rules for "what to watch":
+
+1. activities critical in the **baseline**;
+2. activities critical **now** (recalculated at the status date);
+3. activities with **float at or below a threshold** now (5 working days).
+
+To score them we need to know which activities really drove the finish. Once
+the project is complete, the code traces the **as-built driving path**: start
+from the activity that finished last and step back to the predecessor that
+released it last, until the start. In the example that is **A - C - F - H**.
+
+At each status date, the rule's list is compared with the part of that path not
+yet finished:
+
+| Status date | Still-to-do driving activities | Baseline critical (caught / listed) | Critical now | Float <= 5 days |
+|---|---|---|---|---|
+| day 5 | F, H | 1 / 4 (B, D, G, H) | 1 / 4 (B, D, G, H) | 2 / 6 |
+| day 9 | F, H | 1 / 3 (D, G, H) | 1 / 3 (D, G, H) | 2 / 5 |
+| day 12 | F, H | 1 / 2 (G, H) | 2 / 2 (F, H) | 2 / 3 |
+| **Total** | 6 | **3 of 6 caught; 6 of 9 listed were not driving** | **4 of 6; 5 of 9** | **6 of 6; 8 of 14** |
+
+- **catch rate** = caught / driving activities (higher is better);
+- **false-alarm share** = listed but not driving / listed (lower is better).
+
+The wider list catches more but costs more attention. The study runs the same
+count over 112 real projects; the README reports what it found.
+
+## 10. Two ways to read the baseline
+
+The stored DSLIB baselines are not always the earliest dates the logic allows:
+about a third of activities start later, most likely because the planner
+levelled resources or set dates by hand. The code offers two modes:
+
+- **levelled** (default): unstarted work starts no earlier than its stored
+  baseline start, so slip is measured against the plan the team actually set;
+- **logic**: classic CPM early dates only; slip then includes the time the plan
+  had already allowed for resources, so it is larger.
+
+## 11. The KPIs and their SQL
+
+All KPIs are SQL queries in `sql/` over five tables (`project`, `activity`,
+`link`, `period`, `activity_period`, plus `period_change`). The same query runs
+in the build step and in the browser.
+
+| KPI | Plain words | Example (synthetic project, day 9) |
+|---|---|---|
+| Planned value (PV) | the budget of the work that should be done by now | 1,800 |
+| Earned value (EV) | the budget of the work that is actually done | 1,340 |
+| Schedule variance (SV) | EV - PV; negative = behind | -460 |
+| SPI | EV / PV; 1.0 = on plan, 0.74 = 74% of the planned work done | 0.744 |
+| Milestone hit rate | of milestones due by now, how many were met on time | - |
+| Overdue activities | unfinished past the baseline finish, or not started past the baseline start | E (1 day past finish), F (start 4 days late) |
+| Float erosion | float used since the baseline, largest first | F 4 days, E 2 days |
+| Finish slip | forecast finish minus baseline finish | 0 days (2 days at day 12) |
+
+In the real files PV, EV and actual cost are taken as recorded for each
+activity at each status date; the SQL only adds them up.
