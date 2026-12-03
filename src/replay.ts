@@ -9,8 +9,20 @@ import { WorkCalendar } from './calendar.js';
 import { drivingPath, schedule, type CpmActivity, type Fixed, type Schedule } from './cpm.js';
 import type { ActivityStatus, Project, TrackingPeriod } from './types.js';
 
+/**
+ * How unstarted work is placed.
+ * - "levelled": not before its stored baseline start. The stored baselines are
+ *   often resource-levelled or hand-set, so this keeps the plan the team
+ *   published and measures slip against it.
+ * - "logic": by network logic only (classic CPM early dates).
+ */
+export type Mode = 'levelled' | 'logic';
+
 export interface ProjectModel {
   project: Project;
+  mode: Mode;
+  /** Start-no-earlier-than offsets used in "levelled" mode. */
+  earliest?: Map<string, number>;
   cal: WorkCalendar;
   /** Working-hour offset of the project start. */
   startH: number;
@@ -20,7 +32,7 @@ export interface ProjectModel {
   hoursPerDay: number;
 }
 
-export function buildModel(project: Project): ProjectModel {
+export function buildModel(project: Project, mode: Mode = 'levelled'): ProjectModel {
   let first = project.start;
   for (const a of project.activities) first = Math.min(first, a.baselineStart);
   for (const p of project.periods) {
@@ -30,9 +42,12 @@ export function buildModel(project: Project): ProjectModel {
   const cal = new WorkCalendar(project.calendar, Math.floor(first) - 7);
   const startH = cal.toOffset(project.start);
   const acts = project.activities.map((a) => ({ id: a.id, duration: a.durationH }));
-  const baseline = schedule(acts, project.links, { start: startH });
+  const earliest = mode === 'levelled' ? new Map(project.activities.map((a) => [a.id, cal.toOffset(a.baselineStart)])) : undefined;
+  const baseline = schedule(acts, project.links, { start: startH, earliest });
   return {
     project,
+    mode,
+    earliest,
     cal,
     startH,
     acts,
@@ -75,7 +90,7 @@ export function replay(model: ProjectModel, period: TrackingPeriod): PeriodState
       unfinished.add(a.id);
     }
   }
-  const sched = schedule(acts, project.links, { start: model.startH, notBefore: statusH, fixed });
+  const sched = schedule(acts, project.links, { start: model.startH, notBefore: statusH, fixed, earliest: model.earliest });
   const critical = new Set([...unfinished].filter((id) => sched.byId.get(id)!.critical));
   const driving = drivingPath(sched, project.links).filter((id) => unfinished.has(id));
   return { period, statusH, schedule: sched, status, unfinished, critical, driving };

@@ -22,6 +22,8 @@ export interface CpmOptions {
   notBefore?: number;
   /** Activities whose start and finish are already decided. */
   fixed?: Map<string, Fixed>;
+  /** Per-activity "start no earlier than" dates (e.g. a resource-levelled baseline start). */
+  earliest?: Map<string, number>;
 }
 
 export interface ScheduledActivity {
@@ -182,7 +184,7 @@ export function schedule(acts: CpmActivity[], links: Link[], opts: CpmOptions = 
       continue;
     }
     const d = dur.get(id)!;
-    let t = Math.max(start, opts.notBefore ?? start);
+    let t = Math.max(start, opts.notBefore ?? start, opts.earliest?.get(id) ?? start);
     for (const l of preds.get(id)!) t = Math.max(t, requiredStart(l, es.get(l.pred)!, ef.get(l.pred)!, d));
     es.set(id, t);
     ef.set(id, t + d);

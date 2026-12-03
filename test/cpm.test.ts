@@ -181,3 +181,13 @@ describe('property: random acyclic networks', () => {
     });
   }
 });
+
+describe('start-no-earlier-than dates', () => {
+  it('holds an activity back and reduces its float by the same amount', () => {
+    const s = schedule(acts, links, { earliest: new Map([['F', 8]]) });
+    expect(s.byId.get('F')).toMatchObject({ es: 8, ef: 12, totalFloat: 2 });
+    expect(s.finish).toBe(17);
+    // the driving path does not pass through F, whose start is set by its date
+    expect(drivingPath(s, links)).toEqual(['A', 'B', 'D', 'G', 'H']);
+  });
+});
