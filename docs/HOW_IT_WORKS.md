@@ -151,6 +151,26 @@ For each status date it shows, in working days:
   later. In the example at day 12: F joined, G left, and F and H moved the
   finish.
 
+### Why the finish is where it is
+
+The page also answers "why this date?" by walking the **driving path** back
+from the activity that finishes last. For each step it says what fixed that
+activity's start, in this order of preference when two things give the same
+time:
+
+1. **actual dates**: work already started or finished keeps its real start;
+2. **a link**: "starts when B finishes", "starts when F starts + 3 d lag",
+   "cannot finish before F finishes" (for FF and SF links). When two links give
+   the same time, the predecessor that finishes later is named;
+3. **its planned start**, in levelled mode, kept as "not earlier than";
+4. **the status date**: not started yet, so it cannot start in the past.
+
+At day 12 in the example the answer is two rows: F "not started by the status
+date, so it can start no earlier than day 12", and H "starts when F finishes".
+That is the whole reason the finish is day 19 and not 17. At day 5 the path is
+A (finished), B (in progress, 2 days left), then D, G, H, each starting when
+the one before it finishes.
+
 ## 9. The watch-list study
 
 A coordinator cannot watch everything. Three simple rules for "what to watch":
@@ -194,7 +214,8 @@ levelled resources or set dates by hand. The code offers two modes:
 ## 11. The KPIs and their SQL
 
 All KPIs are SQL queries in `sql/` over five tables (`project`, `activity`,
-`link`, `period`, `activity_period`, plus `period_change`). The same query runs
+`link`, `period`, `activity_period`), plus `period_change` (path changes) and
+`driving_step` (the "why" rows above). The same query runs
 in the build step and in the browser.
 
 | KPI | Plain words | Example (synthetic project, day 9) |

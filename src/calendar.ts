@@ -5,6 +5,11 @@ export function weekdayMon0(serial: number): number {
   return (Math.floor(serial) + 5) % 7;
 }
 
+/** Calendar date (YYYY-MM-DD) of an Excel serial. */
+export function isoDate(serial: number): string {
+  return new Date(Date.UTC(1899, 11, 30) + Math.round(serial * 86400000)).toISOString().slice(0, 10);
+}
+
 const EPS = 1e-6;
 
 /**

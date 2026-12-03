@@ -3,7 +3,8 @@ import wasmUrl from 'sql.js/dist/sql-wasm.wasm?url';
 import { query, type Row } from '../src/db.js';
 import { KPIS } from '../src/kpi.js';
 import { RULES, RULE_LABELS } from '../src/rulestudy.js';
-import { drawGantt, fmtDate, legend } from './gantt.js';
+import { isoDate } from '../src/calendar.js';
+import { drawGantt, legend } from './gantt.js';
 
 const SQL_FILES = import.meta.glob('../sql/*.sql', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
 const sqlText = (file: string) => SQL_FILES[`../sql/${file}`];
@@ -42,14 +43,14 @@ async function main() {
   projSel.innerHTML = site.projects.map((p) => `<option value="${p.code}">${esc(p.code)} ${esc(p.name)} (${p.activities} activities)</option>`).join('');
   legend($('legend'));
 
-  let activeFile = KPIS[0].file;
+  let active = { file: KPIS[0].file, title: KPIS[0].title };
   const current = () => {
     const p = site.projects.find((x) => x.code === projSel.value)!;
     return { p, period: p.periods[Number(slider.value)] };
   };
 
   function openSql(file: string, title: string) {
-    activeFile = file;
+    active = { file, title };
     $('sql-title').textContent = `${title}  (sql/${file})`;
     $<HTMLTextAreaElement>('sql').value = sqlText(file);
     runSql();
@@ -74,7 +75,7 @@ async function main() {
     const { p, period } = current();
     const args = { code: p.code, period: period.no };
     const late = period.slipDays > 0;
-    $('period-label').innerHTML = `${period.no} of ${p.periods.length}: status ${fmtDate(period.statusDate)}, forecast slip <b class="${late ? 'late' : ''}">${period.slipDays} working days</b>${period.changed ? ', critical path changed' : ''}`;
+    $('period-label').innerHTML = `${period.no} of ${p.periods.length}: status ${isoDate(period.statusDate)}, forecast slip <b class="${late ? 'late' : ''}">${period.slipDays} working days</b>${period.changed ? ', critical path changed' : ''}`;
 
     $('kpis').innerHTML = KPIS.map((k) => {
       const v = k.tile(query(db, sqlText(k.file), args));
@@ -98,8 +99,11 @@ async function main() {
           .join('')}</tbody></table>`
       : '<p class="hint">Nothing moved and nothing critical is left.</p>';
 
-    const kpi = KPIS.find((k) => k.file === activeFile);
-    openSql(activeFile, kpi?.title ?? 'Slippage table');
+    const fin = query(db, 'SELECT forecast_finish_date FROM period WHERE code = :code AND period_no = :period', args)[0];
+    $('why-title').textContent = `Why the forecast finish is ${isoDate(fin.forecast_finish_date as number)}`;
+    $('why-table').innerHTML = table(query(db, sqlText('driving_path.sql'), args));
+
+    openSql(active.file, active.title);
     const url = new URL(location.href);
     url.searchParams.set('project', p.code);
     url.searchParams.set('period', String(period.no));
@@ -118,10 +122,15 @@ async function main() {
   projSel.onchange = () => setProject(projSel.value);
   slider.oninput = render;
   $('run').onclick = runSql;
-  $('slip-sql').onclick = (e) => {
-    e.preventDefault();
-    openSql('slippage_table.sql', 'Slippage table');
-  };
+  for (const [link, file, title] of [
+    ['slip-sql', 'slippage_table.sql', 'Slippage table'],
+    ['why-sql', 'driving_path.sql', 'Driving path'],
+  ]) {
+    $(link).onclick = (e) => {
+      e.preventDefault();
+      openSql(file, title);
+    };
+  }
 
   // study summary
   const L = site.levelled;

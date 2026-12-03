@@ -26,6 +26,18 @@ export interface CpmOptions {
   earliest?: Map<string, number>;
 }
 
+/**
+ * What set an activity's early start in the forward pass. When several
+ * constraints give the same time, a link wins (it names the activity to look
+ * at), then a "not earlier than" date, then the status date.
+ */
+export type StartDriver =
+  | { kind: 'actual' }
+  | { kind: 'link'; link: Link }
+  | { kind: 'earliest' }
+  | { kind: 'statusDate' }
+  | { kind: 'projectStart' };
+
 export interface ScheduledActivity {
   id: string;
   duration: number;
@@ -37,6 +49,7 @@ export interface ScheduledActivity {
   freeFloat: number;
   critical: boolean;
   fixed: boolean;
+  drivenBy: StartDriver;
 }
 
 export interface Schedule {
@@ -176,18 +189,37 @@ export function schedule(acts: CpmActivity[], links: Link[], opts: CpmOptions = 
   // forward pass
   const es = new Map<string, number>();
   const ef = new Map<string, number>();
+  const drivenBy = new Map<string, StartDriver>();
   for (const id of order) {
     const f = fixed.get(id);
     if (f) {
       es.set(id, f.es);
       ef.set(id, f.ef);
+      drivenBy.set(id, { kind: 'actual' });
       continue;
     }
     const d = dur.get(id)!;
-    let t = Math.max(start, opts.notBefore ?? start, opts.earliest?.get(id) ?? start);
-    for (const l of preds.get(id)!) t = Math.max(t, requiredStart(l, es.get(l.pred)!, ef.get(l.pred)!, d));
+    let t = start;
+    let by: StartDriver = { kind: 'projectStart' };
+    const bound = (time: number, why: StartDriver) => {
+      if (time > t - EPS) [t, by] = [Math.max(t, time), why];
+    };
+    if (opts.notBefore !== undefined) bound(opts.notBefore, { kind: 'statusDate' });
+    const nel = opts.earliest?.get(id);
+    if (nel !== undefined) bound(nel, { kind: 'earliest' });
+    // among links that tie, the predecessor that finishes latest drives
+    let drivingEf = -Infinity;
+    for (const l of preds.get(id)!) {
+      const req = requiredStart(l, es.get(l.pred)!, ef.get(l.pred)!, d);
+      const pef = ef.get(l.pred)!;
+      if (req > t + EPS || (req > t - EPS && pef > drivingEf)) {
+        bound(req, { kind: 'link', link: l });
+        drivingEf = pef;
+      }
+    }
     es.set(id, t);
     ef.set(id, t + d);
+    drivenBy.set(id, by);
   }
   let finish = start;
   for (const id of order) finish = Math.max(finish, ef.get(id)!);
@@ -225,6 +257,7 @@ export function schedule(acts: CpmActivity[], links: Link[], opts: CpmOptions = 
       freeFloat: clean(Math.max(0, freeFloat)),
       critical: totalFloat <= EPS,
       fixed: fixed.has(id),
+      drivenBy: drivenBy.get(id)!,
     });
   }
   return { finish, byId, order, critical: order.filter((id) => byId.get(id)!.critical) };
@@ -236,8 +269,11 @@ function clean(x: number): number {
 
 /**
  * The driving path: start from the activity that finishes last and walk back
- * through the predecessor whose link actually set the start (zero slack on that
- * link), preferring the one that finishes latest. Returns IDs from first to last.
+ * through the link that set each start in the forward pass. Work already
+ * started is followed back through the predecessor whose link would have put it
+ * exactly at its actual start (the latest-finishing one on a tie). The path
+ * stops at an activity held by the status date, a "not earlier than" date or
+ * the project start. Returns IDs from first to last.
  */
 export function drivingPath(s: Schedule, links: Link[], skip: (id: string) => boolean = () => false): string[] {
   const preds = new Map<string, Link[]>();
@@ -254,6 +290,13 @@ export function drivingPath(s: Schedule, links: Link[], skip: (id: string) => bo
   while (cur && !seen.has(cur.id)) {
     path.push(cur.id);
     seen.add(cur.id);
+    const by = cur.drivenBy;
+    if (by.kind === 'link') {
+      cur = s.byId.get(by.link.pred);
+      continue;
+    }
+    if (by.kind !== 'actual') break;
+    // work already started: the predecessor whose link would have put it exactly there
     let best: ScheduledActivity | undefined;
     for (const l of preds.get(cur.id) ?? []) {
       const p = s.byId.get(l.pred)!;

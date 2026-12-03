@@ -82,3 +82,16 @@ CREATE TABLE period_change (
   id TEXT NOT NULL,
   change TEXT NOT NULL CHECK (change IN ('entered', 'left', 'driver'))
 );
+
+-- The driving path at each status date, first activity first (seq 1), with the
+-- reason each step starts when it does (see src/explain.ts).
+CREATE TABLE driving_step (
+  code TEXT NOT NULL,
+  period_no INTEGER NOT NULL,
+  seq INTEGER NOT NULL,
+  id TEXT NOT NULL,
+  driver TEXT NOT NULL CHECK (driver IN ('actual', 'link', 'earliest', 'statusDate', 'projectStart')),
+  pred TEXT,                       -- the driving predecessor when driver = 'link'
+  reason TEXT NOT NULL,
+  PRIMARY KEY (code, period_no, seq)
+);

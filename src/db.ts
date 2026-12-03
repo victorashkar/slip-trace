@@ -1,6 +1,7 @@
 // Loads replayed projects into a SQLite database (sql.js, the same engine the
 // browser uses), so every KPI is a plain SQL query over these tables.
 import type { Database } from 'sql.js';
+import { explainFinish } from './explain.js';
 import type { PeriodState, ProjectModel } from './replay.js';
 import type { PeriodReport } from './slippage.js';
 
@@ -33,6 +34,10 @@ export function insertProject(db: Database, model: ProjectModel, states: PeriodS
       ...rep.left.map((id) => [p.code, st.period.index, id, 'left']),
       ...rep.drivers.map((id) => [p.code, st.period.index, id, 'driver']),
     ]);
+    run(
+      'INSERT INTO driving_step VALUES (?,?,?,?,?,?,?)',
+      explainFinish(model, st).map((d, k) => [p.code, st.period.index, k + 1, d.id, d.driver.kind, d.driver.kind === 'link' ? d.driver.link.pred : null, d.reason]),
+    );
     run(
       'INSERT INTO activity_period VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
       p.activities.map((a) => {

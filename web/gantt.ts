@@ -1,6 +1,7 @@
 // SVG Gantt chart, drawn by hand (no chart library): baseline ghost bars under
 // current bars, critical work in red, activities that became critical after the
 // baseline outlined and labelled "new", and the status date as a vertical line.
+import { isoDate } from '../src/calendar.js';
 import type { Row } from '../src/db.js';
 
 const NS = 'http://www.w3.org/2000/svg';
@@ -8,8 +9,7 @@ const ROW = 20;
 const LABEL_W = 250;
 const TOP = 26;
 
-export const toDate = (serial: number) => new Date(Date.UTC(1899, 11, 30) + Math.round(serial * 86400000));
-export const fmtDate = (serial: number) => toDate(serial).toISOString().slice(0, 10);
+const toDate = (serial: number) => new Date(Date.UTC(1899, 11, 30) + Math.round(serial * 86400000));
 
 function el<K extends keyof SVGElementTagNameMap>(name: K, attrs: Record<string, string | number>, parent?: Element): SVGElementTagNameMap[K] {
   const e = document.createElementNS(NS, name);
@@ -61,8 +61,8 @@ export function drawGantt(host: HTMLElement, rows: Row[], statusDate: number): v
 
     const tip = el('title', {}, g);
     tip.textContent =
-      `${r.id} ${name}\nstatus: ${r.status}\nbaseline: ${fmtDate(num(r, 'bl_start_date'))} to ${fmtDate(num(r, 'bl_finish_date'))}\n` +
-      `now: ${fmtDate(num(r, 'start_date'))} to ${fmtDate(num(r, 'finish_date'))}\n` +
+      `${r.id} ${name}\nstatus: ${r.status}\nbaseline: ${isoDate(num(r, 'bl_start_date'))} to ${isoDate(num(r, 'bl_finish_date'))}\n` +
+      `now: ${isoDate(num(r, 'start_date'))} to ${isoDate(num(r, 'finish_date'))}\n` +
       (done ? 'finished' : `total float: ${r.float_days} working days${crit ? ' (critical)' : ''}${fresh ? ', not critical at baseline' : ''}`);
 
     const milestone = num(r, 'duration_h') === 0;
@@ -90,7 +90,7 @@ export function drawGantt(host: HTMLElement, rows: Row[], statusDate: number): v
   const sx = x(statusDate);
   el('line', { x1: sx, x2: sx, y1: TOP - 6, y2: height, stroke: 'var(--text)', 'stroke-dasharray': '4 3' }, svg);
   const st = el('text', { x: sx + 4, y: height - 4, 'font-weight': 600 }, svg);
-  st.textContent = `status ${fmtDate(statusDate)}`;
+  st.textContent = `status ${isoDate(statusDate)}`;
   host.appendChild(svg);
 }
 
