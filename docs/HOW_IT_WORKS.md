@@ -276,3 +276,37 @@ after a semicolon, the page says so instead of showing an empty table. Every
 query runs inside a savepoint that is rolled back afterwards, so even a
 `DELETE` cannot change what the rest of the page shows. Every table has a CSV
 button; the file opens in a spreadsheet.
+
+## 14. Your own status update ("what if")
+
+A coordinator often hears a new estimate before it is in the plan: "F will
+take 6 days, not 4". The what-if panel lets you type a new **remaining
+duration** (working days) for any activity not finished at the selected status
+date and recalculates the schedule from that date with the same rules as
+section 7. It shows the forecast finish before and after, the change, which
+activities joined or left the critical path, and the new "why" rows. Nothing
+is saved: the stored data and the rest of the page stay as they were.
+
+At day 9 in the example the remaining work is D 3, E 1, F 4, G 2 and H 3 days,
+and the finish is day 17. Check two changes by hand:
+
+- **F takes 6 days.** F cannot start before the status date (day 9), so it
+  ends on day 15; H waits for F and ends on day 18. The finish moves **1 day
+  later**. F joins the critical path; D and G now have 1 day of float and
+  leave it.
+- **D needs only 1 more day.** D ends on day 10. What happens next depends on
+  the mode from section 10:
+  - *levelled*: G is held to its planned start, day 12, so the finish stays at
+    day 17. D simply gains 2 days of float. Finishing early does not help if
+    the next crew is booked for a fixed date.
+  - *logic*: G starts on day 10 (when D and E are done), but H must also wait
+    for F, which ends on day 13; H runs 13-16 and the finish comes **1 day
+    earlier**. F becomes critical.
+
+The panel shows both modes side by side for this reason: the levelled answer
+is what the published plan supports today; the logic answer is what could be
+gained if the later work were re-planned to start as soon as its predecessors
+allow. Typed values must be a number of working days, 0 or more ("2,5" is read
+as 2.5); an empty box, a negative or non-numeric value, or a finished activity
+gets a message naming the activity. These cases are in
+`test/whatif.test.ts`.
